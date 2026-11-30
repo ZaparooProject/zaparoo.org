@@ -50,6 +50,8 @@ const config: Config = {
   projectName: "zaparoo.org",
   trailingSlash: true,
 
+  clientModules: ["./src/clientModules/sidebarScroll.ts"],
+
   onBrokenLinks: "throw",
 
   themes: ["@docusaurus/theme-mermaid"],
