@@ -96,7 +96,7 @@ This feature can be useful if you want to, using a single reader, scan other tok
 | ------- | ------ | ------- |
 | on_scan | string |         |
 
-`on_scan` is a [hook](../../features/hooks.md) containing a snippet of [ZapScript](../../zapscript/index.md). It runs immediately after a token is scanned but before ZapScript on the token itself (or a mapping) is run. It is always active if enabled.
+`on_scan` is a [hook](../../automation/hooks.md) containing a snippet of [ZapScript](../../zapscript/index.md). It runs immediately after a token is scanned but before ZapScript on the token itself (or a mapping) is run. It is always active if enabled.
 
 This hook can block the scan by returning an error. If the ZapScript command fails or a script executed via `**execute:` returns a non-zero exit code, the token processing is blocked.
 
@@ -108,7 +108,7 @@ Scripts executed via `**execute:` receive a `ZAPAROO_ENVIRONMENT` environment va
 | --------- | ------ | ------- |
 | on_remove | string |         |
 
-`on_remove` is a [hook](../../features/hooks.md) containing a snippet of [ZapScript](../../zapscript/index.md). It runs immediately after a token is removed from the reader. It's only active in `hold` [`mode`](#scan-mode).
+`on_remove` is a [hook](../../automation/hooks.md) containing a snippet of [ZapScript](../../zapscript/index.md). It runs immediately after a token is removed from the reader. It's only active in `hold` [`mode`](#scan-mode).
 
 Note that this will _always_ run in `hold` mode when a token is removed from the reader, no matter if any media was launched or is active. It also does not respect the [`exit_delay`](#exit_delay) setting and runs before any media exit logic happens.
 
@@ -137,7 +137,7 @@ When enabled, if a token is already present on a reader when it connects (e.g., 
 | -------------- | ------- | ------- |
 | allow_relaunch | boolean | false   |
 
-In [tap mode](#scan-mode), a scan that resolves to the media already playing is skipped and the game keeps running. This covers any token that lands on the same file, not only a repeat scan of the same card. Other commands on the token still run, and no launch or exit [hooks](../../features/hooks.md) fire. Set `allow_relaunch` to `true` to make a repeat scan restart the game from the beginning instead. Hold mode and API launches are not affected, and neither is a [playlist](../../features/playlists.md#using-a-playlist) card, which moves to the next item when scanned again.
+In [tap mode](#scan-mode), a scan that resolves to the media already playing is skipped and the game keeps running. This covers any token that lands on the same file, not only a repeat scan of the same card. Other commands on the token still run, and no launch or exit [hooks](../../automation/hooks.md) fire. Set `allow_relaunch` to `true` to make a repeat scan restart the game from the beginning instead. Hold mode and API launches are not affected, and neither is a [playlist](../../play/playlists.md#using-a-playlist) card, which moves to the next item when scanned again.
 
 ```toml
 [readers.scan]
@@ -358,7 +358,7 @@ scan_mode = 'hold'
 | ----------------- | ------ | ------- |
 | audio_cd_launcher | string |         |
 
-`opticaldrive` only. The ID of the launcher that plays audio CDs. Empty uses Core's own [audio player](../../features/audio.md). A launcher that is set but not installed plays nothing. See [play an audio CD](../../readers/optical-drive.md#play-an-audio-cd).
+`opticaldrive` only. The ID of the launcher that plays audio CDs. Empty uses Core's own [audio player](../../play/audio.md). A launcher that is set but not installed plays nothing. See [play an audio CD](../../readers/optical-drive.md#play-an-audio-cd).
 
 #### keep_reading {#readers-drivers-keep-reading}
 

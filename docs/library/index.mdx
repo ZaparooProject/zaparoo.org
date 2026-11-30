@@ -1,0 +1,75 @@
+---
+description: "How Zaparoo Core indexes, matches, and launches your media: media database and scraping, mappings, tags, launchers, custom launchers, media servers, and systems."
+keywords: [zaparoo library, zaparoo media database, zaparoo scraping, zaparoo mappings, zaparoo tags, zaparoo launchers, zaparoo systems, zaparoo media servers]
+---
+
+import { NavCardGroup } from "@site/src/components/DocsNavGrid";
+import {
+  Database,
+  Gamepad2,
+  Grid2x2,
+  Link2,
+  Server,
+  Tag,
+  Wrench,
+} from "lucide-react";
+
+# Library and Launching
+
+These pages cover how [Zaparoo Core](../core/index.md) finds your games and media, matches tokens to titles, and starts the right emulator, core, or media player on each platform.
+
+<NavCardGroup
+  cards={[
+    {
+      icon: Database,
+      title: "Media Database and Scraping",
+      description: "Index launchable games and media, download artwork, and import local metadata.",
+      link: "./scraping/",
+      umamiEvent: "library-hub-scraping",
+    },
+    {
+      icon: Link2,
+      title: "Mappings",
+      description: "Assign ZapScript to tokens that cannot be written, such as NFC toys, barcodes, and discs.",
+      link: "./mappings/",
+      umamiEvent: "library-hub-mappings",
+    },
+    {
+      icon: Tag,
+      title: "Tags",
+      description: "Filter and disambiguate regions, languages, revisions, and user lists when launching by title.",
+      link: "./tags/",
+      umamiEvent: "library-hub-tags",
+    },
+    {
+      icon: Gamepad2,
+      title: "Launchers",
+      description: "How Core starts games on each platform, default launcher selection, and launcher controls.",
+      link: "./launchers/",
+      umamiEvent: "library-hub-launchers",
+    },
+    {
+      icon: Wrench,
+      title: "Custom Launchers",
+      description: "Add your own emulators, apps, or scripts with TOML custom launcher definitions.",
+      link: "./custom-launchers/",
+      umamiEvent: "library-hub-custom-launchers",
+    },
+    {
+      icon: Server,
+      title: "Media Servers",
+      description: "Link Plex and Jellyfin for movies, shows, and music, or download and launch games from RomM.",
+      link: "./media-servers/",
+      umamiEvent: "library-hub-media-servers",
+    },
+    {
+      icon: Grid2x2,
+      title: "Systems",
+      description: "Reference of every system ID Core uses in configuration, folders, and ZapScript.",
+      link: "./systems/",
+      umamiEvent: "library-hub-systems",
+    },
+  ]}
+/>
+
+For platform-specific folders and built-in launchers, check your [platform guide](../platforms/index.mdx).

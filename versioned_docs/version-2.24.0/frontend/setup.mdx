@@ -34,7 +34,7 @@ The ZIP contains license files, a `README.txt`, and a `zaparoo` folder with thes
 
 Keep these files from the same release together. Copy the complete `zaparoo` folder, including `modules/`. CRT output depends on matching Frontend, Main, and Menu builds.
 
-Install Frontend (consider a [local backup](../features/backups.md) first, since this edits `MiSTer.ini`):
+Install Frontend (consider a [local backup](../play/backups.md) first, since this edits `MiSTer.ini`):
 
 1. Copy the `zaparoo` folder to the root of your MiSTer SD card.
 2. Edit your `MiSTer.ini` file and add this line under the `[MiSTer]` or `[Menu]` section:
@@ -123,18 +123,18 @@ An HDMI-CEC TV remote can drive Frontend once `hdmi_cec=1` is set in `MiSTer.ini
 
 **Settings > Readers** manages the [readers](../readers/index.md) Core uses:
 
-- **Read a token** shows what the last scanned token is and what it does, without starting it. From there you can **Launch** it, **Write a game** to it, or **Map to a game** to make a read-only token start a game through a [mapping](../features/mappings.md).
+- **Read a token** shows what the last scanned token is and what it does, without starting it. From there you can **Launch** it, **Write a game** to it, or **Map to a game** to make a read-only token start a game through a [mapping](../library/mappings.md).
 - **Connected readers** lists each reader with its details, and **Remove reader** or **Stop detecting this type** to stop using it.
 - **Add a reader** sets up a reader that isn't found when plugged in. Pick its type, then its port or address.
 - **Reader types** turns auto-detect on or off, and sets each type to **Off**, **Manual only**, or **Auto-detect**.
 - **Scanning** holds the [scan mode](../core/config/readers.md#scan-mode) (Tap or Hold), the exit delay and systems that keep running in Hold mode, **Ignore tokens already on a reader**, and **Scan sound**.
-- **During play** has the [launch guard](../features/play-controls.md#launch-guard) and the **Mappings** list, where you can turn off, change, or delete a mapping.
+- **During play** has the [launch guard](../play/play-controls.md#launch-guard) and the **Mappings** list, where you can turn off, change, or delete a mapping.
 
-Scanning a blank token offers to write the game you have selected to it, or to choose another. When a token doesn't start, the header says why, such as a game that wasn't found or a [playtime limit](../features/play-controls.md#playtime-limits).
+Scanning a blank token offers to write the game you have selected to it, or to choose another. When a token doesn't start, the header says why, such as a game that wasn't found or a [playtime limit](../play/play-controls.md#playtime-limits).
 
 ## Profiles
 
-**Settings > Profiles** lists the device's [profiles](../features/profiles.md). Select one to switch to it, entering its PIN if it has one, or choose **Use the shared profile** to go back to the shared one. The active profile's name shows in the header, with the time left when a playtime limit applies.
+**Settings > Profiles** lists the device's [profiles](../play/profiles.md). Select one to switch to it, entering its PIN if it has one, or choose **Use the shared profile** to go back to the shared one. The active profile's name shows in the header, with the time left when a playtime limit applies.
 
 Creating and editing profiles needs an admin PIN, or a scan of an admin's switch card. The first profile you create is the admin, with a PIN. Press Options on a profile to edit its name, PIN, role, and limits, write a switch card for it with **Write switch card**, or delete it. **Playtime limits** sets the daily and session limits every profile inherits, **Extra time** adds 15 minutes, 30 minutes, an hour, or the rest of today to the current session, and **Require a profile before launching** stops games starting on the shared profile.
 
@@ -147,9 +147,9 @@ Creating and editing profiles needs an admin PIN, or a scan of an admin's switch
 Once linked, the page controls each Online feature:
 
 - **Features** has a switch for **Remote control**, **Sync play history**, **Library sync**, and **Cloud backup**, plus **All** to change them together. Cloud backup needs a Warp subscription.
-- **Schedule** sets automatic cloud backups to **Daily**, **Weekly**, or **Manual**, and [**Auto backup**](../features/backups.md) also backs up after each game. **Manage backups** lists your cloud backups, with **Back up now** and the option to restore one. Restoring replaces this device's settings and data, then restarts Zaparoo.
+- **Schedule** sets automatic cloud backups to **Daily**, **Weekly**, or **Manual**, and [**Auto backup**](../play/backups.md) also backs up after each game. **Manage backups** lists your cloud backups, with **Back up now** and the option to restore one. Restoring replaces this device's settings and data, then restarts Zaparoo.
 - **Activity** lists what remote control commands have done on this device.
 
-**Local backups** on the same page lists the [local backups](../features/backups.md#create-a-local-backup) saved on this device, with or without an account, so you can check or delete one.
+**Local backups** on the same page lists the [local backups](../play/backups.md#create-a-local-backup) saved on this device, with or without an account, so you can check or delete one.
 
 See [Zaparoo Online](../online/index.md) for what each feature does.

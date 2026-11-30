@@ -18,6 +18,7 @@ Important notes:
 - [Getting Started Guide](https://zaparoo.org/start/): Step-by-step setup guide for new users.
 - [Downloads](https://zaparoo.org/downloads/): Download Zaparoo Core, App, and related tools.
 - [Documentation Overview](https://zaparoo.org/docs/): Full documentation index for all Zaparoo components.
+- [How Zaparoo Works](https://zaparoo.org/docs/how-it-works/): How tokens, readers, Core, ZapScript, and launchers fit together, plus what is required vs. optional.
 - [Common Tasks](https://zaparoo.org/docs/common-tasks/): Task-oriented index linking to the page that answers each common question.
 - [Glossary](https://zaparoo.org/docs/glossary/): Definitions of token, reader, Core, Pro, Warp, mapping, UID, NDEF, and other terms.
 
@@ -71,12 +72,12 @@ Important notes:
 - [LibreELEC](https://zaparoo.org/docs/platforms/libreelec/): Install Zaparoo on LibreELEC media systems.
 - [MiSTeX](https://zaparoo.org/docs/platforms/mistex/): Install Zaparoo on the MiSTeX FPGA board.
 - [RePlayOS](https://zaparoo.org/docs/platforms/replayos/): Install Zaparoo on RePlayOS.
-- [Knulli](https://zaparoo.org/docs/platforms/knulli/): Install Zaparoo on Knulli handhelds (experimental).
-- [ROCKNIX](https://zaparoo.org/docs/platforms/rocknix/): Install Zaparoo on ROCKNIX handhelds (experimental).
-- [AmberELEC](https://zaparoo.org/docs/platforms/amberelec/): Install Zaparoo on AmberELEC handhelds (experimental).
-- [ArkOS](https://zaparoo.org/docs/platforms/arkos/): Install Zaparoo on ArkOS and dArkOS handhelds (experimental).
-- [muOS](https://zaparoo.org/docs/platforms/muos/): Install Zaparoo on muOS handhelds (experimental).
-- [Armada](https://zaparoo.org/docs/platforms/armada/): Install Zaparoo on Armada ARM handhelds (experimental).
+- [Knulli](https://zaparoo.org/docs/platforms/handhelds/knulli/): Install Zaparoo on Knulli handhelds (experimental).
+- [ROCKNIX](https://zaparoo.org/docs/platforms/handhelds/rocknix/): Install Zaparoo on ROCKNIX handhelds (experimental).
+- [AmberELEC](https://zaparoo.org/docs/platforms/handhelds/amberelec/): Install Zaparoo on AmberELEC handhelds (experimental).
+- [ArkOS](https://zaparoo.org/docs/platforms/handhelds/arkos/): Install Zaparoo on ArkOS and dArkOS handhelds (experimental).
+- [muOS](https://zaparoo.org/docs/platforms/handhelds/muos/): Install Zaparoo on muOS handhelds (experimental).
+- [Armada](https://zaparoo.org/docs/platforms/handhelds/armada/): Install Zaparoo on Armada ARM handhelds (experimental).
 - [Lakka](https://zaparoo.org/docs/platforms/lakka/): Install Zaparoo on Lakka to launch RetroArch games and playlists (experimental).
 - [RetroPie](https://zaparoo.org/docs/platforms/retropie/): Install Zaparoo on RetroPie (experimental).
 - [Recalbox](https://zaparoo.org/docs/platforms/recalbox/): Install Zaparoo on Recalbox (experimental).
@@ -101,22 +102,31 @@ Important notes:
 - [Core Updates](https://zaparoo.org/docs/core/updates/): How Core checks for new releases, opt-in automatic installs with rollback, what blocks an update, and which platforms update in place.
 - [Contributing / Developer Guide](https://zaparoo.org/docs/core/contributing/): Guide for developers building on or contributing to Core.
 
-## Features
+## Play and Household
 
-- [Features Overview](https://zaparoo.org/docs/features/): Overview of all Zaparoo Core features.
-- [Launchers](https://zaparoo.org/docs/features/launchers/): How Core resolves and launches games from token scans, including launcher defaults and launch hooks.
-- [Mappings](https://zaparoo.org/docs/features/mappings/): Map token IDs to specific games or scripts.
-- [Tags](https://zaparoo.org/docs/features/tags/): Media metadata tags from filenames and scrapers, the fixed tag vocabulary, and user tags like favorites and play later.
-- [Play Controls](https://zaparoo.org/docs/features/play-controls/): Pause controls, playtime limits, launch guard behavior, and launcher control actions.
-- [Device Profiles](https://zaparoo.org/docs/features/profiles/): Give each person separate playtime limits and profile cards, with separate saves and save states on MiSTer.
-- [Device Backups](https://zaparoo.org/docs/features/backups/): Back up and restore Core settings, user data, and MiSTer, SteamOS, and Batocera configuration, saves, and save states.
-- [Playlists and Decks](https://zaparoo.org/docs/features/playlists/): Play folders, playlist files, and decks from one token, with pickers, advance-on-rescan, automatic advance when media ends, timed and idle rotation, and per-profile playlist memory.
-- [Audio](https://zaparoo.org/docs/features/audio/): Play music files, chiptunes, MIDI, and internet radio through Core's native audio launcher, including a background slot that keeps music playing while games launch.
-- [Scraping](https://zaparoo.org/docs/features/scraping/): Download libretro box art, screenshots, and title screens, fill in game details from the built-in GameDataBase copy, or import metadata and artwork from gamelist.xml, media folders, MiSTer artwork packs and arcade catalog, and PinUP Popper.
-- [Hooks](https://zaparoo.org/docs/features/hooks/): Run ZapScript from scan, launch, service startup, and other Core hook points.
-- [Media Servers](https://zaparoo.org/docs/features/media-servers/): Link Core to Plex, Jellyfin, or RomM so cards play movies, shows, and music on a TV app, or download and launch games from RomM.
-- [Systems](https://zaparoo.org/docs/features/systems/): Supported game systems and how Core identifies them.
-- [Publishers](https://zaparoo.org/docs/features/publishers/): Send scan and media events to MQTT, webhooks, and other services.
+- [Play and Household Overview](https://zaparoo.org/docs/play/): Optional everyday, family, and arcade features in Zaparoo Core.
+- [Device Backups](https://zaparoo.org/docs/play/backups/): Back up and restore Core settings, user data, and MiSTer, SteamOS, and Batocera configuration, saves, and save states.
+- [Playlists and Decks](https://zaparoo.org/docs/play/playlists/): Play folders, playlist files, and decks from one token, with pickers, advance-on-rescan, automatic advance when media ends, timed and idle rotation, and per-profile playlist memory.
+- [Audio](https://zaparoo.org/docs/play/audio/): Play music files, chiptunes, MIDI, and internet radio through Core's native audio launcher, including a background slot for music.
+- [Play Controls](https://zaparoo.org/docs/play/play-controls/): Launch guard confirmation and daily or session playtime limits.
+- [Device Profiles](https://zaparoo.org/docs/play/profiles/): Give each person separate playtime limits, kiosk mode, and profile cards, with separate saves and save states on MiSTer.
+
+## Library and Launching
+
+- [Library and Launching Overview](https://zaparoo.org/docs/library/): How Core indexes, matches, and launches media.
+- [Media Database and Scraping](https://zaparoo.org/docs/library/scraping/): Download libretro box art, screenshots, and title screens, fill in game details from the built-in GameDataBase copy, or import metadata and artwork from gamelist.xml, media folders, MiSTer artwork packs and arcade catalog, and PinUP Popper.
+- [Mappings](https://zaparoo.org/docs/library/mappings/): Map token IDs to specific games or scripts.
+- [Tags](https://zaparoo.org/docs/library/tags/): Media metadata tags from filenames and scrapers, the fixed tag vocabulary, and user tags like favorites and play later.
+- [Launchers](https://zaparoo.org/docs/library/launchers/): How Core resolves and launches games from token scans, including launcher defaults and launcher controls.
+- [Custom Launchers](https://zaparoo.org/docs/library/custom-launchers/): Write TOML custom launchers for unsupported emulators, apps, and scripts.
+- [Media Servers](https://zaparoo.org/docs/library/media-servers/): Link Core to Plex, Jellyfin, or RomM so cards play movies, shows, and music on a TV app, or download and launch games from RomM.
+- [Systems](https://zaparoo.org/docs/library/systems/): Supported game systems and how Core identifies them.
+
+## Automation
+
+- [Automation Overview](https://zaparoo.org/docs/automation/): Connect Zaparoo Core to scripts, Home Assistant, MQTT, and LED marquees.
+- [Hooks](https://zaparoo.org/docs/automation/hooks/): Run ZapScript from scan, launch, exit, and service startup Core hook points.
+- [Publishers](https://zaparoo.org/docs/automation/publishers/): Send scan and media events to MQTT brokers and PixelCade LED displays.
 
 ## ZapScript
 

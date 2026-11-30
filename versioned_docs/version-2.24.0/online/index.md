@@ -14,13 +14,13 @@ keywords:
 
 # Zaparoo Online
 
-[Zaparoo Online](https://online.zaparoo.com) is an optional companion service for features that need an account or cloud connection. It backs up Zaparoo data from every Core platform, including supported [MiSTer](../platforms/mister/index.md) and [SteamOS](../platforms/steamos/index.md) settings and saves. It also syncs play history, favorites, and decks, gives apps access to your data, and manages virtual cards and decks. [Zaparoo Core](../core/index.md) continues to work without an Online account.
+[Zaparoo Online](https://online.zaparoo.com) is an optional companion service for features that need an account or cloud connection. It backs up Zaparoo data from every Core platform, including supported [MiSTer](../platforms/mister/index.md), [SteamOS](../platforms/steamos/index.md), and [Batocera](../platforms/batocera/index.md) settings and saves. It also syncs play history, favorites, and decks, gives apps access to your data, and manages virtual cards and decks. [Zaparoo Core](../core/index.md) continues to work without an Online account.
 
 Cloud backup requires Warp, which is how you support Zaparoo and pay for its hosted features. Play history sync, Library sync, the User API, and virtual cards and decks are free. Remote control through the User API is free on every device.
 
 Online currently provides:
 
-- **Cloud backup with Warp:** keep off-site snapshots of Zaparoo data, plus supported MiSTer saves and settings
+- **Cloud backup with Warp:** keep off-site snapshots of Zaparoo data, plus supported MiSTer, SteamOS, and Batocera saves and settings
 - **Play history sync:** optionally upload play sessions to your account
 - **Library sync:** keep favorites, likes, play later, and decks the same on every linked device
 - **User API:** give apps scoped access to data from your account
@@ -45,7 +45,7 @@ Linking a device does not turn on cloud backup, play history sync, Library sync,
 
 Warp is how you support Zaparoo and pay for its hosted features. It adds automatic off-site backups for linked Core devices and includes Zaparoo App Pro while the subscription is active. A free account can also hold a one-time [App Pro](../app/index.md#zaparoo-app-pro) purchase (the App's paid phone-as-reader feature) linked from the App, so Pro works on both Android and iOS. Either one also unlocks the [custom top bar logo](../frontend/customization.mdx#header-logo) in Frontend.
 
-Core can upload snapshots on a daily or weekly schedule, or only when you start one. Online keeps the latest 30 changed snapshots for each linked device. Snapshots from every platform contain Zaparoo-owned data. MiSTer and SteamOS snapshots can also contain supported platform settings, saves, and save states. See [Device Backups](../features/backups.md#cloud-backup) for setup, contents, exclusions, and restore behavior.
+Core can upload snapshots on a daily or weekly schedule, shortly after a game ends with Auto Backup, or only when you start one. Online keeps the latest 30 changed snapshots for each linked device. Snapshots from every platform contain Zaparoo-owned data. MiSTer, SteamOS, and Batocera snapshots can also contain supported platform settings, saves, and save states. See [Device Backups](../play/backups.md#cloud-backup) for setup, contents, exclusions, and restore behavior.
 
 Portable local backups remain free. Ending a Warp subscription stops new cloud snapshots but leaves existing snapshots available to browse, download, and restore. If you unlink a device, its backups stay under **Unlinked devices** for 60 days and are then deleted.
 
@@ -93,7 +93,7 @@ To opt in, link the device if it is not already linked, then turn on **Library s
 With it on:
 
 - A favorite, like, dislike, or play later set on one device, or in Online under **Library**, reaches your other devices within seconds. It follows the game rather than the file, so the US and European copies of a game share one favorite, while a ROM hack keeps its own. Hidden entries and launcher choices stay on the device.
-- Decks you make in Online appear on the device as [saved playlists](../features/playlists.md#deck), and decks made on the device, such as in the [Zaparoo App](../app/index.md#decks), appear in Online. Edits on either side are kept, and a deck edited in both places at once is merged. A deck locked in Online is read-only on the device.
+- Decks you make in Online appear on the device as [saved playlists](../play/playlists.md#deck), and decks made on the device, such as in the [Zaparoo App](../app/index.md#decks), appear in Online. Edits on either side are kept, and a deck edited in both places at once is merged. A deck locked in Online is read-only on the device.
 
 Turning Library sync off removes the device's game list from your account and stops syncing. Favorites and decks already on the device stay there. Linking or unlinking the device also turns it off.
 
@@ -144,7 +144,7 @@ Physical Zaparoo cards that come with a code can be added to your account under 
 
 Use the [Zaparoo App](../app/index.md) to write cards and decks to physical NFC tags.
 
-On a device, a deck is a [saved playlist](../features/playlists.md#deck) that any token can open with `**playlist.play:deck://<id>`. Create and edit decks in Online or in the [Zaparoo App](../app/index.md#decks), and [Library sync](#library-sync) keeps the device and your account in step. A [Zap Link](../zapscript/zap-links.md) to a shared deck opens it as a playlist too, and the device keeps a read-only copy so the link works offline after that.
+On a device, a deck is a [saved playlist](../play/playlists.md#deck) that any token can open with `**playlist.play:deck://<id>`. Create and edit decks in Online or in the [Zaparoo App](../app/index.md#decks), and [Library sync](#library-sync) keeps the device and your account in step. A [Zap Link](../zapscript/zap-links.md) to a shared deck opens it as a playlist too, and the device keeps a read-only copy so the link works offline after that.
 
 ## Public profiles and Discover
 

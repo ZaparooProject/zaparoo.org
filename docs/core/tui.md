@@ -33,7 +33,7 @@ Exiting the TUI may leave the Core service running in the background, depending 
 | **Search media** | Searches indexed media and writes the selected result to a token. |
 | **Custom write** | Writes custom [ZapScript](../zapscript/index.md) to a token. |
 | **Manage media** | Updates the media index and runs metadata scraping. |
-| **Settings** | Opens Core settings, backups, Zaparoo Online, [media servers](../features/media-servers.md), [kiosk mode](../features/profiles.md#kiosk-mode), TUI settings, reader settings, audio settings, paired clients, and logs. |
+| **Settings** | Opens Core settings, backups, Zaparoo Online, [media servers](../library/media-servers.md), [kiosk mode](../play/profiles.md#kiosk-mode), TUI settings, reader settings, audio settings, paired clients, and logs. |
 | **Profiles** | Creates, switches, and manages device profiles and their switch cards. |
 | **Exit** | Closes the TUI. |
 
@@ -43,7 +43,7 @@ Open **Manage media** to update the media index, scrape metadata, or resume/canc
 
 ## Managing profiles
 
-Open **Profiles** to create or switch [device profiles](../features/profiles.md), set profile roles and playtime limit overrides, reset lost switch cards, or write a switch card. The first profile is an administrator and requires a PIN.
+Open **Profiles** to create or switch [device profiles](../play/profiles.md), set profile roles and playtime limit overrides, reset lost switch cards, or write a switch card. The first profile is an administrator and requires a PIN.
 
 Use **Settings > Profiles** to require an active personal profile before launching media. Use **Settings > Clients** to pair or revoke remote clients, assign member or admin access, and require encrypted remote connections.
 
@@ -64,7 +64,7 @@ Custom writes parse the ZapScript before writing and show an error for unknown c
 
 ## Backups and Zaparoo Online
 
-Open **Settings > Backup** to create, inspect, restore, or delete [device backups](../features/backups.md). Supported devices can also link a Zaparoo Online account, upload cloud snapshots, choose an automatic schedule, and restore compatible snapshots from other devices on the account.
+Open **Settings > Backup** to create, inspect, restore, or delete [device backups](../play/backups.md). Supported devices can also link a Zaparoo Online account, upload cloud snapshots, choose an automatic schedule, and restore compatible snapshots from other devices on the account.
 
 **Settings > Online** shows account-link status and available online services. Linking displays a URL and one-time code to approve from another device, then offers to turn on every online feature at once. The online toggles stay disabled until the device is linked, and the **All online features** switch turns them all on or off together, including cloud backup only when the account has Warp. The **Play history sync** toggle separately controls whether retained and future play sessions are uploaded; account linking alone leaves history local. The **Remote control** toggle works the same way, and the **Remote status** line under it shows whether Zaparoo Online can currently send commands to this device; see [remote control](../online/index.md#remote-control). The **Library sync** toggle syncs favorites, likes, play later, decks, and the list of games on this device with the account; see [Library sync](../online/index.md#library-sync).
 

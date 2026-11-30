@@ -27,8 +27,8 @@ Stuck? The fastest way to get help is the [Discord](https://zaparoo.org/discord)
 
 1. Go to **Settings > Advanced > View logs**
 2. Tap one of:
-   - **Download** (<Download size={16} />) to save the log file
-   - **Upload logs** (<Upload size={16} />) to send it to *logs.zaparoo.org* and get a shareable link
+   - **Download** (<Download size={16} aria-hidden="true" />) to save the log file
+   - **Upload logs** (<Upload size={16} aria-hidden="true" />) to send it to *logs.zaparoo.org* and get a shareable link
 
 ### Terminal UI
 
@@ -36,6 +36,11 @@ Stuck? The fastest way to get help is the [Discord](https://zaparoo.org/discord)
 2. Select one of:
    - **Copy** to save the log file
    - **Upload** to send it to *logs.zaparoo.org* and get a shareable link
+
+### Zaparoo Frontend
+
+1. Go to **Settings > System**
+2. Select **Upload log file** to send the Core log to *logs.zaparoo.org* and get a shareable link
 
 :::warning MiSTer only
 The Zaparoo log file on MiSTer is deleted every time the system is powered off. Collect logs after the problem happens and before turning off the MiSTer.
@@ -59,16 +64,16 @@ Zaparoo Core has built-in error reporting powered by [Sentry](https://sentry.io)
 
 To enable error reporting in Core:
 
-1. Open the Zaparoo App or terminal UI
-2. Go to **Settings > Advanced**
+1. Open the Zaparoo App, terminal UI, or [Zaparoo Frontend](/docs/frontend/troubleshooting/)
+2. Go to **Settings > Advanced** (or **Settings > System** in Frontend)
 3. Turn on **Error reporting**
 
 ## Debug logging
 
 Debug logging captures more detail than standard logs. It is off by default because it makes logs noisy.
 
-1. Open the Zaparoo App or terminal UI
-2. Go to **Settings > Advanced**
+1. Open the Zaparoo App, terminal UI, or Zaparoo Frontend
+2. Go to **Settings > Advanced** (or **Settings > System** in Frontend)
 3. Turn on **Debug logging**
 4. Reproduce the problem
 5. Collect the logs as described above

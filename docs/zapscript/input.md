@@ -6,7 +6,7 @@ keywords: [zapscript input, zaparoo keyboard shortcut, zapscript button press, i
 
 # Input
 
-These commands simulate input devices like keyboards and gamepads. Core blocks all of them when the script comes from a remote source: a [Zap Link](./zap-links.md), a playlist it opened, or a copy of someone else's [deck](../features/playlists.md#deck). Scripts sent through the [Zaparoo App](../app/index.md) are not remote.
+These commands simulate input devices like keyboards and gamepads. Core blocks all of them when the script comes from a remote source: a [Zap Link](./zap-links.md), a playlist it opened, or a copy of someone else's [deck](../play/playlists.md#deck). Scripts sent through the [Zaparoo App](../app/index.md) are not remote.
 
 The platform sets a default input mode, which you can configure with [`[zapscript.input]`](../core/config/zapscript.md#zapscriptinput). On desktop platforms, single-character keys are blocked by default; only key combos and special keys like `{f1}` work. Embedded platforms like MiSTer allow all keys.
 

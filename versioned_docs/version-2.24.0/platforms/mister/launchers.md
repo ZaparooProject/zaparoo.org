@@ -204,7 +204,7 @@ launcher = "Arcade"
 scan_duplicates = true
 ```
 
-After an arcade index, the [`mister-arcade`](../../features/scraping.md#mister-arcade) scraper fills in year, developer, genre, controls, and monitor rotation from the MiSTer arcade catalog on its own.
+After an arcade index, the [`mister-arcade`](../../library/scraping.md#mister-arcade) scraper fills in year, developer, genre, controls, and monitor rotation from the MiSTer arcade catalog on its own.
 
 | System ID | Folders | Extensions |
 |-----------|---------|------------|
@@ -258,7 +258,7 @@ Neo Geo games are also indexed as both `NeoGeo` and `NeoGeoMVS`. The MVS launche
 
 ### Other Cores
 
-MiSTer's `_Other` folder holds standalone FPGA cores that run without a ROM file, like Chess, Flappy Bird, and Game of Life. Zaparoo exposes the supported ones as virtual systems ([launchables](../../features/launchers.md#launchables)) and indexes them when their core is installed, so they show up in browse and search and can be written to a token like any other game.
+MiSTer's `_Other` folder holds standalone FPGA cores that run without a ROM file, like Chess, Flappy Bird, and Game of Life. Zaparoo exposes the supported ones as virtual systems ([launchables](../../library/launchers.md#launchables)) and indexes them when their core is installed, so they show up in browse and search and can be written to a token like any other game.
 
 Supported cores: Chess, Donut, Epoch Galaxy II, Flappy Bird, Game of Life, GBMidi, GenMidi, MiSTer Quake, Slug Cross, Sonic Mania, Tamagotchi, and Tomy Scramble. The Groovy core in `_Utility` is exposed the same way when it is installed.
 
@@ -278,7 +278,7 @@ categories = ["Other"]
 load_path = "_Other/MyCore"
 ```
 
-`load_path` is relative to `/media/fat`, uses forward slashes, and omits the `.rbf` extension and any date or hash suffix. See [kind and backend](../../features/custom-launchers.md#kind-and-backend) for the category names you can use.
+`load_path` is relative to `/media/fat`, uses forward slashes, and omits the `.rbf` extension and any date or hash suffix. See [kind and backend](../../library/custom-launchers.md#kind-and-backend) for the category names you can use.
 
 A new entry receives a stable identity based on its `id`. To rename, recategorize, or change the path of a built-in Other core without losing its existing App settings or artwork, use its built-in ID in a custom entry. For example, override `MisterOtherFlappyBird` while keeping that ID unchanged.
 
@@ -423,7 +423,7 @@ With Core's [optical drive reader](../../readers/optical-drive.md), a disc in a 
 | `PSXCDPlayer` | An audio CD, or a `.cue` rip of one, through the PlayStation core's CD player | For a disc, Physical Disc Support or mister-disc with a PlayStation MGL |
 | `MiSTerHiFi` | A whole audio CD, through [MiSTer Hi-Fi](https://github.com/Anime0t4ku/MiSTer_Hi-Fi) | `Scripts/misterhifi.sh` |
 
-Core picks the `PhysicalDisc` launcher for the disc's system itself. `PSXCDPlayer` and `MiSTerHiFi` are only used when you name them, with [`audio_cd_launcher`](../../core/config/readers.md#readers-drivers-audio-cd-launcher) for discs or `?launcher=` in ZapScript. `PSXCDPlayer` always starts from the first track. Without either, audio CDs play through Core's own [audio player](../../features/audio.md).
+Core picks the `PhysicalDisc` launcher for the disc's system itself. `PSXCDPlayer` and `MiSTerHiFi` are only used when you name them, with [`audio_cd_launcher`](../../core/config/readers.md#readers-drivers-audio-cd-launcher) for discs or `?launcher=` in ZapScript. `PSXCDPlayer` always starts from the first track. Without either, audio CDs play through Core's own [audio player](../../play/audio.md).
 
 ### Console launcher rendering
 
@@ -445,7 +445,7 @@ MiSTer supports `render_scale` values of `25`, `33`, `50`, and `100`. `render_re
 
 ## RomM
 
-The RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../features/media-servers.md) for setup.
+The RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../library/media-servers.md) for setup.
 
 ## Alternate launchers
 

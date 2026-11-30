@@ -10,7 +10,7 @@ keywords: [zaparoo tokens, nfc cards games, zaparoo nfc, qr code game launcher, 
 
 Tokens are the physical objects you scan to trigger actions in Zaparoo: NFC cards, QR codes, barcodes, NFC toys like Amiibo figures, discs, and USB drives. [Readers](../readers/index.md) are the hardware that scans them. Software sources such as the API, MQTT, and the file reader can also act as tokens without any hardware; see [readers](../readers/index.md).
 
-Writable tokens hold a small piece of text, like a game title or [ZapScript](../zapscript/index.md) command, not the game itself. Read-only tokens, such as some NFC toys or product barcodes, are matched to ZapScript with [mappings](../features/mappings.md). Terms like NFC, NDEF, and UID are defined in the [glossary](../glossary.md).
+Writable tokens hold a small piece of text, like a game title or [ZapScript](../zapscript/index.md) command, not the game itself. Read-only tokens, such as some NFC toys or product barcodes, are matched to ZapScript with [mappings](../library/mappings.md). Terms like NFC, NDEF, and UID are defined in the [glossary](../glossary.md).
 
 Most people start with [NTAG215 cards](./nfc/index.md): they hold enough for any normal ZapScript, work with every NFC reader, and are cheap in bulk.
 

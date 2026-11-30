@@ -25,7 +25,7 @@ curl -fsSL https://zaparoo.org/install.sh | sh
 
 The installer copies Core to `/storage/zaparoo/zaparoo` and installs a systemd service, so it starts on boot.
 
-On AmberELEC releases too old for the installer's download checks, the installer stops and asks you to update to the AmberELEC prerelease. To install by hand instead, download the AmberELEC build from the [Downloads page](/downloads/), extract it to `/storage/zaparoo`, and run:
+On AmberELEC releases too old for the installer's download checks, the installer stops and asks you to update to the AmberELEC prerelease. To install by hand instead, download the AmberELEC build from the [Zaparoo Core GitHub releases](https://github.com/ZaparooProject/zaparoo-core/releases/latest), extract it to `/storage/zaparoo`, and run:
 
 ```bash
 /storage/zaparoo/zaparoo -install
@@ -78,9 +78,9 @@ Each reader's page has setup steps and troubleshooting. See [readers](../../read
 
 Core adds a launcher for each system EmulationStation has, and indexes games from `/storage/roms` and any other ROM folders EmulationStation is set up with. Games launch through EmulationStation. Kodi launchers are also added for local video and music files.
 
-Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server. See [Media Servers](../../features/media-servers.md).
+Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server. See [Media Servers](../../library/media-servers.md).
 
-Stopping a game is the only [launcher control](../../features/launchers.md#launcher-controls) available.
+Stopping a game is the only [launcher control](../../library/launchers.md#launcher-controls) available.
 
 [Input commands](../../zapscript/input.md) type on a virtual keyboard. The virtual gamepad is off by default; turn it on with [`gamepad_enabled`](../../core/config/media.md#gamepad_enabled).
 

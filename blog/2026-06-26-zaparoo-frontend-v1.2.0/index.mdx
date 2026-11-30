@@ -22,22 +22,22 @@ Thank you to [Andrea Bogazzi](https://github.com/asturur) for the Frontend start
 - **Regional system names and logos**: choose automatic, Americas, Europe, or Japan naming in the Language settings, and switch system logos between tintable and full-color styles.
 - **Faster browsing**: smoother navigation, faster startup, less loading flicker, and fewer redundant cover image loads.
 - **View menu and jump navigation**: open the View menu while browsing and jump directly to a letter or group.
-- **Better variant display**: show original filenames and inline [tags](/docs/features/tags/) for regions, revisions, discs, and other same-name variants.
+- **Better variant display**: show original filenames and inline [tags](/docs/library/tags/) for regions, revisions, discs, and other same-name variants.
 - **Library visibility controls**: hide categories and systems you do not want in the normal view.
 - **Launchable Other cores**: ROM-less MiSTer cores exposed by Core now appear in Frontend's Other category and can be launched or written to [tokens](/docs/tokens/).
 - **Settings polish**: category-based settings pages, reduced-motion support, clock format options, mouse toggle fixes, a smoother startup restore, and a warning when Core is too old for the installed Frontend.
 
 **Core highlights:**
 
-- **[Background audio](/docs/features/audio/)**: play music through Core's native audio launcher while launching games, with a background slot, playlist repeat modes, and launcher controls.
-- **More reliable [playtime limits](/docs/features/play-controls/#playtime-limits)**: in-progress sessions now survive a Core restart, and playtime is saved during play so a crash or power loss loses less progress.
-- **[Media-folder scraping](/docs/features/scraping/#media-folder)**: import EmulationStation-style `media/` folder artwork even without a `gamelist.xml`.
+- **[Background audio](/docs/play/audio/)**: play music through Core's native audio launcher while launching games, with a background slot, playlist repeat modes, and launcher controls.
+- **More reliable [playtime limits](/docs/play/play-controls/#playtime-limits)**: in-progress sessions now survive a Core restart, and playtime is saved during play so a crash or power loss loses less progress.
+- **[Media-folder scraping](/docs/library/scraping/#media-folder)**: import EmulationStation-style `media/` folder artwork even without a `gamelist.xml`.
 - **Better local artwork lookup**: `gamelist.xml` fallback art and media-folder scraping can resolve artwork across indexed roots.
-- **[Launchables](/docs/features/launchers/#launchables)**: Core can index and launch virtual media, starting with MiSTer `_Other` cores and the 3S-ARM Arcade core.
+- **[Launchables](/docs/library/launchers/#launchables)**: Core can index and launch virtual media, starting with MiSTer `_Other` cores and the 3S-ARM Arcade core.
 - **User data backups**: Core can now back up and restore its whole user database, which holds your favorites, launcher overrides, history, and token mappings. Favorites and overrides are also protected when Core has to rebuild its media database after SD card corruption.
-- **Variant tags for same-name games**: browse, search, and lookup results now carry tags that distinguish games sharing a title, so results are easier to tell apart and you can point a [title ID](/docs/features/tags/#using-tags-in-title-ids) at the exact version you want.
+- **Variant tags for same-name games**: browse, search, and lookup results now carry tags that distinguish games sharing a title, so results are easier to tell apart and you can point a [title ID](/docs/library/tags/#using-tags-in-title-ids) at the exact version you want.
 - **[ZapScript input updates](/docs/zapscript/input/#macros)**: keyboard macros can repeat, delay, hold, press, and release keys, and `input.text` types literal text.
-- **Frontend API support**: browse letter indexes, per-media launcher overrides, file-based [mappings](/docs/features/mappings/) listed as read-only, and faster media queries.
+- **Frontend API support**: browse letter indexes, per-media launcher overrides, file-based [mappings](/docs/library/mappings/) listed as read-only, and faster media queries.
 - **MiSTer launcher updates**: MGL files in games folders, AmigaVision paths and display names, GameGear2P, GenesisPlus, Sinden Lightgun core resolution, and extra launchable core support.
 
 ## Download
@@ -121,7 +121,7 @@ Settings have been split into clearer category pages for Display, Browsing, Lang
 
 ## Core: Background audio
 
-Core v2.15.0 adds a [native audio launcher](/docs/features/audio/) for the `Audio` system. It can play WAV, MP3, OGG, and FLAC files directly through Core, including a separate background slot that keeps music loaded while games launch in the primary slot.
+Core v2.15.0 adds a [native audio launcher](/docs/play/audio/) for the `Audio` system. It can play WAV, MP3, OGG, and FLAC files directly through Core, including a separate background slot that keeps music loaded while games launch in the primary slot.
 
 Background playlists can repeat one track or the whole playlist. By default, background music pauses when a game starts and resumes when the game quits, so it does not compete with game audio. You can change that per system in [Core config](/docs/core/config/media/#audio).
 
@@ -131,7 +131,7 @@ Background audio is still experimental on MiSTer specifically. It works, but pla
 
 ## Core: Play controls
 
-[Playtime limits](/docs/features/play-controls/#playtime-limits) already let you set daily and per-session limits, and this release focuses on making them more reliable. Core now restores an in-progress session after a restart instead of resetting the timer, and it saves playtime during a session rather than only when a game stops, so a crash or power loss loses less progress.
+[Playtime limits](/docs/play/play-controls/#playtime-limits) already let you set daily and per-session limits, and this release focuses on making them more reliable. Core now restores an in-progress session after a restart instead of resetting the timer, and it saves playtime during a session rather than only when a game stops, so a crash or power loss loses less progress.
 
 Launch guard and media-task pause behavior are also more reliable under heavy library work, so indexing and scraping no longer drown out the media start and stop events these features depend on.
 
@@ -143,7 +143,7 @@ Core can also back up the whole user database now, which was not possible before
 
 ## Core: Metadata and artwork
 
-Core now includes a [`media-folder` scraper](/docs/features/scraping/#media-folder) for EmulationStation-style artwork folders. This is useful when you have `media/images`, `media/boxart`, `media/screenshot`, and similar folders but no `gamelist.xml`.
+Core now includes a [`media-folder` scraper](/docs/library/scraping/#media-folder) for EmulationStation-style artwork folders. This is useful when you have `media/images`, `media/boxart`, `media/screenshot`, and similar folders but no `gamelist.xml`.
 
 The `gamelist.xml` scraper also shares the same local artwork fallback. When a system exists in more than one indexed root, Core checks each root's `media/` folder in root order, so ROMs and artwork can live on different roots and still match.
 
@@ -157,7 +157,7 @@ For clients, Core adds `media.browse.index`, which returns browse buckets with c
 
 ## Core: Launching and platforms
 
-Core can now expose [launchable items](/docs/features/launchers/#launchables) that do not have normal files behind them. On MiSTer, that starts with supported `_Other` cores such as Chess, Flappy Bird, Game of Life, and similar ROM-less cores. The 3S-ARM port of Street Fighter III: 3rd Strike is exposed as Arcade media.
+Core can now expose [launchable items](/docs/library/launchers/#launchables) that do not have normal files behind them. On MiSTer, that starts with supported `_Other` cores such as Chess, Flappy Bird, Game of Life, and similar ROM-less cores. The 3S-ARM port of Street Fighter III: 3rd Strike is exposed as Arcade media.
 
 MiSTer scanning and launching also get several updates: `.mgl` files in games folders can be indexed, AmigaVision launch paths and display names are cleaner, GameGear2P and GenesisPlus/MD+ system definitions are available, and Sinden Lightgun launchers prefer the modern `Light Gun/<Core>-Sinden.rbf` path with the legacy `_Sinden` path as a fallback.
 

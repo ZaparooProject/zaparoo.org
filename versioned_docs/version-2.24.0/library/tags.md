@@ -168,7 +168,7 @@ A few tags are set by you rather than read from a filename. Favorites, likes, di
 | `user:liked`, `user:disliked` | Liked or disliked. Disliking clears favorite and liked |
 | `user:playlater` | Saved to play later |
 | `user:hidden` | Hidden from browsing, search, and random picks. A card or script still launches it |
-| `user:deck:<id>` | In the [deck](./playlists.md#deck) with that ID. Set by the deck, not by hand |
+| `user:deck:<id>` | In the [deck](../play/playlists.md#deck) with that ID. Set by the deck, not by hand |
 
 ## Tags are stable
 

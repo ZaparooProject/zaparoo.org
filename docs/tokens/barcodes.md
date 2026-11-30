@@ -8,7 +8,7 @@ keywords: [zaparoo barcodes, barcode game launcher, upc game launch zaparoo, bar
 
 # Barcodes
 
-Barcodes found on real products, like the UPC on the back of a game box, can be used as tokens in Zaparoo. Product barcodes usually identify an item instead of storing a command, so you use [mappings](../features/mappings.md) to assign [ZapScript](../zapscript/index.md) to each barcode value.
+Barcodes found on real products, like the UPC on the back of a game box, can be used as tokens in Zaparoo. Product barcodes usually identify an item instead of storing a command, so you use [mappings](../library/mappings.md) to assign [ZapScript](../zapscript/index.md) to each barcode value.
 
 This means you can scan the barcode on a physical game case and have it launch that game.
 
@@ -56,4 +56,4 @@ match_pattern = '045496590420'
 zapscript = '@N64/Super Smash Bros.'
 ```
 
-Replace `045496590420` with the value scanned from your game case. See the [mappings documentation](../features/mappings.md) for file locations, matching rules, and API-managed mappings.
+Replace `045496590420` with the value scanned from your game case. See the [mappings documentation](../library/mappings.md) for file locations, matching rules, and API-managed mappings.

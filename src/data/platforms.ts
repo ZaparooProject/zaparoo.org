@@ -221,7 +221,11 @@ export const platforms: readonly PlatformDefinition[] = [
     supportTier: "stable",
     description: "Dedicated Core build for launching games on RePlayOS.",
     wizard: {
-      provides: [CAPABILITIES.USB_PORT, CAPABILITIES.NETWORK],
+      provides: [
+        CAPABILITIES.OPTICAL_DRIVE,
+        CAPABILITIES.USB_PORT,
+        CAPABILITIES.NETWORK,
+      ],
       setup: "Install script",
     },
     download: {

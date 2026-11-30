@@ -60,7 +60,7 @@ Run it from your client's scraper picker. In [Zaparoo Frontend](../frontend/scra
 
 Core matches artwork by filename first, then by title and region. Arcade set archives and ScummVM launch files also match by their catalog titles. A game without matching artwork stays unchanged.
 
-Downloads are stored under `libretro-thumbnails/` in Core's data directory. Normal runs skip games already processed by this source and reuse downloaded files. Use a force re-scrape, called **Replace existing** in Frontend, to process them again and download fresh images. When the thumbnail server cannot be reached, the scraper matches against the images already in that folder.
+Downloads are stored under [`media.image_dir`](../core/config/media.md#image_dir) (which defaults to `images/` in Core's data directory). Normal runs skip games already processed by this source and reuse downloaded files. Use a force re-scrape, called **Replace existing** in Frontend, to process them again and download fresh images. When the thumbnail server cannot be reached, the scraper matches against the images already in that folder.
 
 ### gamedatabase
 
@@ -74,7 +74,7 @@ It runs on its own after a media database update and only fills in what a game i
 
 ### gamelist.xml
 
-The `gamelist.xml` scraper imports EmulationStation metadata from a `gamelist.xml` file in each system's games folder. This is the richer of the two scrapers and brings in both text metadata and artwork.
+The `gamelist.xml` scraper imports EmulationStation metadata from a `gamelist.xml` file in each system's games folder. Compared to the `media-folder` scraper, it brings in both text metadata and artwork.
 
 It imports:
 

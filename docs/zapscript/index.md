@@ -63,7 +63,7 @@ That covers most cards. [Syntax](./syntax.md) explains the rest: escaping, quoti
 - [Input](./input.md): Commands for simulating keyboard and gamepad input
 - [HTTP](./http.md): Commands for making HTTP requests
 - [Playlist](./playlist.md): Commands for managing playlists
-- [Utilities](./utilities.md): Utility commands (stop, profile switching, playtime extension, delay, echo, execute, control, screenshot)
+- [Utilities](./utilities.md): Utility commands (stop, profile switching, playtime extension, delay, echo, execute, write, control, screenshot)
 - [MiSTer](./mister.md): Commands specific to the MiSTer platform
 
 ## Syntax

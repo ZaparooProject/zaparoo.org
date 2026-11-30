@@ -54,11 +54,21 @@ export default function DemoVideo() {
           onClick={toggle}
         >
           {playing ? (
-            <svg fill="currentColor" viewBox="0 0 24 24" className={styles.icon}>
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              className={styles.icon}
+            >
               <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
             </svg>
           ) : (
-            <svg fill="currentColor" viewBox="0 0 24 24" className={styles.icon}>
+            <svg
+              aria-hidden="true"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              className={styles.icon}
+            >
               <path d="M8 5v14l11-7z" />
             </svg>
           )}

@@ -14,11 +14,11 @@ For example, `on_media_start` can flash a lamp or update an LED marquee whenever
 
 | Hook | Config location | When it runs | Can block? | Extra context |
 | --- | --- | --- | --- | --- |
-| `on_scan` | `[readers.scan]` | After a token is scanned, before the token or mapping script runs | Yes, blocks token processing | `scanned` |
-| `on_remove` | `[readers.scan]` | After a token is removed in hold mode | Yes, blocks remove processing and keeps media running | none |
-| `before_exit` | `[[launchers.default]]`, `[[systems.default]]`, `[launchers]` | Before matching media stops or is replaced | No, errors are logged; capped at 30 seconds | none |
-| `before_media_start` | `[launchers]` | Before a media-launching command runs | Yes, blocks launch | `launching` |
-| `on_media_start` | `[launchers]` | After active media is set | No, errors are logged | active media |
+| `on_scan` | `[readers.scan]` | After a token is scanned, before the token or mapping script runs | Yes, blocks token processing | `hook`, `scanned` |
+| `on_remove` | `[readers.scan]` | After a token is removed in hold mode | Yes, blocks remove processing and keeps media running | `hook` |
+| `before_exit` | `[[launchers.default]]`, `[[systems.default]]`, `[launchers]` | Before matching media stops or is replaced | No, errors are logged; capped at 30 seconds | `hook` |
+| `before_media_start` | `[launchers]` | Before a media-launching command runs | Yes, blocks launch | `hook`, `launching` |
+| `on_media_start` | `[launchers]` | After active media is set | No, errors are logged | `hook`, `active_media` |
 | `on_boot` | `[service]` | First Core start after the device boots | No, errors are logged | `hook` |
 | `on_ready` | `[service]` | Every time Core starts and is ready | No, errors are logged | `hook` |
 
@@ -54,7 +54,7 @@ on_media_start = "**http.get:https://example.com/media-started"
 
 ## Exit hooks
 
-`before_exit` runs a script just before media stops or is replaced. It runs when another token launches over the running game, on `stop`, `playlist.stop`, and the `media.stop` API method, when a [playtime limit](./play-controls.md#playtime-limits) stops the game, and on a hold-mode card removal after `on_remove` and `exit_delay`. It does not run when a game is quit from the emulator or frontend itself, because the media is already gone by the time Core notices.
+`before_exit` runs a script just before media stops or is replaced. It runs when another token launches over the running game, on `stop`, `playlist.stop`, and the `media.stop` API method, when a [playtime limit](../play/play-controls.md#playtime-limits) stops the game, and on a hold-mode card removal after `on_remove` and `exit_delay`. It does not run when a game is quit from the emulator or frontend itself, because the media is already gone by the time Core notices.
 
 It can be set at three scopes: a [system](../core/config/launchers.md#before_exit), a [launcher or launcher group](../core/config/launchers.md#launchers-default-before-exit), or [globally](../core/config/launchers.md#launchers-before-exit) for everything else.
 

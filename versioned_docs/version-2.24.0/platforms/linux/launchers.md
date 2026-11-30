@@ -84,7 +84,7 @@ Built-in controls include save state, load state, menu, pause, reset, fast forwa
 
 Core registers a launcher for each emulator below that it finds installed. It looks, in order, for the native executable on `PATH`, in `~/.local/bin`, as an AppImage in `~/Applications` whose file name starts with the emulator name, and finally as a Flatpak in the output of `flatpak list`. Flatpak launches run with read-only access to the game's folder and stop when Core stops them.
 
-Emulators marked "launch by path" have no scanned folders. Core launches a file through them when a token or a [custom launcher](../../features/custom-launchers.md) names the file explicitly. The others scan ES-DE-style folders under each [`launchers.index_root`](../../core/config/launchers.md#index_root), with the folder name shown in the table.
+Emulators marked "launch by path" have no scanned folders. Core launches a file through them when a token or a [custom launcher](../../library/custom-launchers.md) names the file explicitly. The others scan ES-DE-style folders under each [`launchers.index_root`](../../core/config/launchers.md#index_root), with the folder name shown in the table.
 
 | Launcher ID | Emulator | System | Detected as | Files and folder |
 |-------------|----------|--------|-------------|------------------|
@@ -246,7 +246,7 @@ See [LibreELEC](../libreelec.md) for detailed Kodi API setup instructions.
 
 ## Media servers
 
-Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../features/media-servers.md) for setup.
+Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../library/media-servers.md) for setup.
 
 ## Web Browser
 

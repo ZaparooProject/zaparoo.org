@@ -1,0 +1,36 @@
+---
+description: "Automate Zaparoo Core with hooks and event publishers, or connect Zaparoo to Home Assistant, MQTT, LED marquees, and custom scripts."
+keywords: [zaparoo automation, zaparoo hooks, zaparoo publishers, zaparoo mqtt, zaparoo home assistant, pixelcade]
+---
+
+import { NavCardGroup } from "@site/src/components/DocsNavGrid";
+import { Radio, Webhook } from "lucide-react";
+
+# Automation
+
+Connect [Zaparoo Core](../core/index.md) to scripts, smart-home setups, lighting, marquees, and other software on your network.
+
+<NavCardGroup
+  cards={[
+    {
+      icon: Webhook,
+      title: "Hooks",
+      description: "Run ZapScript automatically when a token is scanned, media starts or exits, or Core becomes ready.",
+      link: "./hooks/",
+      umamiEvent: "automation-hub-hooks",
+    },
+    {
+      icon: Radio,
+      title: "Publishers",
+      description: "Send real-time Core events to MQTT brokers and PixelCade LED displays.",
+      link: "./publishers/",
+      umamiEvent: "automation-hub-publishers",
+    },
+  ]}
+/>
+
+## Other automation tools
+
+- **[ZapScript](../zapscript/index.md):** Write commands, HTTP requests, keyboard/gamepad input, and conditionals onto tokens or inside hooks.
+- **[MQTT reader](../readers/mqtt.md) and [file reader](../readers/file.md):** Trigger Zaparoo scans from Home Assistant, scripts, or external apps without physical reader hardware.
+- **[Core API](../core/api/index.md):** Control Core directly over local JSON-RPC from your own software or scripts.

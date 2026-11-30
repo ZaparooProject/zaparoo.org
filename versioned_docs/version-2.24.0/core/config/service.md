@@ -62,7 +62,7 @@ filter = [
 | ------- | ------ | ------- |
 | on_boot | string |         |
 
-`on_boot` is a [hook](../../features/hooks.md#service-startup-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs after Core initializes, only on the first Core start for the current operating system boot.
+`on_boot` is a [hook](../../automation/hooks.md#service-startup-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs after Core initializes, only on the first Core start for the current operating system boot.
 
 ```toml
 [service]
@@ -77,7 +77,7 @@ If Core cannot detect boot state, `on_boot` is skipped and a warning is logged.
 | -------- | ------ | ------- |
 | on_ready | string |         |
 
-`on_ready` is a [hook](../../features/hooks.md#service-startup-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs after Core initializes on every service start. On platforms that report service readiness, Core waits for that readiness signal first.
+`on_ready` is a [hook](../../automation/hooks.md#service-startup-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs after Core initializes on every service start. On platforms that report service readiness, Core waits for that readiness signal first.
 
 ```toml
 [service]
@@ -212,7 +212,7 @@ When the key is not set, Core uses the platform default: `true` on Linux, SteamO
 encryption = true
 ```
 
-Paired clients can have admin or member permissions. Requiring encryption makes these restrictions enforceable because every remote client must identify itself through pairing. When encryption is off, MiSTer, Batocera, LibreELEC, and RePlayOS still let unpaired remote clients use the API; every other platform requires remote clients to pair or send an [API key](#api-keys) regardless. Manage pairing, roles, and this setting under **Settings > Clients** in the [terminal UI](../tui.md#managing-profiles).
+Paired clients can have admin or member permissions. Requiring encryption makes these restrictions enforceable because every remote client must identify itself through pairing. When encryption is off, MiSTer, MiSTeX, Batocera, LibreELEC, and RePlayOS still let unpaired remote clients use the API; every other platform requires remote clients to pair or send an [API key](#api-keys) regardless. Manage pairing, roles, and this setting under **Settings > Clients** in the [terminal UI](../tui.md#managing-profiles).
 
 ### allow_run
 
@@ -334,7 +334,7 @@ enabled = true
 
 #### service.publishers.mqtt
 
-`service.publishers.mqtt` configures MQTT publishers for broadcasting Core events. See the [Publishers](../../features/publishers.md#mqtt) feature page for an overview. It's a sub-section that can be defined multiple times, and must have this header: `[[service.publishers.mqtt]]`
+`service.publishers.mqtt` configures MQTT publishers for broadcasting Core events. See [Publishers](../../automation/publishers.md#mqtt) for an overview. It's a sub-section that can be defined multiple times, and must have this header: `[[service.publishers.mqtt]]`
 
 Pay attention to the double pairs of square brackets. Each defined MQTT publisher section must have its own header.
 
@@ -417,7 +417,7 @@ Available event types match the [Core API notification types](../api/notificatio
 
 #### service.publishers.pixelcade
 
-`service.publishers.pixelcade` configures [PixelCade](https://pixelcade.org) publishers that display game marquee artwork on PixelCade LED displays. See the [Publishers](../../features/publishers.md#pixelcade) feature page for an overview. It can be defined multiple times and must use this header: `[[service.publishers.pixelcade]]`
+`service.publishers.pixelcade` configures [PixelCade](https://pixelcade.org) publishers that display game marquee artwork on PixelCade LED displays. See [Publishers](../../automation/publishers.md#pixelcade) for an overview. It can be defined multiple times and must use this header: `[[service.publishers.pixelcade]]`
 
 On `media.started`, the publisher sends a GET request to the PixelCade arcade endpoint, mapping the Zaparoo system ID to the matching PixelCade console folder.
 
@@ -495,11 +495,11 @@ filter = [
 Available event types match the [Core API notification types](../api/notifications.md).
 
 
-## Auth File
+## Auth file
 
 A separate TOML file called `auth.toml`, alongside the config file, can be created which defines credentials for remote connections.
 
-### API Keys
+### API keys
 
 :::warning
 API key authentication is a basic access control measure, not a security feature. Connections are unencrypted and keys can be intercepted by anyone on your network.
@@ -523,7 +523,7 @@ http://zaparoo:7497/api/v1/launch?key=your-secret-key-here
 
 Localhost connections are always allowed without authentication, so the CLI and TUI continue to work without configuration.
 
-### Remote Credentials
+### Remote credentials
 
 Define credentials used when Core connects to remote endpoints:
 
@@ -533,9 +533,9 @@ username = "myaccount"
 password = "Password123"
 ```
 
-For a service that takes a token, set `bearer` instead of a username and password, as for an older [RomM server](../../features/media-servers.md#romm).
+For a service that takes a token, set `bearer` instead of a username and password, as for an older [RomM server](../../library/media-servers.md#romm).
 
-### URL Matching
+### URL matching
 
 When a remote endpoint matches against the URL key, the credential set will be attached to the request. Matching uses a 3-step fallback:
 
@@ -555,7 +555,7 @@ username = "any_scheme"
 password = "pass"
 ```
 
-### Scheme Aliases
+### Scheme aliases
 
 These scheme aliases are recognized:
 

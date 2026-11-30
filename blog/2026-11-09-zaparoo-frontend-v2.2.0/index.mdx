@@ -74,7 +74,7 @@ The new **Decks** screen lists your [decks](/docs/online/#cards-and-decks), incl
 
 ## Background music
 
-**Settings > Background music** is a full player for Core's [background music](/docs/features/audio/#background-music), with the cover, title, artist, and album of what's playing, plus shuffle, repeat, skip (also on L and R), and volume. **Browse music** starts a folder from any track, and **Add item...** puts the player on the Hub.
+**Settings > Background music** is a full player for Core's [background music](/docs/play/audio/#background-music), with the cover, title, artist, and album of what's playing, plus shuffle, repeat, skip (also on L and R), and volume. **Browse music** starts a folder from any track, and **Add item...** puts the player on the Hub.
 
 <img
   src={useBaseUrl("/img/blog/frontend-v2.2.0/music-player-frontend.png")}
@@ -235,9 +235,9 @@ Thanks to Andrea Bogazzi, CRT mode has sharper text and icons, tighter margins, 
 
 ### Music and radio
 
-Core now plays internet radio. Launch a station's stream URL from a card, add `?slot=background` to keep it playing behind your games, and the station's song titles come through as the current track. It handles Icecast and Shoutcast stations, `.pls` and `.m3u` links, and HLS streams. See [Internet radio](/docs/features/audio/#internet-radio).
+Core now plays internet radio. Launch a station's stream URL from a card, add `?slot=background` to keep it playing behind your games, and the station's song titles come through as the current track. It handles Icecast and Shoutcast stations, `.pls` and `.m3u` links, and HLS streams. See [Internet radio](/docs/play/audio/#internet-radio).
 
-It also plays video game music and MIDI files. VGM, NSF, GBS, HES, KSS, and SPC files [play directly](/docs/features/audio/#supported-files), and the `next` and `previous` controls move through the tracks of a whole soundtrack in one file. MIDI plays through a built-in FM synth, or through a SoundFont you set with [`midi_soundfont`](/docs/core/config/media/#midi_soundfont).
+It also plays video game music and MIDI files. VGM, NSF, GBS, HES, KSS, and SPC files [play directly](/docs/play/audio/#supported-files), and the `next` and `previous` controls move through the tracks of a whole soundtrack in one file. MIDI plays through a built-in FM synth, or through a SoundFont you set with [`midi_soundfont`](/docs/core/config/media/#midi_soundfont).
 
 - [`music_volume`](/docs/core/config/media/#music_volume) sets the volume of music separately from scan sounds.
 - [`music_autoplay`](/docs/core/config/media/#music_autoplay) resumes your last background playlist when the device boots. It's on by default, and a playlist you stopped yourself stays stopped.

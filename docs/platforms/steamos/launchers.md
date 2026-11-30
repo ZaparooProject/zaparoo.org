@@ -6,7 +6,7 @@ keywords: [zaparoo steamos launchers, steam deck emudeck nfc, retrodeck zaparoo,
 
 # Launchers
 
-How Zaparoo Core starts games on SteamOS. Install and reader setup are on the [SteamOS](./index.md) page. For a launcher that isn't listed here, write a [custom launcher](../../features/custom-launchers.md).
+How Zaparoo Core starts games on SteamOS. Install and reader setup are on the [SteamOS](./index.md) page. For a launcher that isn't listed here, write a [custom launcher](../../library/custom-launchers.md).
 
 ## Steam
 
@@ -126,7 +126,7 @@ Replace `kodi:8080` with your Kodi instance's address and web interface port.
 
 ## Media servers
 
-Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../features/media-servers.md) for setup.
+Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../library/media-servers.md) for setup.
 
 ## Zaparoo Runtime and Gaming Mode
 

@@ -118,11 +118,11 @@ Scripts are left out of [`**launch.random:all`](/docs/zapscript/launch/#launchra
 
 If you use Update All's artwork and manual databases, Core now imports them when a media database update finishes. It fills in games that have no artwork or details yet and leaves everything else alone, so nothing you've already imported is replaced. When neither your packs nor your games have changed, it skips the work.
 
-It also reads screenshot and title-screen packs installed in the same format. To replace existing artwork, run the `mister-docs` source yourself with **Replace existing** turned on. See [mister-docs](/docs/features/scraping/#mister-docs).
+It also reads screenshot and title-screen packs installed in the same format. To replace existing artwork, run the `mister-docs` source yourself with **Replace existing** turned on. See [mister-docs](/docs/library/scraping/#mister-docs).
 
 ### Library and launch changes
 
-- Folder artwork can go in `media/folders/`, apart from your game artwork. See [media-folder](/docs/features/scraping/#media-folder).
+- Folder artwork can go in `media/folders/`, apart from your game artwork. See [media-folder](/docs/library/scraping/#media-folder).
 - On Android, [Library sync](/docs/online/#library-sync) no longer uploads every installed app. Games stay under the Android system and other apps move to Applications, which isn't synced. Update the media database to move apps you've already indexed.
 - A `<system>/<path>` launch now finds files with no extension and files inside a ZIP.
 

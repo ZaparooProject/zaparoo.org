@@ -17,7 +17,7 @@ Core coordinates the main Zaparoo system:
 - Reads token data from NFC tags, NFC toys, QR codes, barcodes, optical discs, and mapped sources.
 - Applies mappings and runs ZapScript for launches, input actions, playlists, and other commands.
 - Builds and searches the local media database so scans can match games, apps, videos, scripts, and other launchable files.
-- Starts, monitors, and controls media through built-in or custom [launchers](../features/launchers.md).
+- Starts, monitors, and controls media through built-in or custom [launchers](../library/launchers.md).
 - Publishes the [Core API](./api/index.md), a local JSON-RPC API used by the app, web UI, CLI, and integrations.
 
 ## Installing and controlling Core
@@ -46,7 +46,7 @@ Core checks for new releases on its own and can install them in place when you o
 
 Core keeps a rebuildable media database so the app, Web UI, TUI, and ZapScript can search for games and other launchable media. Update it after adding files, installing games in a supported launcher, or changing launcher paths. Scraping is a separate step that imports local metadata and artwork into those indexed records.
 
-The [media database and scraping guide](../features/scraping.md) explains how to update all systems or selected systems, run scrapers, and recover a damaged media database without deleting favorites, history, mappings, or launcher overrides.
+The [media database and scraping guide](../library/scraping.md) explains how to update all systems or selected systems, run scrapers, and recover a damaged media database without deleting favorites, history, mappings, or launcher overrides.
 
 ## Maintenance and troubleshooting
 
@@ -57,8 +57,8 @@ Use these starting points for Core maintenance tasks:
 | Reload settings, mappings, or launchers | [Reload Core from the TUI](./tui.md#reload-core) or [command line](./cli.md#reload-core) |
 | Restart or manage the Core service | [Platform command-line flags](./cli.md#platform-flags) and your [platform guide](../platforms/index.mdx) |
 | Find, view, or export logs | [TUI logs](./tui.md#logs) and the log path in your [platform guide](../platforms/index.mdx) |
-| Update the media database or run a scraper | [Media database and scraping](../features/scraping.md) |
-| Back up before making changes | [Device backups](../features/backups.md), local for free or automatic with Warp |
+| Update the media database or run a scraper | [Media database and scraping](../library/scraping.md) |
+| Back up before making changes | [Device backups](../play/backups.md), local for free or automatic with Warp |
 | Edit `config.toml` | [Configuration reference](./config/index.md) |
 | Recover a corrupt media database | [Database recovery](./cli.md#database-recovery) |
 | Update Core | [Core updates](./updates.md); Update All on MiSTer and the Content Downloader on Batocera when they installed Core |
@@ -68,7 +68,7 @@ Direct uninstall instructions are available for [MiSTer](../platforms/mister/ind
 
 ## Features and customization
 
-Core includes optional features for larger setups and custom workflows. The [features section](../features/index.md) covers device backups, profiles, playlists, audio playback, play controls, mappings, tags, scraping, systems, hooks, launchers, and publishers.
+Core includes optional features for larger setups and custom workflows. See [Play and Household](../play/index.mdx) for backups, playlists, audio, play controls, and profiles, [Library and Launching](../library/index.mdx) for scraping, mappings, tags, launchers, media servers, and systems, and [Automation](../automation/index.mdx) for hooks and publishers.
 
 If you are setting up hardware, start with the [readers](../readers/index.md) and [tokens](../tokens/index.md) sections first. If you already have a reader working and want to control what a scan does, start with [ZapScript](../zapscript/index.md).
 

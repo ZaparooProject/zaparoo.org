@@ -73,7 +73,7 @@ The App updates itself on iOS and Android: with v1.14.1 installed, v1.15.0 downl
 - **Custom Zaparoo Online servers use one key now.** [`online_base_url`](/docs/core/config/service/#online_base_url) under `[service]` replaces the three old `base_url` keys, which are ignored from now on.
 - **A `[[launchers.default]]` entry naming a launcher now beats one naming its group**, wherever the two sit in the file.
 - **Virtual systems use `categories` now.** Custom launchers with `kind = "virtual_system"` take a `categories` list. The old `category` key still works.
-- **Genre and series tags changed.** Genres come from Core's own list, series are `search:franchise:` tags, and the `gamegenre` and `gamefamily` types are gone, so check any filters that used them. For now the App's game details show genres as raw values like `shmup:v`, with no series row. See [tags](/docs/features/tags/#tags-are-stable).
+- **Genre and series tags changed.** Genres come from Core's own list, series are `search:franchise:` tags, and the `gamegenre` and `gamefamily` types are gone, so check any filters that used them. For now the App's game details show genres as raw values like `shmup:v`, with no series row. See [tags](/docs/library/tags/#tags-are-stable).
 - **SteamOS backups no longer include the EmuDeck and RetroDECK `bios` folders, and a backup taken before this update will not restore.** Keep your own copy of those files, and take a fresh backup after updating.
 - **Update the media database, then scrape again.** Multi-disc sets, folder artwork, hidden entries, and the new tag values need a fresh index, and MiSTer scrapers pick up the arcade and shared-folder fixes below.
 - **CDTV on MiSTer needs a saved preset.** See [Commodore CDTV](/docs/platforms/mister/launchers/#commodore-cdtv).
@@ -89,11 +89,11 @@ The App updates itself on iOS and Android: with v1.14.1 installed, v1.15.0 downl
 
 **Applies to:** All Core platforms, in the App and the web UI. Library sync needs a linked [Zaparoo Online](/docs/online/) account.
 
-A deck is a list of games and scripts saved on your device that plays as a [playlist](/docs/features/playlists/#deck). A card written for a deck keeps working when you change what is in it.
+A deck is a list of games and scripts saved on your device that plays as a [playlist](/docs/play/playlists/#deck). A card written for a deck keeps working when you change what is in it.
 
 - **Build decks in the App.** Start one with **New deck** on the Create tab, or **Add to deck** on any game's details. Add games from a search, your own ZapScript, or a virtual card by its ID, then drag to reorder. A deck holds up to 120 items.
 - **Play, open, write, or share.** **Play** starts the deck, **Open** shows a menu to [pick an item](/docs/zapscript/playlist/#playlistopen), **Write** puts it on a card, and **Share** copies a link to it.
-- **Like, dislike, and play later.** These sit next to favorite on a game's details and on Now Playing, and each has its own collection under **Collections** in the Library tab. Each is also a [tag you can filter on](/docs/features/tags/#user-tags). Frontend does not have these buttons yet.
+- **Like, dislike, and play later.** These sit next to favorite on a game's details and on Now Playing, and each has its own collection under **Collections** in the Library tab. Each is also a [tag you can filter on](/docs/library/tags/#user-tags). Frontend does not have these buttons yet.
 - **Library sync.** A free setting, off by default. Turn on **Sync library** on the App's **Zaparoo Online** settings page, or **Library sync** under **Settings > Online** in the TUI, and your favorites, likes, play later list, and decks stay the same on every linked device and in Online's **Library** and **Decks** pages, within seconds. A deck edited in two places keeps both sets of changes, and hidden entries stay on the device. Your game list is uploaded too, so remote control and deck building in Online know what each device can play. See [Library sync](/docs/online/#library-sync).
 - **Manage a device's Online settings from the App,** signed in or not: Library sync, remote control, the **All online features** switch, and unlinking. This needs an admin or local connection to Core.
 - **Deck links work offline.** Scan a Zap Link to a shared deck once and Core keeps a copy that opens without a connection. Someone else's deck is read-only, and so is one your Online account has locked.
@@ -121,11 +121,11 @@ A deck is a list of games and scripts saved on your device that plays as a [play
 
 Core launches virtual pinball tables through [PinUP Popper](/docs/platforms/windows/launchers/#pinup-popper). It indexes every table in Popper's database under the `Pinball` system and asks Popper to start and stop them, so your launch scripts, PuP-Packs, and DOF setup keep working. Visual Pinball, Future Pinball, Pinball FX, Pinball M, Zaccaria, and Pro Pinball tables are tracked as running games, so hold mode and playtime limits behave as they do everywhere else.
 
-A `pinup-popper` scraper imports each table's year, manufacturer, player count, notes, and wheel, playfield, backglass, and flyer images from Popper's own library. It runs on its own after a media database update. See [pinup-popper](/docs/features/scraping/#pinup-popper).
+A `pinup-popper` scraper imports each table's year, manufacturer, player count, notes, and wheel, playfield, backglass, and flyer images from Popper's own library. It runs on its own after a media database update. See [pinup-popper](/docs/library/scraping/#pinup-popper).
 
 ## Readers and scanning
 
-- **Tap mode leaves the running game alone.** Any card, mapping, or script that lands on the game already playing is skipped, playtime and playlists carry on, and other commands on the card still run. [Launch guard](/docs/features/play-controls/#launch-guard) no longer asks you to confirm a tap that would change nothing. Hold mode and API launches are unchanged.
+- **Tap mode leaves the running game alone.** Any card, mapping, or script that lands on the game already playing is skipped, playtime and playlists carry on, and other commands on the card still run. [Launch guard](/docs/play/play-controls/#launch-guard) no longer asks you to confirm a tap that would change nothing. Hold mode and API launches are unchanged.
 - **PN532Killer readers are supported** in UART mode, like any [PN532 USB](/docs/readers/nfc/pn532-usb/) reader. Thanks to Trey Turner.
 - **Unplugged readers go quietly.** USB readers no longer reappear and vanish every second in the log after being unplugged.
 - **Auto-detect stops re-probing** serial devices that are not a PN532, and the log lists the ports it actually tried.
@@ -138,7 +138,7 @@ A `pinup-popper` scraper imports each table's year, manufacturer, player count, 
 ## Library and scraping
 
 - **Multi-disc games are one game.** A folder of loose disc images with one title, in `.cue`, `.chd`, `.iso`, `.bin`, `.img`, or `.pbp`, shows and launches as one item, like an `.m3u` folder already did. You can still open the folder to pick a disc.
-- **Folders can have artwork.** The `media-folder` scraper picks up an image named after any folder. See [media-folder](/docs/features/scraping/#media-folder).
+- **Folders can have artwork.** The `media-folder` scraper picks up an image named after any folder. See [media-folder](/docs/library/scraping/#media-folder).
 - **Hide entries you do not want to see.** A `user:hidden` tag removes an entry from browse, search, and random picks while cards and scripts still launch it. No App or Frontend button yet.
 - **Tags stay consistent.** Scrapers map their sources' genres, series, regions, and arcade boards onto Core's own lists and drop anything that does not fit, so a filter means the same thing wherever the metadata came from. New scraped tags show up without a reindex, and `(Revision B)` or Redump's `(RE1)` in a filename count as revisions.
 - **Scrape one game or one folder,** and a scrape interrupted by a restart carries on where it stopped. Frontend already offers this on a game's options menu.
@@ -165,12 +165,12 @@ Config handling got sturdier in the same change: a bad entry is skipped instead 
 
 ## MiSTer
 
-- **Arcade metadata from the MiSTer catalog.** The `mister-arcade` scraper fills in year, developer, genre, players, controls, and monitor rotation for every arcade game in the catalog Core already downloads. It runs on its own after an arcade index and only fills what is empty. MiSTeX gets it too. See [mister-arcade](/docs/features/scraping/#mister-arcade).
+- **Arcade metadata from the MiSTer catalog.** The `mister-arcade` scraper fills in year, developer, genre, players, controls, and monitor rotation for every arcade game in the catalog Core already downloads. It runs on its own after an arcade index and only fills what is empty. MiSTeX gets it too. See [mister-arcade](/docs/library/scraping/#mister-arcade).
 - **Arcade Organizer folders, if you want them.** Set [`scan_duplicates = true`](/docs/core/config/launchers/#scan_duplicates) on the `Arcade` launcher and reindex to browse those folders again. Every copy becomes its own entry, so the arcade library grows several times over and indexing takes longer.
 - **Commodore CDTV.** CD images in a `CDTV` folder launch through Minimig using a saved `CDTV` preset. See [Commodore CDTV](/docs/platforms/mister/launchers/#commodore-cdtv).
 - **DVD Player.** `.iso` images in a `DVD` folder launch through the DVD core, with a `HybridDVDPlayer` launcher for the hybrid core.
 - **Kitrinx NGPC is preferred** when installed, with Jotego's core as the fallback.
-- **Arcade gamelists match by set name.** A Skraper pack that lists `pacman.zip` now matches the `.mra` for that set, artwork included, through a custom bundle. See [MiSTer arcade gamelists](/docs/features/scraping/#mister-arcade-gamelists).
+- **Arcade gamelists match by set name.** A Skraper pack that lists `pacman.zip` now matches the `.mra` for that set, artwork included, through a custom bundle. See [MiSTer arcade gamelists](/docs/library/scraping/#mister-arcade-gamelists).
 - **Shared folders keep their artwork straight.** Systems that share a folder, like Game Boy and Game Boy Color in `GAMEBOY`, no longer pick up each other's gamelist entries.
 - **ScummVM games get metadata and artwork,** including multi-language games that share one folder and variants kept in subfolders. Reindex ScummVM after updating.
 - **Scripts can tell who launched them.** `**mister.script` takes a [`launch_origin_id`](/docs/zapscript/mister/#misterscript) option that the script reads as `LAUNCH_ORIGIN_ID`.
@@ -179,10 +179,10 @@ Config handling got sturdier in the same change: a bad entry is skipped instead 
 
 ## Launchers
 
-- **RetroArch disc controls.** The built-in RetroArch launchers on Linux and SteamOS accept `toggle_tray`, `next`, and `previous` [control actions](/docs/features/launchers/#launcher-controls), so a card can swap discs without restarting the game. RetroArch does not report whether the swap worked.
+- **RetroArch disc controls.** The built-in RetroArch launchers on Linux and SteamOS accept `toggle_tray`, `next`, and `previous` [control actions](/docs/library/launchers/#launcher-controls), so a card can swap discs without restarting the game. RetroArch does not report whether the swap worked.
 - **Steam games that are not installed open their details page** instead of being handed to Steam, without stopping the game you are playing.
 - **SteamOS launches can be hosted by a frontend.** A frontend Steam launched, like a coming release of Zaparoo Frontend, can run the emulator itself so you do not end up with two Steam apps open for one game.
-- **One `before_exit` for a whole family of launchers.** Set it on a [`[[launchers.default]]`](/docs/core/config/launchers/#launchers-default-before-exit) entry for a launcher or group, or on [`[launchers]`](/docs/core/config/launchers/#launchers-before-exit) for everything else, instead of repeating it under every system. See [exit hooks](/docs/features/hooks/#exit-hooks).
+- **One `before_exit` for a whole family of launchers.** Set it on a [`[[launchers.default]]`](/docs/core/config/launchers/#launchers-default-before-exit) entry for a launcher or group, or on [`[launchers]`](/docs/core/config/launchers/#launchers-before-exit) for everything else, instead of repeating it under every system. See [exit hooks](/docs/automation/hooks/#exit-hooks).
 - **A missing gamepad no longer stops the service.**
 
 ## Service and diagnostics

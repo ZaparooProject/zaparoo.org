@@ -22,7 +22,7 @@ After Core first runs, it also starts early in MiSTer's boot on every later powe
 
 For manual Core installation, download from the [Downloads page](/downloads/) and copy `zaparoo.sh` to the `Scripts` folder on your SD card.
 
-When Update All installed Core, it also updates it; a `zaparoo.sh` you copied by hand can update itself. See [Core updates](../../core/updates.md). Update All can also install artwork and game manual packs that Core imports with the [mister-docs scraper](../../features/scraping.md#mister-docs).
+When Update All installed Core, it also updates it; a `zaparoo.sh` you copied by hand can update itself. See [Core updates](../../core/updates.md). Update All can also install artwork and game manual packs that Core imports with the [mister-docs scraper](../../library/scraping.md#mister-docs).
 
 :::info Upgrading from TapTo?
 If you previously had TapTo installed, make sure the old `tapto.sh` is removed from your Scripts folder and that `linux/user-startup.sh` no longer references it. Having both services running simultaneously can cause double-launches and detection conflicts. Zaparoo is a direct replacement. Your existing NFC cards will continue to work.
@@ -30,7 +30,7 @@ If you previously had TapTo installed, make sure the old `tapto.sh` is removed f
 
 ### Game tracking
 
-Zaparoo can detect games launched outside of Zaparoo, like games started directly from the MiSTer menu. This is needed for [playtime tracking](../../features/play-controls.md#playtime-limits) to work correctly. Enable the `recents` and `log_file_entry` settings in MiSTer's configuration for the most accurate tracking.
+Zaparoo can detect games launched outside of Zaparoo, like games started directly from the MiSTer menu. This is needed for [playtime tracking](../../play/play-controls.md#playtime-limits) to work correctly. Enable the `recents` and `log_file_entry` settings in MiSTer's configuration for the most accurate tracking.
 
 To enable them:
 
@@ -72,11 +72,11 @@ The `/media/fat` directory is the top level of the SD card. The `/tmp` directory
 
 ## Device profile data
 
-[Device profiles](../../features/profiles.md) automatically separate save files and save states on MiSTer. Existing saves remain under the shared profile, while each personal profile gets separate directories in the active storage location. If you use [RetroAchievements](alternate-launchers.md#retroachievements), Core also switches the RetroAchievements account with each profile.
+[Device profiles](../../play/profiles.md) automatically separate save files and save states on MiSTer. Existing saves remain under the shared profile, while each personal profile gets separate directories in the active storage location. If you use [RetroAchievements](alternate-launchers.md#retroachievements), Core also switches the RetroAchievements account with each profile.
 
 ## Device backups
 
-MiSTer supports portable [device backups](../../features/backups.md) containing Zaparoo data, MiSTer settings, input mappings, saves, save states, profile-specific save directories, shared-profile saves and settings, `names.txt`, the legacy mappings file, and the profile name file. Create local backups from the Core terminal UI, or link Zaparoo Online for cloud snapshots and scheduling.
+MiSTer supports portable [device backups](../../play/backups.md) containing Zaparoo data, MiSTer settings, input mappings, saves, save states, profile-specific save directories, shared-profile saves and settings, `names.txt`, the legacy mappings file, and the profile name file. Create local backups from the Core terminal UI, or link Zaparoo Online for cloud snapshots and scheduling.
 
 ## Readers
 
@@ -91,6 +91,7 @@ MiSTer supports portable [device backups](../../features/backups.md) containing 
 | Barcode and QR | [Serial barcode scanner](../../readers/barcode/index.md) | Supported | Manual config |  |
 | Optical and Media | [Optical Drive](../../readers/optical-drive.md) | Supported | Auto-detected |  |
 | Optical and Media | [External Drive](../../readers/external-drive.md) | Supported | Manual enable |  |
+| Optical and Media | [Epilogue Operator](../../readers/epilogue-operator.md) | Supported | Auto-detected | Requires the Epilogue Operator bridge. |
 | Custom and Virtual | [MQTT Reader](../../readers/mqtt.md) | Supported | Manual config |  |
 | Custom and Virtual | [Simple Serial](../../readers/simple-serial.md) | Supported | Manual config |  |
 | Custom and Virtual | [File Reader](../../readers/file.md) | Supported | Manual config |  |
@@ -102,7 +103,7 @@ Each reader's page has setup steps and troubleshooting. See [readers](../../read
 
 MiSTer supports 100+ systems including consoles, computers, and arcade games. Games launch automatically using the official core folder structure from Downloader.
 
-The RomM launcher downloads games from a RomM server. See [Media Servers](../../features/media-servers.md).
+The RomM launcher downloads games from a RomM server. See [Media Servers](../../library/media-servers.md).
 
 See [Launchers](./launchers.md) for the full list of supported systems, file extensions, special features, and alternate cores.
 
@@ -157,7 +158,7 @@ No. Core runs as a background service and can scan tokens while you continue usi
 
 **Will Zaparoo work with SNAC or through a USB hub?**
 
-Do not plug NFC readers into the SNAC/USER port on MiSTer. It looks like USB but it's not. Use a standard USB port or hub instead. USB hubs are fine!
+Do not plug NFC readers into the SNAC/USER port on MiSTer. It looks like USB but it's not. Use a standard USB port or hub instead. USB hubs work as expected.
 
 **Do my existing TapTo NFC cards work after upgrading to Zaparoo?**
 

@@ -232,7 +232,7 @@ See [LibreELEC](../libreelec.md) for detailed Kodi API setup instructions.
 
 ## Media servers
 
-Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../features/media-servers.md) for setup.
+Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../library/media-servers.md) for setup.
 
 ## Shell scripts
 

@@ -81,11 +81,11 @@ A few need an extra step, all covered on their pages: muOS only starts Core on b
 
 **Applies to:** Plex and Jellyfin on Windows, Linux, SteamOS, Bazzite, ChimeraOS, LibreELEC, Batocera, Knulli, ROCKNIX, and AmberELEC. RomM on every platform that launches games from files, including MiSTer.
 
-Core can link to a Plex or Jellyfin server and add its movies, TV shows, and music to your library. Scan a card and it plays on a Plex or Jellyfin app, like the one on your TV, and the usual [launcher controls](/docs/features/launchers/#launcher-controls) pause, skip, and stop it. A show card plays every episode in order, and album and artist cards play every track. Cards also keep the item's movie, TV, or music database IDs, so they still work after the server rebuilds its library.
+Core can link to a Plex or Jellyfin server and add its movies, TV shows, and music to your library. Scan a card and it plays on a Plex or Jellyfin app, like the one on your TV, and the usual [launcher controls](/docs/library/launchers/#launcher-controls) pause, skip, and stop it. A show card plays every episode in order, and album and artist cards play every track. Cards also keep the item's movie, TV, or music database IDs, so they still work after the server rebuilds its library.
 
-Link a server in the TUI under **Settings > Media servers**, then update the media database. Plex signs in with a code at plex.tv/link, and Jellyfin with a Quick Connect code you enter in a signed-in Jellyfin app. When more than one player is around, name the one to use with `client`. The newer Plex apps for Android TV and Apple TV are found over Cast. See [media servers](/docs/features/media-servers/) for the steps.
+Link a server in the TUI under **Settings > Media servers**, then update the media database. Plex signs in with a code at plex.tv/link, and Jellyfin with a Quick Connect code you enter in a signed-in Jellyfin app. When more than one player is around, name the one to use with `client`. The newer Plex apps for Android TV and Apple TV are found over Cast. See [media servers](/docs/library/media-servers/) for the steps.
 
-[RomM](/docs/features/media-servers/#romm) is linked the same way, and its games show up under their usual systems. The first time you launch one, Core downloads it into that system's game folder and launches it with the normal launcher. After that it plays from the local copy. The `romm` scraper fills in details and artwork from RomM after each update, for RomM's games and for your own copies of games it also has.
+[RomM](/docs/library/media-servers/#romm) is linked the same way, and its games show up under their usual systems. The first time you launch one, Core downloads it into that system's game folder and launches it with the normal launcher. After that it plays from the local copy. The `romm` scraper fills in details and artwork from RomM after each update, for RomM's games and for your own copies of games it also has.
 
 Linking is in the TUI for now. The Zaparoo App can't link servers yet.
 
@@ -97,7 +97,7 @@ Until now, Windows launched emulator games only through a frontend like LaunchBo
 
 [RetroArch](/docs/platforms/windows/launchers/#retroarch) works the same way, including the Steam version, using the cores you have installed. Save states, the menu, pause, and disc swapping all work, and Core turns on RetroArch's network commands with a separate config file rather than editing yours.
 
-[Playnite](/docs/platforms/windows/launchers/#playnite) is a new launcher. With the Zaparoo extension installed, Core indexes your Playnite library and launches games through Playnite, so your Playnite emulator setups still apply. Games you start from Playnite itself show as playing in Zaparoo too. Right-click a game in Playnite and choose **Write to Zaparoo tag** to write a card for it. The `playnite` [scraper](/docs/features/scraping/#playnite) imports Playnite's metadata and covers.
+[Playnite](/docs/platforms/windows/launchers/#playnite) is a new launcher. With the Zaparoo extension installed, Core indexes your Playnite library and launches games through Playnite, so your Playnite emulator setups still apply. Games you start from Playnite itself show as playing in Zaparoo too. Right-click a game in Playnite and choose **Write to Zaparoo tag** to write a card for it. The `playnite` [scraper](/docs/library/scraping/#playnite) imports Playnite's metadata and covers.
 
 ## USB serial adapters
 
@@ -120,29 +120,29 @@ See [standalone emulators](/docs/platforms/linux/launchers/#standalone-emulators
 
 **Applies to:** All Core platforms.
 
-When you quit a game within 30 seconds of the playlist starting it, the playlist still pauses, but it now asks whether to play the next item or stop. A game that never starts, such as one stuck on a missing BIOS, no longer counts as you quitting it. The playlist pauses on it with a **Couldn't start** prompt to try again, skip, or stop. See [moving to the next item](/docs/features/playlists/#moving-to-the-next-item-on-its-own).
+When you quit a game within 30 seconds of the playlist starting it, the playlist still pauses, but it now asks whether to play the next item or stop. A game that never starts, such as one stuck on a missing BIOS, no longer counts as you quitting it. The playlist pauses on it with a **Couldn't start** prompt to try again, skip, or stop. See [moving to the next item](/docs/play/playlists/#moving-to-the-next-item-on-its-own).
 
 Batocera can't show pickers, so it shows the countdown, the pause, and the failure as EmulationStation notices. Scan the card again to continue a paused playlist.
 
-Launching a `.pls`, `.m3u`, or `.m3u8` file now plays it as a [playlist](/docs/features/playlists/#pls-file) from any folder, not only from audio folders, unless a system already uses that file, like `.m3u` for multi-disc games. A playlist file can list other playlist files too.
+Launching a `.pls`, `.m3u`, or `.m3u8` file now plays it as a [playlist](/docs/play/playlists/#pls-file) from any folder, not only from audio folders, unless a system already uses that file, like `.m3u` for multi-disc games. A playlist file can list other playlist files too.
 
 A new scan that launches something also ends a [`**delay`](/docs/zapscript/utilities/#delay) still waiting from an earlier scan.
 
 ## Library
 
-- **Four new systems:** Exelvision EXL 100 (`EXL100`), Philips P2000T (`P2000T`), Philips VG5000 (`VG5000`), and Z-machine (`ZMachine`) for Infocom games. Recalbox indexes all four and RetroPie indexes Z-machine games. See [systems](/docs/features/systems/).
+- **Four new systems:** Exelvision EXL 100 (`EXL100`), Philips P2000T (`P2000T`), Philips VG5000 (`VG5000`), and Z-machine (`ZMachine`) for Infocom games. Recalbox indexes all four and RetroPie indexes Z-machine games. See [systems](/docs/library/systems/).
 - **System folders are found whatever their case**, so `roms/SNES` is indexed as SNES on Linux systems. A folder with the exact name still wins when both exist.
 - **Updating the media database is much faster when little has changed.** Systems with no changes are skipped, which helps most on MiSTer, and browsing, tag lists, and startup are quicker too.
-- **Scrapes can skip artwork.** Turn on **Metadata only (skip art)** in the TUI to import descriptions and tags without images, videos, or manuals. See [running a scrape](/docs/features/scraping/#running-a-scrape).
+- **Scrapes can skip artwork.** Turn on **Metadata only (skip art)** in the TUI to import descriptions and tags without images, videos, or manuals. See [running a scrape](/docs/library/scraping/#running-a-scrape).
 - **MiSTer Intellivision games load with the right format.** A `.bin` or `.int` with a same-named `.cfg` beside it uses CFG mapping, and everything else loads as Raw & Intellicart. See [Intellivision](/docs/platforms/mister/launchers/#intellivision).
 
 ## Backups
 
 **Applies to:** Batocera for settings and saves, all Core platforms for cloud backup.
 
-[Device backups](/docs/features/backups/) on Batocera now include `batocera.conf`, emulator and EmulationStation settings, gamelists, input mappings, saves, and save states, like MiSTer and SteamOS. BIOS files are left out.
+[Device backups](/docs/play/backups/) on Batocera now include `batocera.conf`, emulator and EmulationStation settings, gamelists, input mappings, saves, and save states, like MiSTer and SteamOS. BIOS files are left out.
 
-With [cloud backup](/docs/features/backups/#cloud-backup), the new **Auto Backup** setting backs up shortly after each game stops, so a save from that session doesn't wait for the daily or weekly run. It's on by default and pauses while the schedule is manual. Cloud backups also upload only what changed since the last one, and a run with nothing changed sends nothing.
+With [cloud backup](/docs/play/backups/#cloud-backup), the new **Auto Backup** setting backs up shortly after each game stops, so a save from that session doesn't wait for the daily or weekly run. It's on by default and pauses while the schedule is manual. Cloud backups also upload only what changed since the last one, and a run with nothing changed sends nothing.
 
 A scheduled cloud backup that fails or is skipped is now reported to your account, and the TUI's backup status shows the device's protection, its recovery points, and the last failed or skipped backup.
 
@@ -150,9 +150,9 @@ A scheduled cloud backup that fails or is skipped is now reported to your accoun
 
 **Applies to:** All Core platforms.
 
-Core now has the groundwork for [kiosk mode](/docs/features/profiles/#kiosk-mode), which locks a device so the people using it can only play what you allow, and can't change settings, write cards, or manage profiles. On its own it's of limited use for now. The Zaparoo App and Zaparoo Frontend don't support it yet, and on MiSTer the Zaparoo Main build keeps the menu closed while locked, but reset combinations and the user button can still leave a game. Most of what makes kiosk mode useful comes with those updates.
+Core now has the groundwork for [kiosk mode](/docs/play/profiles/#kiosk-mode), which locks a device so the people using it can only play what you allow, and can't change settings, write cards, or manage profiles. On its own it's of limited use for now. The Zaparoo App and Zaparoo Frontend don't support it yet, and on MiSTer the Zaparoo Main build keeps the menu closed while locked, but reset combinations and the user button can still leave a game. Most of what makes kiosk mode useful comes with those updates.
 
-If you want to try it out, turn it on from **Settings > Kiosk mode** in the TUI. The **Family** preset unlocks with an administrator PIN on the device and limits each profile to the systems you allow. The **Public** preset only unlocks from an app paired as administrator, which no Zaparoo app can do yet, so use [`-profile-reset-pin`](/docs/features/profiles/#recover-profile-access) to get back in. Developers are welcome to build on it with the kiosk API methods [below](#api-changes).
+If you want to try it out, turn it on from **Settings > Kiosk mode** in the TUI. The **Family** preset unlocks with an administrator PIN on the device and limits each profile to the systems you allow. The **Public** preset only unlocks from an app paired as administrator, which no Zaparoo app can do yet, so use [`-profile-reset-pin`](/docs/play/profiles/#recover-profile-access) to get back in. Developers are welcome to build on it with the kiosk API methods [below](#api-changes).
 
 ## Fixes
 

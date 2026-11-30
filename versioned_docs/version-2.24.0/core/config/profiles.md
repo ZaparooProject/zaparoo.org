@@ -17,7 +17,7 @@ require_for_launch = false
 swap_data = true
 ```
 
-The `profiles` section configures device-wide [profile behavior](../../features/profiles.md). Profile names, roles, PINs, and limit overrides are stored in Core's user database rather than this file.
+The `profiles` section configures device-wide [profile behavior](../../play/profiles.md). Profile names, roles, PINs, and limit overrides are stored in Core's user database rather than this file.
 
 ### require_for_launch
 
@@ -64,7 +64,7 @@ warnings = ["10m", "5m", "2m", "1m"]
 
 The `playtime` section configures playtime tracking, limits, and parental controls.
 
-See the [Play Controls documentation](../../features/play-controls.md#playtime-limits) for detailed information and examples.
+See the [Play Controls documentation](../../play/play-controls.md#playtime-limits) for detailed information and examples.
 
 ### retention
 

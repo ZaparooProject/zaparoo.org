@@ -23,7 +23,7 @@ An invalid TOML file can prevent Core from loading any configuration, not just t
 
 ## Window focus
 
-Core brings tracked applications to the foreground after launching them, including minimized windows. It waits up to five seconds for a window owned by the launched process or one of its descendants. This applies to built-in and [custom launchers](../../features/custom-launchers.md) that start a tracked process.
+Core brings tracked applications to the foreground after launching them, including minimized windows. It waits up to five seconds for a window owned by the launched process or one of its descendants. This applies to built-in and [custom launchers](../../library/custom-launchers.md) that start a tracked process.
 
 If an application still opens behind another window, check whether its launcher starts a detached process more than five seconds later. Core cannot focus a window it can no longer associate with the launched process tree.
 
@@ -70,7 +70,7 @@ install_dir = "D:\\LaunchBox"  # Optional custom install directory
 
 ## PinUP Popper
 
-Launches virtual pinball tables through [PinUP Popper](https://www.nailbuster.com/wikipinup/doku.php). Popper is auto-detected from the registry, and tables from every Popper emulator (Visual Pinball, Future Pinball, Pinball FX, and others) are indexed under the `Pinball` system. Popper's own metadata and images are imported after a media database update; see [pinup-popper](../../features/scraping.md#pinup-popper).
+Launches virtual pinball tables through [PinUP Popper](https://www.nailbuster.com/wikipinup/doku.php). Popper is auto-detected from the registry, and tables from every Popper emulator (Visual Pinball, Future Pinball, Pinball FX, and others) are indexed under the `Pinball` system. Popper's own metadata and images are imported after a media database update; see [pinup-popper](../../library/scraping.md#pinup-popper).
 
 To manually launch a table, write `popper://<game_id>` to a token, using the table's GameID from Popper's database.
 
@@ -201,7 +201,7 @@ Playnite must be running with the extension loaded when you update the media dat
 
 To manually create a Playnite game token, write `playnite://<game_id>` to a token, using the game's ID from Playnite. Playnite does not need to be running to launch a game; Core starts it. Games started from Playnite itself also show as playing in Zaparoo.
 
-After a media database update, the `playnite` [scraper](../../features/scraping.md#playnite) imports Playnite's own metadata and cover images.
+After a media database update, the `playnite` [scraper](../../library/scraping.md#playnite) imports Playnite's own metadata and cover images.
 
 ```toml title="config.toml"
 [[launchers.default]]
@@ -232,14 +232,14 @@ launcher = "Dolphin"
 install_dir = 'D:\Emus\Dolphin-x64'
 ```
 
-Emulators scan ES-DE-style folders under each configured [`launchers.index_root`](../../core/config/launchers.md#index_root), so set it to the folder that holds your system folders. Core does not scan for standalone emulator games without it. Each launcher also scans the folder named after its Zaparoo system ID. Launchers marked "launch by path" have no scanned folders; Core launches a file through them when a token or a [custom launcher](../../features/custom-launchers.md) names the file explicitly.
+Emulators scan ES-DE-style folders under each configured [`launchers.index_root`](../../core/config/launchers.md#index_root), so set it to the folder that holds your system folders. Core does not scan for standalone emulator games without it. Each launcher also scans the folder named after its Zaparoo system ID. Launchers marked "launch by path" have no scanned folders; Core launches a file through them when a token or a [custom launcher](../../library/custom-launchers.md) names the file explicitly.
 
 ```toml title="config.toml"
 [launchers]
 index_root = ['D:\ROMs']
 ```
 
-When two emulators can open the same file, the one listed first in the table is used. To pick another, set a [launcher default](../../core/config/launchers.md) or use a [custom launcher](../../features/custom-launchers.md). A custom launcher with the same ID as a built-in one replaces it.
+When two emulators can open the same file, the one listed first in the table is used. To pick another, set a [launcher default](../../core/config/launchers.md) or use a [custom launcher](../../library/custom-launchers.md). A custom launcher with the same ID as a built-in one replaces it.
 
 | Emulator | Launcher IDs | Folders |
 |----------|--------------|---------|
@@ -352,7 +352,7 @@ password = "your_password"
 
 ## Media servers
 
-Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../features/media-servers.md) for setup.
+Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher downloads games from a RomM server, then launches them with the launchers on this page. See [Media Servers](../../library/media-servers.md) for setup.
 
 ## Web Browser
 
@@ -361,7 +361,7 @@ Opens URLs in the default web browser. Supports `http://` and `https://` schemes
 ## Executables
 
 :::danger Security Risk
-Be extremely careful! Executables can do anything, including deleting files and installing malware. Only use this feature if you trust the executable.
+Use caution with this feature. Executables can do anything, including deleting files and installing malware. Only allow executables you trust.
 :::
 
 | System ID | Extensions |
@@ -373,8 +373,8 @@ Executables must be explicitly allowed in `config.toml`:
 ```toml title="config.toml"
 [launchers]
 allow_file = [
-    '^C:\\Games\\.*\\.exe$',
-    '^D:\\Emulators\\.*\\.exe$'
+    '^C:\\Games\\.*\.exe$',
+    '^D:\\Emulators\\.*\.exe$'
 ]
 ```
 
@@ -393,8 +393,8 @@ Scripts must be explicitly allowed in `config.toml`:
 ```toml title="config.toml"
 [launchers]
 allow_file = [
-    '^C:\\Scripts\\.*\\.bat$',
-    '^C:\\Scripts\\.*\\.ahk$'
+    '^C:\\Scripts\\.*\.bat$',
+    '^C:\\Scripts\\.*\.ahk$'
 ]
 ```
 
@@ -417,7 +417,7 @@ execute = "\"D:\\Emulation\\Emulators\\PCSX2-Nightly\\pcsx2-qt.exe\" \"[[media_p
 
 Core runs the `execute` command directly, without a shell. It splits the string into a program and arguments itself (respecting single and double quotes), then starts the program. This stops characters in a ROM path from being treated as shell commands.
 
-Launch the emulator executable directly whenever you can, as in the example above. Quote the program path and `[[media_path]]` separately so paths with spaces (like `D:\Roms\Sony - PlayStation 2\`) stay intact. Running the executable directly also lets Core track the process for [media tracking](../../features/custom-launchers.md).
+Launch the emulator executable directly whenever you can, as in the example above. Quote the program path and `[[media_path]]` separately so paths with spaces (like `D:\Roms\Sony - PlayStation 2\`) stay intact. Running the executable directly also lets Core track the process for [media tracking](../../library/custom-launchers.md).
 
 :::warning Avoid wrapping the command in PowerShell
 Wrapping the launch in PowerShell with `Start-Process -ArgumentList '"[[media_path]]"'` makes PowerShell parse the arguments a second time. It can strip your quotes and split the path on its spaces. A folder name with a space or hyphen like `Sony - PlayStation 2` then breaks, giving errors such as `Unknown parameter: '-'` and launching the emulator with no game. Use a PowerShell wrapper only when you need PowerShell-specific behavior.

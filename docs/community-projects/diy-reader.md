@@ -1,11 +1,11 @@
 ---
-description: "Build a DIY Zaparoo NFC reader for around $10: complete guide with parts list, wiring, and firmware for MiSTer FPGA compatibility."
+description: "Build a DIY Zaparoo NFC reader for around $10: complete guide with parts list, wiring, and 3D-printed case for Zaparoo platforms."
 keywords: [zaparoo diy reader, diy nfc reader mister, zaparoo reader build, cheap nfc reader zaparoo]
 ---
 
 # DIY Reader
 
-This guide explains how to create a low-cost NFC reader using easily available parts. The design is compatible with Zaparoo on MiSTer, and the total cost of a single reader is approximately $10 USD in a small batch of 5 (as of 2024). If you would rather not build one, the ready-made [PN532 USB](../readers/nfc/pn532-usb.md) reader in the <ProductLink href="https://shop.zaparoo.com/" store="shop">Zaparoo Shop</ProductLink> is the same reader with a case.
+This guide explains how to create a low-cost NFC reader using common parts. The design is compatible with Zaparoo Core on every supported platform, and the total cost of a single reader is approximately $10 USD in a small batch of 5 (as of 2024). If you would rather not build one, the ready-made [PN532 USB](../readers/nfc/pn532-usb.md) reader in the <ProductLink href="https://shop.zaparoo.com/" store="shop">Zaparoo Shop</ProductLink> is the same reader with a case.
 
 <img src="/img/docs/community-projects/diy-reader/DIY_Reader_Complete.jpg" alt="A complete DIY Reader build" width="300"/>
 
@@ -33,7 +33,7 @@ Feel free to shop around for components.
 
 ## Serial PCB
 
-This is a custom PCB which allows the PN532 to communicate with the MiSTer over a serial USB connection. It functions the same as a standard USB to serial cable/adapter, but has a better form factor for use in a case and does not risk incorrect voltage issues that have been found in these adapters.
+This is a custom PCB which allows the PN532 to communicate with your Zaparoo device over a serial USB connection. It functions the same as a standard USB to serial cable/adapter, but has a better form factor for use in a case and does not risk incorrect voltage issues that have been found in these adapters.
 This section will explain how to order the PCB from <ProductLink href="https://jlcpcb.com/" store="jlcpcb">JLCPCB</ProductLink>, but any PCB manufacturer will work.
 
 ### Upload gerber file
@@ -128,7 +128,7 @@ Then, place the top piece on top and push it in place into the bottom piece. The
 
 <img src="/img/docs/community-projects/diy-reader/Fully_assembled_DIY_Reader.jpg" alt="Fully assembled DIY Reader" width="300"/>
 
-That is the build done. The reader is plug and play with Zaparoo on a [MiSTer FPGA](../platforms/mister/index.md) and [Commodore 64](../platforms/commodore64.md).
+That is the build done. The reader is plug and play with Zaparoo on [MiSTer FPGA](../platforms/mister/index.md), [Commodore 64](../platforms/commodore64.md), and every other [PN532 USB](../readers/nfc/pn532-usb.md) supported platform.
 
 
 ## Contributors

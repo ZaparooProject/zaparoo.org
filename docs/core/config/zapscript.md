@@ -82,7 +82,7 @@ Command names match the ZapScript command identifier (e.g., `execute`, `http.get
 
 ### zapscript.input
 
-`zapscript.input` is a sub-section of `zapscript` that controls which keys the [`**input.keyboard`](../../zapscript/input.md#inputkeyboard) and [`**input.gamepad`](../../zapscript/input.md#inputgamepad) commands can send. The `allow` and `block` lists also apply to keyboard input that paired member clients send through the API, such as the App's remote keyboard. Localhost and admin clients are exempt.
+`zapscript.input` is a sub-section of `zapscript` that controls which keys the [`**input.keyboard`](../../zapscript/input.md#inputkeyboard), [`**input.text`](../../zapscript/input.md#inputtext), and [`**input.gamepad`](../../zapscript/input.md#inputgamepad) commands can send. The `allow` and `block` lists also apply to keyboard input that paired member clients send through the API, such as the App's remote keyboard. Localhost and admin clients are exempt.
 
 ```toml
 [zapscript.input]

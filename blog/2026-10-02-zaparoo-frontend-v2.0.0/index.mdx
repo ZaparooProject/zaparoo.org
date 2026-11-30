@@ -129,7 +129,7 @@ Core adds **62 launcher definitions** for official and community MiSTer cores, i
 ### Library and launch changes
 
 - Metadata imports use less memory, and Core fixes timeouts in the [terminal UI's scrape setup](/docs/core/tui/#managing-media).
-- ZapScraper's `games/mame/gamelist.xml` output is found automatically for Arcade, without a custom path. See [MiSTer arcade gamelists](/docs/features/scraping/#mister-arcade-gamelists).
+- ZapScraper's `games/mame/gamelist.xml` output is found automatically for Arcade, without a custom path. See [MiSTer arcade gamelists](/docs/library/scraping/#mister-arcade-gamelists).
 - Recognized Arcade set archives and ScummVM launch files get readable titles. `dkong.zip` becomes Donkey Kong and `sky.scummvm` becomes Beneath a Steel Sky. Update the media database to apply them.
 
 There are also fixes for title-based tokens picking the wrong sequel, BIOS files appearing as games, alternate-core screenshots, and tracking games launched from relative MGL paths. Thank you to [Utkarsh Bhangale](https://github.com/kragent66-glitch) for fixing Atari800 cartridge loading and disk booting on MiSTer.

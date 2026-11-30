@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 toc_max_heading_level: 5
-description: "Zaparoo Core config.toml reference for the [audio], [input], [media], and [scraper] sections: volume, background music, input modes, media directories, and scraper defaults."
+description: "Zaparoo Core config.toml reference for the [audio], [input], [media], and [scraper] sections: volume, background music, virtual gamepad, filename tags, images, and scraper defaults."
 keywords: [zaparoo audio config, zaparoo input config, zaparoo media config, zaparoo scraper config, config.toml]
 ---
 
@@ -40,7 +40,7 @@ ready_sound = "custom_ready.ogg"
 | ------ | ----------------- | ------- |
 | volume | integer (0–200)   | 100     |
 
-`volume` sets the playback volume for audio feedback sounds, and for [native audio playback](../../features/audio.md) when `music_volume` is not set. At the default `100`, sounds play at their original recorded level. Lower values quiet them down; higher values amplify, up to double at `200`.
+`volume` sets the playback volume for audio feedback sounds, and for [native audio playback](../../play/audio.md) when `music_volume` is not set. At the default `100`, sounds play at their original recorded level. Lower values quiet them down; higher values amplify, up to double at `200`.
 
 ```toml
 [audio]
@@ -53,7 +53,7 @@ volume = 150  # 50% louder than the original sound
 | ------------ | --------------- | --------------- |
 | music_volume | integer (0–200) | (follows `volume`) |
 
-`music_volume` sets the volume of [native audio playback](../../features/audio.md), such as music and background playlists, separately from scan feedback sounds. It uses the same scale as `volume`, and `0` mutes it. When it is not set, native audio plays at `volume`.
+`music_volume` sets the volume of [native audio playback](../../play/audio.md), such as music and background playlists, separately from scan feedback sounds. It uses the same scale as `volume`, and `0` mutes it. When it is not set, native audio plays at `volume`.
 
 ```toml
 [audio]
@@ -67,7 +67,7 @@ music_volume = 60  # music quieter than scan sounds
 | -------------- | ------- | ------- |
 | music_autoplay | boolean | true    |
 
-`music_autoplay` starts the [background music](../../features/audio.md#background-music) playlist that was open when Core last stopped, the first time Core starts after the device boots. A playlist you stopped yourself stays stopped. Set it to `false` to have the playlist come back paused instead.
+`music_autoplay` starts the [background music](../../play/audio.md#background-music) playlist that was open when Core last stopped, the first time Core starts after the device boots. A playlist you stopped yourself stays stopped. Set it to `false` to have the playlist come back paused instead.
 
 ```toml
 [audio]
@@ -80,7 +80,7 @@ music_autoplay = false
 | --------- | ------- | ------- |
 | normalize | boolean | true    |
 
-`normalize` levels [native audio playback](../../features/audio.md), including [internet radio](../../features/audio.md#internet-radio), to a common loudness so tracks and stations play at a similar volume. It uses a file's ReplayGain tags when it has them. Set it to `false` to play everything at its original level.
+`normalize` levels [native audio playback](../../play/audio.md), including [internet radio](../../play/audio.md#internet-radio), to a common loudness so tracks and stations play at a similar volume. It uses a file's ReplayGain tags when it has them. Set it to `false` to play everything at its original level.
 
 ```toml
 [audio]
@@ -93,7 +93,7 @@ normalize = false
 | -------------- | ------ | ------------------ |
 | midi_soundfont | string | (built-in FM synth) |
 
-`midi_soundfont` sets a SoundFont (`.sf2`) file for [MIDI playback](../../features/audio.md#supported-files). A relative path resolves to `<data_dir>/assets/`. When it is not set, or the SoundFont fails to load, MIDI files play through a built-in FM synthesizer.
+`midi_soundfont` sets a SoundFont (`.sf2`) file for [MIDI playback](../../play/audio.md#supported-files). A relative path resolves to `<data_dir>/assets/`. When it is not set, or the SoundFont fails to load, MIDI files play through a built-in FM synthesizer.
 
 ```toml
 [audio]
@@ -164,7 +164,7 @@ Configuration works the same as [`success_sound`](#success_sound):
 | ------------- | ------ | ------------------ |
 | pending_sound | string | (embedded default) |
 
-`pending_sound` specifies a custom audio file to play when a token is staged by [launch guard](../../features/play-controls.md#launch-guard). Supports WAV, MP3, OGG, and FLAC formats.
+`pending_sound` specifies a custom audio file to play when a token is staged by [launch guard](../../play/play-controls.md#launch-guard). Supports WAV, MP3, OGG, and FLAC formats.
 
 ```toml
 [audio]
@@ -222,7 +222,7 @@ gamepad_enabled = true
 
 Platform defaults:
 - **MiSTer**: Enabled by default
-- **Batocera**: Disabled by default (may conflict with some emulators)
+- **Batocera, Knulli, ROCKNIX, AmberELEC, muOS, RePlayOS**: Disabled by default (can conflict with built-in frontends or emulators)
 - **Windows**: Disabled by default, and needs the ViGEmBus driver offered by the [installer](../../platforms/windows/index.md#input)
 - **Other platforms**: Enabled by default
 
@@ -254,7 +254,7 @@ filename_tags = true
 
 When enabled, Core extracts metadata tags from filenames like `(USA)`, `(En)`, `(Rev 1)` to help with conflict resolution and media matching.
 
-See the [Tags documentation](../../features/tags.md) for detailed information about tag parsing and usage.
+See the [Tags documentation](../../library/tags.md) for detailed information about tag parsing and usage.
 
 ### default_regions
 
@@ -294,7 +294,7 @@ Languages are checked in order. Common language codes: `en`, `es`, `fr`, `de`, `
 | --------- | ------ | -------- |
 | image_dir | string | `images` in Core's data folder |
 
-`image_dir` is the folder for images downloaded by the `libretro-thumbnails` [scraper](../../features/scraping.md#libretro-thumbnails) and for Core's generated thumbnail cache. Use an absolute path, since a relative one resolves against the folder holding the Core executable.
+`image_dir` is the folder for images downloaded by the `libretro-thumbnails` [scraper](../../library/scraping.md#libretro-thumbnails) and for Core's generated thumbnail cache. Use an absolute path, since a relative one resolves against the folder holding the Core executable.
 
 ```toml
 [media]
@@ -323,7 +323,7 @@ thumb_cache_max_mb = 2048
 custom_path = "/path/to/gamelists"
 ```
 
-The `scraper` section configures metadata sources used by Core's [local scrapers](../../features/scraping.md).
+The `scraper` section configures metadata sources used by Core's [local scrapers](../../library/scraping.md).
 
 ### custom_path {#scraper-gamelist-xml-custom-path}
 
@@ -333,6 +333,6 @@ The `scraper` section configures metadata sources used by Core's [local scrapers
 
 `custom_path` specifies a directory containing separate per-system `gamelist.xml` bundles. Core checks `<custom_path>/<system ID>/gamelist.xml` for each indexed system. Metadata and artwork stay outside the ROM directories.
 
-Use the exact [system ID](../../features/systems.md) for each subdirectory. Game paths in a custom gamelist resolve against the system's first ROM root, while artwork and other asset paths resolve against that system's custom bundle directory.
+Use the exact [system ID](../../library/systems.md) for each subdirectory. Game paths in a custom gamelist resolve against the system's first ROM root, while artwork and other asset paths resolve against that system's custom bundle directory.
 
-See [custom gamelist bundles](../../features/scraping.md#custom-gamelist-bundles) for the directory layout, source precedence, and artwork fallback behavior.
+See [custom gamelist bundles](../../library/scraping.md#custom-gamelist-bundles) for the directory layout, source precedence, and artwork fallback behavior.

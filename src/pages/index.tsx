@@ -216,52 +216,62 @@ function HomepageHeader(): ReactNode {
       <div className={styles.heroBannerBackground} />
       <div className="zaparoo-animated-bg" />
       <div className={clsx("container", styles.heroBannerContent)}>
-        <img
-          src="/img/logo_lockup_white_sm.webp"
-          alt="Zaparoo"
-          height="130"
-          width="186"
-          className={styles.heroTitle}
-        />
-        <Heading as="h1" className={styles.heroHeading}>
-          Make your digital game library physical.
-        </Heading>
-        <p className={styles.heroDefinition}>
-          Free, open-source software that turns cards, toys, QR codes, discs,
-          and more into shortcuts for launching games across your existing
-          setup.
-        </p>
-        <div className={styles.buttons}>
-          <Link
-            className={clsx("button button--primary button--lg", styles.button)}
-            to="/start/"
-            data-umami-event="hero-get-started"
-          >
-            <Zap size={16} className={styles.buttonIcon} aria-hidden="true" />
-            Start here
-          </Link>
-          <Link
-            className={clsx(
-              "button button--secondary button--lg",
-              styles.button,
-            )}
-            to="/downloads/"
-            data-umami-event="hero-download"
-          >
-            <Download
-              size={16}
-              className={styles.buttonIcon}
-              aria-hidden="true"
-            />
-            Downloads
-          </Link>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroText}>
+            <Heading as="h1" className={styles.heroHeading}>
+              Make your digital game library physical.
+            </Heading>
+            <p className={styles.heroDefinition}>
+              Free, open-source software that turns cards, toys, QR codes,
+              discs, and more into shortcuts for launching games across your
+              existing setup.
+            </p>
+            <div className={clsx(styles.buttons, styles.heroButtons)}>
+              <Link
+                className={clsx(
+                  "button button--primary button--lg",
+                  styles.button,
+                )}
+                to="/start/"
+                data-umami-event="hero-get-started"
+              >
+                <Zap
+                  size={16}
+                  className={styles.buttonIcon}
+                  aria-hidden="true"
+                />
+                Start here
+              </Link>
+              <Link
+                className={clsx(
+                  "button button--secondary button--lg",
+                  styles.button,
+                )}
+                to="/downloads/"
+                data-umami-event="hero-download"
+              >
+                <Download
+                  size={16}
+                  className={styles.buttonIcon}
+                  aria-hidden="true"
+                />
+                Downloads
+              </Link>
+            </div>
+            <p className={clsx("hero__version", styles.heroVersion)}>
+              Latest:{" "}
+              <Link
+                to={latestReleaseBlogPost}
+                data-umami-event="hero-version-link"
+              >
+                v{defaultVersion} ({formatReleaseDate(defaultReleaseDate)})
+              </Link>
+            </p>
+          </div>
+          <div className={styles.heroMedia}>
+            <DemoVideo />
+          </div>
         </div>
-        <p className={clsx("hero__version", styles.heroVersion)}>
-          Latest:{" "}
-          <Link to={latestReleaseBlogPost} data-umami-event="hero-version-link">
-            v{defaultVersion} ({formatReleaseDate(defaultReleaseDate)})
-          </Link>
-        </p>
       </div>
     </header>
   );
@@ -276,14 +286,6 @@ export default function Home(): ReactNode {
       <StructuredData type="homepage" />
       <HomepageHeader />
       <main id="main-content">
-        <div className={styles.demoLoopSection}>
-          <div className="container">
-            <div className={styles.demoLoopWrapper}>
-              <DemoVideo />
-            </div>
-          </div>
-        </div>
-
         <section className={styles.socialProofSection}>
           <div className="container">
             <Stats />
@@ -370,7 +372,15 @@ export default function Home(): ReactNode {
             </div>
             <p className={styles.whatYouNeed}>
               What you'll need: free Zaparoo software, an NFC reader, and NFC
-              cards. Use your own, or grab a starter kit.
+              cards. Use your own, or grab a starter kit. Want the big picture
+              first? Read{" "}
+              <Link
+                to="/docs/how-it-works/"
+                data-umami-event="how-it-works-read-docs"
+              >
+                how Zaparoo works
+              </Link>
+              .
             </p>
             <div className={homepageStyles.buttonGroup}>
               <Link

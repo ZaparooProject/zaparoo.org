@@ -6,11 +6,11 @@ keywords: [zapscript playlist, zaparoo playlist, multi-action token zaparoo, seq
 
 # Playlist
 
-Zaparoo supports keeping a [playlist](../features/playlists.md) of media in memory and tracking the current position. You can load playlists from files, folders, or define them inline.
+Zaparoo supports keeping a [playlist](../play/playlists.md) of media in memory and tracking the current position. You can load playlists from files, folders, or define them inline.
 
 ## Playlist sources
 
-The `playlist.play`, `playlist.load`, and `playlist.open` commands take a source: a folder path, a `.pls` file path, an inline JSON playlist, a `deck://<id>` deck, or a [Kodi collection](../features/playlists.md#kodi-collection). The [playlists feature page](../features/playlists.md#playlist-source-formats) documents each format, including how `.pls` entries are treated as ZapScript and which fields inline JSON uses.
+The `playlist.play`, `playlist.load`, and `playlist.open` commands take a source: a folder path, a `.pls`, `.m3u`, or `.m3u8` file path, an inline JSON playlist, a `deck://<id>` deck, or a [Kodi collection](../play/playlists.md#kodi-collection). The [playlists guide](../play/playlists.md#playlist-source-formats) documents each format, including how playlist file entries are treated as ZapScript and which fields inline JSON uses.
 
 ```zapscript
 **playlist.play:/media/fat/games/Genesis
@@ -18,13 +18,13 @@ The `playlist.play`, `playlist.load`, and `playlist.open` commands take a source
 
 ## Media slots
 
-Playlists can play in the `primary` slot, the default that is shared with games, or the `background` slot, which plays alongside whatever is in the primary slot. Add `?slot=background` (or `?slot=bg`) to load a playlist into the background slot, typically for [background music](../features/audio.md).
+Playlists can play in the `primary` slot, the default that is shared with games, or the `background` slot, which plays alongside whatever is in the primary slot. Add `?slot=background` (or `?slot=bg`) to load a playlist into the background slot, typically for [background music](../play/audio.md).
 
 ```zapscript
 **playlist.play:/media/fat/music/album?slot=background
 ```
 
-All playlist commands accept the `slot` argument, so `playlist.next`, `playlist.pause`, and the rest can target a specific slot. When omitted, commands act on the active playlist's slot, or the primary slot when no playlist is running. Slots are explained on the [audio playback](../features/audio.md#media-slots) page.
+All playlist commands accept the `slot` argument, so `playlist.next`, `playlist.pause`, and the rest can target a specific slot. When omitted, commands act on the active playlist's slot, or the primary slot when no playlist is running. Slots are explained on the [audio playback](../play/audio.md#media-slots) page.
 
 ## Repeat modes
 
@@ -50,7 +50,7 @@ A playlist opens on the item where the active profile left it, or on the first i
 
 ## Automatic switching
 
-`advance` and `idle` switch to the next item while a game is still running, and `countdown` sets how long the countdown after a game exits runs. They take durations with a unit, such as `30s`, `10m`, or `1h`. See [moving to the next item on its own](../features/playlists.md#moving-to-the-next-item-on-its-own) for how each one behaves.
+`advance` and `idle` switch to the next item while a game is still running, and `countdown` sets how long the countdown after a game exits runs. They take durations with a unit, such as `30s`, `10m`, or `1h`. See [moving to the next item on its own](../play/playlists.md#moving-to-the-next-item-on-its-own) for how each one behaves.
 
 ```zapscript
 **playlist.play:/media/fat/games/Arcade?mode=shuffle&advance=10m&repeat=all
@@ -71,7 +71,7 @@ Loads a playlist and immediately launches the item it [starts on](#choosing-the-
 ### Arguments
 
 **`source`** (optional)
-Path to a folder, `.pls` file, inline JSON playlist, `deck://<id>`, or Kodi collection. If omitted, resumes the current paused playlist.
+Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, `deck://<id>`, or Kodi collection. If omitted, resumes the current paused playlist.
 
 ### Advanced arguments
 
@@ -80,7 +80,7 @@ Path to a folder, `.pls` file, inline JSON playlist, `deck://<id>`, or Kodi coll
 | `mode`   | string     | -       | Set to `shuffle` for random order                                  |
 | `repeat` | string     | `off`   | `off`, `all`, or `one` (see [Repeat modes](#repeat-modes))         |
 | `slot`   | string     | `primary` | `primary` or `background` media [slot](#media-slots)             |
-| `system` | string     | -       | For a folder, only include files of this [system](../features/systems.md), such as `Audio` |
+| `system` | string     | -       | For a folder, only include files of this [system](../library/systems.md), such as `Audio` |
 | `start`  | number     | -       | Item to open on, counted from 1 (see [Choosing the starting item](#choosing-the-starting-item)) |
 | `advance` | duration  | -       | Switch to the next item after this much playing time              |
 | `idle`   | duration   | -       | Switch to the next item after this long with no input             |
@@ -121,7 +121,7 @@ Loads a playlist into memory without launching anything. With `idle`, the playli
 ### Arguments
 
 **`source`** (required)
-Path to a folder, `.pls` file, inline JSON playlist, `deck://<id>`, or Kodi collection.
+Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, `deck://<id>`, or Kodi collection.
 
 ### Advanced arguments
 
@@ -130,7 +130,7 @@ Path to a folder, `.pls` file, inline JSON playlist, `deck://<id>`, or Kodi coll
 | `mode`   | string     | -       | Set to `shuffle` for random order                                  |
 | `repeat` | string     | `off`   | `off`, `all`, or `one` (see [Repeat modes](#repeat-modes))         |
 | `slot`   | string     | `primary` | `primary` or `background` media [slot](#media-slots)             |
-| `system` | string     | -       | For a folder, only include files of this [system](../features/systems.md), such as `Audio` |
+| `system` | string     | -       | For a folder, only include files of this [system](../library/systems.md), such as `Audio` |
 | `start`  | number     | -       | Item to open on, counted from 1 (see [Choosing the starting item](#choosing-the-starting-item)) |
 | `advance` | duration  | -       | Switch to the next item after this much playing time              |
 | `idle`   | duration   | -       | Switch to the next item after this long with no input             |
@@ -169,7 +169,7 @@ Loads a playlist and opens an interactive picker menu to select an item.
 ### Arguments
 
 **`source`** (optional)
-Path to a folder, `.pls` file, inline JSON playlist, `deck://<id>`, or Kodi collection. If omitted, reopens the picker for the current playlist.
+Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, `deck://<id>`, or Kodi collection. If omitted, reopens the picker for the current playlist.
 
 ### Advanced arguments
 
@@ -178,7 +178,7 @@ Path to a folder, `.pls` file, inline JSON playlist, `deck://<id>`, or Kodi coll
 | `mode`   | string     | -       | Set to `shuffle` for random order                                  |
 | `repeat` | string     | `off`   | `off`, `all`, or `one` (see [Repeat modes](#repeat-modes))         |
 | `slot`   | string     | `primary` | `primary` or `background` media [slot](#media-slots)             |
-| `system` | string     | -       | For a folder, only include files of this [system](../features/systems.md), such as `Audio` |
+| `system` | string     | -       | For a folder, only include files of this [system](../library/systems.md), such as `Audio` |
 | `start`  | number     | -       | Item to open on, counted from 1 (see [Choosing the starting item](#choosing-the-starting-item)) |
 | `advance` | duration  | -       | Switch to the next item after this much playing time              |
 | `idle`   | duration   | -       | Switch to the next item after this long with no input             |

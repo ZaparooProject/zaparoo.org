@@ -17,7 +17,7 @@ Every Core release also includes the browser-based [Web UI](./web.md) for setups
    - **MiSTer, Batocera, Linux, and RePlayOS:** open the [terminal UI](../core/tui.md) (`zaparoo` in the MiSTer Scripts menu, the Ports system on Batocera, or `zaparoo` in a terminal) and go to **Settings > Clients > Pair**.
    - **SteamOS:** select **Pair client** in the [Decky plugin](../platforms/steamos/decky.md), or run `~/.local/bin/zaparoo -pair` in Konsole.
    - **Windows:** right-click the tray icon and choose **Pair Device...**.
-4. If searching finds no games, open **Settings > Manage media** and run a [media database update](../features/scraping.md#updating-the-media-database). Core only knows about games it has indexed.
+4. If searching finds no games, open **Settings > Manage media** and run a [media database update](../library/scraping.md#updating-the-media-database). Core only knows about games it has indexed.
 5. Open **Create**, search for a game, and hold a blank NFC card to your phone to write it.
 6. Tap the card on your reader.
 
@@ -64,7 +64,7 @@ Search the connected device's media library and write a result to an NFC tag. Bl
 - Options for writing the media currently playing on Core.
 - **New deck**, which starts a [deck](#decks).
 - NFC tools for reading, formatting, erasing, and making compatible tags permanently read-only.
-- A [mappings](../features/mappings.md) manager for assigning [NFC toys](../tokens/nfc-toys/index.md) and barcodes without changing them. You can view mappings loaded from Core's mapping files, but only edit mappings managed by the app.
+- A [mappings](../library/mappings.md) manager for assigning [NFC toys](../tokens/nfc-toys/index.md) and barcodes without changing them. You can view mappings loaded from Core's mapping files, but only edit mappings managed by the app.
 
 ### Library
 
@@ -79,13 +79,13 @@ Browse systems and folders from Core's media library, then:
 - Search across every system.
 - View artwork, descriptions, release details, and tags. Each detail, such as the system, year, or developer, opens a search for that value.
 - Launch a title or write it to an NFC tag.
-- Favorite, like, dislike, or save a title for later. Each has its own collection under **Collections**, and each is a [tag you can filter on](../features/tags.md#user-tags). **Recently played** and **Top played** collections list what you have launched.
+- Favorite, like, dislike, or save a title for later. Each has its own collection under **Collections**, and each is a [tag you can filter on](../library/tags.md#user-tags). **Recently played** and **Top played** collections list what you have launched.
 
 Library and its lists need a media database. Create one from Settings if the app prompts you.
 
 #### Decks
 
-A [deck](../features/playlists.md#deck) is a list of games and scripts saved on the device that plays as a playlist. Start one with **New deck** on the Create tab, or **Add to deck** on a game's details. Add games from a search, your own ZapScript, or a virtual card by its ID, and drag items to reorder them. A deck holds up to 120 items.
+A [deck](../play/playlists.md#deck) is a list of games and scripts saved on the device that plays as a playlist. Start one with **New deck** on the Create tab, or **Add to deck** on a game's details. Add games from a search, your own ZapScript, or a virtual card by its ID, and drag items to reorder them. A deck holds up to 120 items.
 
 Open a deck in Library to **Play** it, **Open** it to [pick an item](../zapscript/playlist.md#playlistopen), **Write** it to a card, or **Share** a link to it. A card written for a deck keeps working when you change the deck. A deck someone else shared, or one your Zaparoo Online account has locked, is read-only. With [Library sync](../online/index.md#library-sync) on, decks and your lists stay the same on every linked device.
 
@@ -105,7 +105,7 @@ Settings includes:
 - Configuring scan behavior and connected [external readers](../readers/index.md).
 - Inbox notifications, app icon badges on supported devices, appearance, accessibility, and language.
 - **Zaparoo Online**: signing in, linking a Core device, subscribing to or managing Warp, and restoring purchases. The same page manages the connected device's Online features, including [Library sync](../online/index.md#library-sync), remote control, an **All online features** switch, and unlinking, whether or not you are signed in. Changing them needs an admin or local connection to Core.
-- [Play controls](../features/play-controls.md) for playtime limits, Launch Guard, and [device profiles](../features/profiles.md). Profile management needs an up-to-date Core.
+- [Play controls](../play/play-controls.md) for playtime limits, Launch Guard, and [device profiles](../play/profiles.md). Profile management needs an up-to-date Core.
 
 If Core requires an encrypted connection, the app asks for the pairing PIN shown by Core. If Core's network address changes later, the app can reconnect without asking you to pair it again.
 
@@ -115,12 +115,12 @@ The app is available in English, Chinese (Simplified), Dutch, French, German, Ja
 
 Pro (shown as Zaparoo Pro inside the app) covers features that use the phone itself as a wireless reader. Managing Core, browsing your library, and creating tokens remain free.
 
-There are two current Pro features:
+Current Pro features in the app:
 
 - **Launch on scan:** Scan NFC tags, QR codes, or barcodes with your phone to launch them on the connected Core device.
 - **Shake to launch:** Shake your phone to play something random from a chosen system or run custom [ZapScript](../zapscript/index.md).
 
-Pro is available as a one-time purchase through the App Store or Play Store, with future Pro features included. Linking it to a free [Zaparoo Online](../online/index.md) account lets you use it on both Android and iOS. Pro is also included while your [Warp subscription](../online/index.md#cloud-backup-with-warp) is active. If you'd rather support Zaparoo development another way, there are [other ways to help](/sponsor/).
+Linking Pro to a free [Zaparoo Online](../online/index.md) account lets you use it on both Android and iOS, and also unlocks the [custom top bar logo](../frontend/customization.mdx#header-logo) in Zaparoo Frontend. Pro is available as a one-time purchase through the App Store or Play Store, with future Pro features included, and is also included while your [Warp subscription](../online/index.md#cloud-backup-with-warp) is active. If you'd rather support Zaparoo development another way, there are [other ways to help](/sponsor/).
 
 ## Getting the app
 

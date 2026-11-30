@@ -7,7 +7,7 @@ keywords: [zaparoo nfc toys, amiibo zaparoo, skylanders zaparoo, disney infinity
 
 # NFC Toys
 
-NFC toys like Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures work as Zaparoo tokens. Their chips are locked or hold game data Zaparoo can't use, so instead of writing to them you map each figure's unique ID (UID) to a game or [ZapScript](../../zapscript/index.md) with a [mapping](../../features/mappings.md). Every physical figure has its own UID, so each one is mapped individually.
+NFC toys like Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures work as Zaparoo tokens. Their chips are locked or hold game data Zaparoo can't use, so instead of writing to them you map each figure's unique ID (UID) to a game or [ZapScript](../../zapscript/index.md) with a [mapping](../../library/mappings.md). Every physical figure has its own UID, so each one is mapped individually.
 
 ## Supported toys
 
@@ -49,7 +49,7 @@ If your phone can't read the toy (iPhone with Skylanders or Disney Infinity), sc
 
 ## Map a toy with a mapping file
 
-You can also create mappings manually by adding a `.toml` file to Zaparoo Core's `mappings` folder. See the [mappings documentation](../../features/mappings.md) for file locations and matching rules.
+You can also create mappings manually by adding a `.toml` file to Zaparoo Core's `mappings` folder. See the [mappings documentation](../../library/mappings.md) for file locations and matching rules.
 
 ```toml
 [[mappings.entry]]
@@ -64,6 +64,6 @@ Replace the UID with the one Core reports for your figure, from its logs or the 
 
 **The UID my phone shows doesn't match the UID in Core's logs.** Use the value from the App's scan history or Core's logs for the mapping, since that is what Core matches against.
 
-**The figure scans but nothing launches.** Check that a mapping exists for that exact UID and that the ZapScript in it works when written to a normal tag. See [mappings](../../features/mappings.md#matching-fields).
+**The figure scans but nothing launches.** Check that a mapping exists for that exact UID and that the ZapScript in it works when written to a normal tag. See [mappings](../../library/mappings.md#matching-fields).
 
 **My iPhone won't read the figure.** iPhones can't read MIFARE Classic chips, which Skylanders and Disney Infinity use. Scan the figure on a reader connected to Core to get its UID.

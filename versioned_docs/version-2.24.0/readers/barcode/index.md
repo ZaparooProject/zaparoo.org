@@ -66,7 +66,7 @@ QR codes hold enough text to embed ZapScript directly. Use the [QR code generato
 **launch.random:snes
 ```
 
-Linear barcode capacity depends on the format, scanner, and label size. For UPCs, EAN codes, and short custom IDs, use a [mapping](../../features/mappings.md): the barcode stores an ID, and Core maps that ID to ZapScript. For example, print a barcode containing `SONIC001` and add this to `mappings/barcodes.toml`:
+Linear barcode capacity depends on the format, scanner, and label size. For UPCs, EAN codes, and short custom IDs, use a [mapping](../../library/mappings.md): the barcode stores an ID, and Core maps that ID to ZapScript. For example, print a barcode containing `SONIC001` and add this to `mappings/barcodes.toml`:
 
 ```toml
 [[mappings.entry]]
@@ -81,7 +81,7 @@ zapscript = "@Genesis/Sonic the Hedgehog"
 
 **A USB scanner in RS-232 mode does nothing.** RS-232 mode doesn't send scans over USB. Switch the scanner to USB-COM mode and use the port it then shows up as.
 
-**The serial scanner is not detected.** Check the port path, make sure the scanner is in USB-COM or RS-232 mode to match its cable, and on Linux or macOS add your user to the `dialout` group (`sudo usermod -a -G dialout $USER`, then log out and back in). Turn on `debug_logging = true` and look for "opened RS232 barcode reader" in the log.
+**The serial scanner is not detected.** Check the port path, make sure the scanner is in USB-COM or RS-232 mode to match its cable, and on Linux add your user to the `dialout` group (`sudo usermod -a -G dialout $USER`, then log out and back in). Turn on `debug_logging = true` and look for "opened RS232 barcode reader" in the log.
 
 **Nothing happens when scanning.** Check the scanner adds a CR or CR+LF suffix to each scan. For QR codes that contain ZapScript, check the text is valid ZapScript. For mapped barcodes, check the mapping uses `token_key = "id"` and that `match_pattern` matches the scanned value. Core strips common STX/ETX framing, but a scanner that adds other prefixes or suffixes can break exact mappings; reconfigure it with its programming barcodes.
 

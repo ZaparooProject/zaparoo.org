@@ -30,7 +30,7 @@ before_exit = '**input.keyboard:{f12}||**delay:2000'
 | ------ | ------ | ------- |
 | system | string |         |
 
-ID of the [system](../../features/systems.md) this default override entry applies to.
+ID of the [system](../../library/systems.md) this default override entry applies to.
 
 #### launcher {#systems-default-launcher}
 
@@ -38,7 +38,7 @@ ID of the [system](../../features/systems.md) this default override entry applie
 | -------- | ------ | ------- |
 | launcher | string |         |
 
-ID of the [launcher](../../features/launchers.md) that should be used by default when media in this system is launched. This applies to title/search launches and direct path launches when Core can infer the system. Explicit ZapScript `?launcher=` arguments and per-media launcher overrides saved through [`media.meta.update`](../api/methods.md#mediametaupdate) take priority over this default.
+ID of the [launcher](../../library/launchers.md) that should be used by default when media in this system is launched. This applies to title/search launches and direct path launches when Core can infer the system. Explicit ZapScript `?launcher=` arguments and per-media launcher overrides saved through [`media.meta.update`](../api/methods.md#mediametaupdate) take priority over this default.
 
 #### before_exit
 
@@ -46,7 +46,7 @@ ID of the [launcher](../../features/launchers.md) that should be used by default
 | ----------- | ------ | ------- |
 | before_exit | string |         |
 
-A [hook](../../features/hooks.md#exit-hooks) containing a snippet of [ZapScript](../../zapscript/index.md) to run just before media for this system stops or is replaced, whether by another token, `stop`, a playtime limit, or a [hold mode](./readers.md#scan-mode) card removal. Core waits for it, up to 30 seconds, so commands like [`delay`](../../zapscript/utilities.md#delay) can be used. A failure is logged and does not stop the exit.
+A [hook](../../automation/hooks.md#exit-hooks) containing a snippet of [ZapScript](../../zapscript/index.md) to run just before media for this system stops or is replaced, whether by another token, `stop`, a playtime limit, or a [hold mode](./readers.md#scan-mode) card removal. Core waits for it, up to 30 seconds, so commands like [`delay`](../../zapscript/utilities.md#delay) can be used. A failure is logged and does not stop the exit.
 
 A `before_exit` can also be set per launcher or launcher group on [`launchers.default`](#launchers-default-before-exit), or for everything under [`[launchers]`](#launchers-before-exit). An entry naming the launcher that started the media wins over this system entry, which wins over a group entry and the global one.
 
@@ -56,7 +56,7 @@ A `before_exit` can also be set per launcher or launcher group on [`launchers.de
 | --------------- | ------- | ------- |
 | pause_on_launch | boolean | true    |
 
-`pause_on_launch` controls whether [background audio](../../features/audio.md) for this system pauses when a game launches in the primary slot, then resumes when the game quits. It currently applies to the `Audio` system. Set it to `false` to keep background music playing through game launches.
+`pause_on_launch` controls whether [background audio](../../play/audio.md) for this system pauses when a game launches in the primary slot, then resumes when the game quits. It currently applies to the `Audio` system. Set it to `false` to keep background music playing through game launches.
 
 ```toml
 [[systems.default]]
@@ -80,7 +80,7 @@ name = "Favorites"
 systems = ["SNES", "PSX"]
 ```
 
-A system stays in its built-in category and is also listed under every custom category that names it. A system can appear in more than one. Custom launchers that add a [virtual system](../../features/custom-launchers.md#kind-and-backend) can use custom category names in their `categories` list.
+A system stays in its built-in category and is also listed under every custom category that names it. A system can appear in more than one. Custom launchers that add a [virtual system](../../library/custom-launchers.md#kind-and-backend) can use custom category names in their `categories` list.
 
 #### name
 
@@ -96,7 +96,7 @@ The category name as clients display it. Names must be unique, and references to
 | ------- | -------- | ------- |
 | systems | string[] |         |
 
-IDs or aliases of the [systems](../../features/systems.md) in this category. An entry with an invalid name or an unknown system is logged and skipped without stopping Core from loading the rest of the config.
+IDs or aliases of the [systems](../../library/systems.md) in this category. An entry with an invalid name or an unknown system is logged and skipped without stopping Core from loading the rest of the config.
 
 ## Launchers
 
@@ -127,7 +127,7 @@ before_exit = '**input.keyboard:{f12}'
 
 For example, if `index_root` was set to `[ '/media/fat/other_place' ]`, a database update will search all standard locations like normal but then also attempt to search _/media/fat/other_place/SNES_, _/media/fat/other_place/Genesis_, etc. for potential media.
 
-To exclude specific directories from being scanned, create an empty file named `.zaparooignore` in that directory. The directory and all subdirectories will be skipped during media database updates. See [Ignoring folders](../../features/scraping.md#ignoring-folders).
+To exclude specific directories from being scanned, create an empty file named `.zaparooignore` in that directory. The directory and all subdirectories will be skipped during media database updates. See [Ignoring folders](../../library/scraping.md#ignoring-folders).
 
 ### preference
 
@@ -187,7 +187,7 @@ An entry that is not a valid regular expression is skipped, and the log records 
 | -------------- | ------ | ------- |
 | on_media_start | string |         |
 
-`on_media_start` is a [hook](../../features/hooks.md#media-launch-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs after Core sets active media, regardless of the scan mode. See also [`on_scan`](./readers.md#on_scan) and [`on_remove`](./readers.md#on_remove) for related scan events.
+`on_media_start` is a [hook](../../automation/hooks.md#media-launch-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs after Core sets active media, regardless of the scan mode. See also [`on_scan`](./readers.md#on_scan) and [`on_remove`](./readers.md#on_remove) for related scan events.
 
 ### before_media_start
 
@@ -195,7 +195,7 @@ An entry that is not a valid regular expression is skipped, and the log records 
 | ------------------ | ------ | ------- |
 | before_media_start | string |         |
 
-`before_media_start` is a [hook](../../features/hooks.md#media-launch-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs immediately before media launches.
+`before_media_start` is a [hook](../../automation/hooks.md#media-launch-hooks) containing a snippet of [ZapScript](../../zapscript/index.md). It runs immediately before media launches.
 
 ```toml
 [launchers]
@@ -206,7 +206,7 @@ This hook can block the launch by returning an error. If the ZapScript command f
 
 Scripts executed via `**execute:` receive a `ZAPAROO_ENVIRONMENT` environment variable containing the [expression environment](../../zapscript/syntax.md#expression-environment) as JSON.
 
-The `launching` object contains information about the media that is about to launch, which is only available in this hook. See [Hooks](../../features/hooks.md) for examples.
+The `launching` object contains information about the media that is about to launch, which is only available in this hook. See [Hooks](../../automation/hooks.md) for examples.
 
 ### before_exit {#launchers-before-exit}
 
@@ -214,7 +214,7 @@ The `launching` object contains information about the media that is about to lau
 | ----------- | ------ | ------- |
 | before_exit | string |         |
 
-`before_exit` is the fallback [exit hook](../../features/hooks.md#exit-hooks): a snippet of [ZapScript](../../zapscript/index.md) that runs just before media stops or is replaced when no [`systems.default`](#before_exit) or [`launchers.default`](#launchers-default-before-exit) entry covers it. It also runs for games Core did not launch itself, such as one started from the MiSTer menu.
+`before_exit` is the fallback [exit hook](../../automation/hooks.md#exit-hooks): a snippet of [ZapScript](../../zapscript/index.md) that runs just before media stops or is replaced when no [`systems.default`](#before_exit) or [`launchers.default`](#launchers-default-before-exit) entry covers it. It also runs for games Core did not launch itself, such as one started from the MiSTer menu.
 
 ```toml
 [launchers]
@@ -241,7 +241,7 @@ server_url = 'http://localhost:5678'
 | -------- | ------ | ------- |
 | launcher | string |         |
 
-ID of the [launcher](../../features/launchers.md), or name of a launcher group, this default override entry applies to.
+ID of the [launcher](../../library/launchers.md), or name of a launcher group, this default override entry applies to.
 
 #### before_exit {#launchers-default-before-exit}
 
@@ -249,7 +249,7 @@ ID of the [launcher](../../features/launchers.md), or name of a launcher group, 
 | ----------- | ------ | ------- |
 | before_exit | string |         |
 
-An [exit hook](../../features/hooks.md#exit-hooks) for media started by this launcher, or by any launcher in the named group. One entry can cover a whole family, such as every MiSTer RetroAchievements core, without repeating the script under each system.
+An [exit hook](../../automation/hooks.md#exit-hooks) for media started by this launcher, or by any launcher in the named group. One entry can cover a whole family, such as every MiSTer RetroAchievements core, without repeating the script under each system.
 
 ```toml
 [[launchers.default]]
@@ -271,7 +271,7 @@ launcher = "Arcade"
 scan_duplicates = true
 ```
 
-Reload Core, then [update the media database](../../features/scraping.md#updating-the-media-database). Turning it off again also needs a database update before the extra entries disappear.
+Reload Core, then [update the media database](../../library/scraping.md#updating-the-media-database). Turning it off again also needs a database update before the extra entries disappear.
 
 #### install_dir
 
@@ -287,7 +287,7 @@ Override the default installation directory for this launcher. Only supported by
 | ---------- | ------ | ------- |
 | server_url | string |         |
 
-Override the default server URL for this launcher. Only supported by some launchers, such as Kodi and the [media server](../../features/media-servers.md) launchers, and refers to an API base address.
+Override the default server URL for this launcher. Only supported by some launchers, such as Kodi and the [media server](../../library/media-servers.md) launchers, and refers to an API base address.
 
 #### client
 
@@ -295,7 +295,7 @@ Override the default server URL for this launcher. Only supported by some launch
 | ------ | ------ | ------- |
 | client | string |         |
 
-Name of the player that [Plex or Jellyfin](../../features/media-servers.md#choose-a-player) media plays on. When it is not set, Core uses the only player it finds.
+Name of the player that [Plex or Jellyfin](../../library/media-servers.md#choose-a-player) media plays on. When it is not set, Core uses the only player it finds.
 
 ```toml
 [[launchers.default]]

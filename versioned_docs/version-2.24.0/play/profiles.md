@@ -141,7 +141,7 @@ Manage paired clients from **Settings > Clients** in the terminal UI:
 
 The first paired client receives the admin role. For later pairings, choose the role when approving the pairing. The final admin client cannot be revoked.
 
-Client restrictions are only enforceable when remote clients must pair. Enable **Require encryption** under **Settings > Clients**, or set [`service.encryption`](../core/config/service.md#encryption) to `true`. When encryption is disabled, unpaired remote clients retain full API access for compatibility with older clients.
+Client restrictions are only enforceable when remote clients must pair. Enable **Require encryption** under **Settings > Clients**, or set [`service.encryption`](../core/config/service.md#encryption) to `true`. On MiSTer, MiSTeX, Batocera, LibreELEC, and RePlayOS, disabling encryption lets unpaired remote clients keep full API access for compatibility with older clients; other platforms require pairing or an API key regardless.
 
 :::note Existing paired clients
 Clients paired before role support are assigned the member role during the upgrade. To grant one admin access, create an admin profile if needed, revoke that client, and pair it again as **Admin** from **Settings > Clients**.
@@ -163,7 +163,7 @@ The Zaparoo App does not support kiosk mode yet. To unlock a Public device from 
 ### While locked
 
 - The terminal UI main screen shows **Unlock** in place of Settings, or a disabled **Locked** button under Public, and search, card writing, media database updates, and profiles are unavailable.
-- Cards can launch and stop media, play playlists, and send [launcher controls](./launchers.md#launcher-controls). Other commands, such as keyboard input or HTTP requests, are refused, and cards can't download media.
+- Cards can launch and stop media, play playlists, and send [launcher controls](../library/launchers.md#launcher-controls). Other commands, such as keyboard input or HTTP requests, are refused, and cards can't download media.
 - Every launch is checked against the active profile's allowed content, however it was started.
 - The active profile can't be switched to an administrator profile or to the shared profile.
 - Apps on other devices must be paired, as if encryption were required. Unpaired apps are disconnected when kiosk mode turns on. An app paired as administrator is not restricted.

@@ -84,7 +84,7 @@ While reading or writing, Core temporarily disables normal ZapScript execution s
 
 ## Reload Core
 
-Use `-reload` after editing the [config file](./config/index.md), [mapping files](../features/mappings.md), or [custom launcher files](../features/custom-launchers.md) while Core is running. It also refreshes supported platform launcher dependencies, including MiSTer RBF files and Batocera's EmulationStation system configuration.
+Use `-reload` after editing the [config file](./config/index.md), [mapping files](../library/mappings.md), or [custom launcher files](../library/custom-launchers.md) while Core is running. It also refreshes supported platform launcher dependencies, including MiSTer RBF files and Batocera's EmulationStation system configuration.
 
 ```bash
 ./zaparoo -reload
@@ -116,7 +116,7 @@ See [Core updates](./updates.md#installing-an-update-yourself) for what blocks a
 
 ## Back up and restore device data
 
-On supported platforms, `-backup` creates a portable full-device ZIP containing Zaparoo configuration and user data together with supported platform settings, inputs, saves, and save states. See [Device Backups](../features/backups.md) for included data, platform support, cloud backup, and restore behavior.
+On supported platforms, `-backup` creates a portable full-device ZIP containing Zaparoo configuration and user data together with supported platform settings, inputs, saves, and save states. See [Device Backups](../play/backups.md) for included data, platform support, cloud backup, and restore behavior.
 
 ```bash
 ./zaparoo -backup
@@ -146,13 +146,13 @@ Use `-upload-log` to send the log to `logs.zaparoo.org` and print a link you can
 
 ## Database recovery
 
-Favorites, per-media [launcher overrides](../features/launchers.md#default-launchers), history, and token mappings live in the user database, separate from the rebuildable media database. Core keeps automatic safety copies of the user database and can rebuild a corrupt media database without losing that data.
+Favorites, per-media [launcher overrides](../library/launchers.md#default-launchers), history, and token mappings live in the user database, separate from the rebuildable media database. Core keeps automatic safety copies of the user database and can rebuild a corrupt media database without losing that data.
 
 After rebuilding the media database, Core starts a full media index and adds an Inbox message. Scraped artwork and metadata must be imported again. If recovery repeatedly fails, Core stops retrying until it restarts and prompts you to check the free space and storage device.
 
 ## Recover profile access
 
-Use `-profiles` to find the IDs of [device profiles](../features/profiles.md):
+Use `-profiles` to find the IDs of [device profiles](../play/profiles.md):
 
 ```bash
 ./zaparoo -profiles
@@ -170,7 +170,7 @@ If a profile card is lost, generate a new switch ID:
 ./zaparoo -profile-reset-switch-id 07e8e954-a624-4f49-a24e-4036ff6b1c32
 ```
 
-The new switch ID is printed to the terminal. Existing switch cards for that profile stop working. These recovery commands call the local Core API, so Core must be running on the same device. On a device in [kiosk mode](../features/profiles.md#kiosk-mode), `-profile-reset-pin` also unlocks it for 5 minutes, so you can turn the lock off.
+The new switch ID is printed to the terminal. Existing switch cards for that profile stop working. These recovery commands call the local Core API, so Core must be running on the same device. On a device in [kiosk mode](../play/profiles.md#kiosk-mode), `-profile-reset-pin` also unlocks it for 5 minutes, so you can turn the lock off.
 
 ## Platform flags
 

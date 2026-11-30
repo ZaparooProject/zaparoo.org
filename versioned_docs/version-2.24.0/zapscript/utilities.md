@@ -6,7 +6,7 @@ keywords: [zapscript utilities, zaparoo stop command, zapscript delay, zapscript
 
 # Utilities
 
-These commands stop media, switch device profiles, log messages, run host commands, add delays, send launcher controls, and take screenshots.
+These commands stop media, switch device profiles, extend playtime, log messages, run host commands, write tokens, add delays, send launcher controls, and take screenshots.
 
 ## stop
 
@@ -22,6 +22,12 @@ Stops the currently running media and returns to the menu.
 
 None.
 
+### Advanced arguments
+
+| Argument | Type   | Default      | Description                                                                        |
+| -------- | ------ | ------------ | ---------------------------------------------------------------------------------- |
+| `slot`   | string | `foreground` | Target media slot: `foreground` (default) or `background` for background audio.    |
+
 ### Examples
 
 Stop whatever is currently playing and return to the menu:
@@ -36,7 +42,7 @@ Only stop if media is currently playing:
 **stop?when=[[media_playing]]
 ```
 
-Stop only [background audio](../features/audio.md) and close any background playlist, leaving the game in the main slot running:
+Stop only [background audio](../play/audio.md) and close any background playlist, leaving the game in the main slot running:
 
 ```zapscript
 **stop?slot=background
@@ -46,7 +52,7 @@ Stop only [background audio](../features/audio.md) and close any background play
 
 ## profile
 
-Switches the device to a [personal profile](../features/profiles.md) using its generated switch ID.
+Switches the device to a [personal profile](../play/profiles.md) using its generated switch ID.
 
 ### Syntax
 
@@ -79,7 +85,7 @@ This command does not ask for the profile PIN. Anyone who knows the switch ID ca
 
 ## profile.clear
 
-Deactivates the active personal profile and returns the device to its [shared profile](../features/profiles.md#switch-profiles).
+Deactivates the active personal profile and returns the device to its [shared profile](../play/profiles.md#switch-profiles).
 
 ### Syntax
 
@@ -103,7 +109,7 @@ Return to the shared profile:
 
 ## playtime.extend
 
-Grants extra time to the [playtime session](../features/play-controls.md#extend-a-session) currently being limited, authorized by an administrator profile's switch ID. The game keeps running and no configured limit changes.
+Grants extra time to the [playtime session](../play/play-controls.md#extend-a-session) currently being limited, authorized by an administrator profile's switch ID. The game keeps running and no configured limit changes.
 
 ### Syntax
 
@@ -120,7 +126,7 @@ A duration to add to the session, such as `15m` or `1h30m`, or `today` to waive 
 
 | Argument  | Type   | Default | Description                                                                                                   |
 | --------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------- |
-| `profile` | string | -       | Required. The switch ID of an administrator [profile](../features/profiles.md), which permits the grant. It never chooses who receives the time. |
+| `profile` | string | -       | Required. The switch ID of an administrator [profile](../play/profiles.md), which permits the grant. It never chooses who receives the time. |
 
 ### Examples
 
@@ -201,7 +207,7 @@ Send a desktop notification on Linux systems with `notify-send`:
 ```
 
 :::caution Security Requirement
-This command requires explicitly enabling the arguments in the [`allow_execute`](../core/config/zapscript.md#allow_execute) config option. It is always blocked from remote sources. Currently, [Zap Links](./zap-links.md) are the only remote source; scripts sent through the [Zaparoo App](../app/index.md) are checked against `allow_execute` normally.
+This command requires explicitly enabling the arguments in the [`allow_execute`](../core/config/zapscript.md#allow_execute) config option. It is always blocked from remote sources (such as a [Zap Link](./zap-links.md), a playlist it opened, or a copy of someone else's deck); scripts sent through the [Zaparoo App](../app/index.md) are checked against `allow_execute` normally.
 :::
 
 ---
@@ -298,7 +304,7 @@ A new scan that launches media or runs a playlist command also ends a waiting de
 
 ## control
 
-Dispatches a [launcher control](../features/launchers.md#launcher-controls) action to the active media's launcher. This allows you to send commands to whatever is currently playing, such as pausing, saving state, or skipping tracks.
+Dispatches a [launcher control](../library/launchers.md#launcher-controls) action to the active media's launcher. This allows you to send commands to whatever is currently playing, such as pausing, saving state, or skipping tracks.
 
 ### Syntax
 
@@ -332,8 +338,8 @@ Defined action names include:
 
 | Argument  | Type       | Default | Description                                                        |
 | --------- | ---------- | ------- | ------------------------------------------------------------------ |
-| `slot`    | string     | `primary` | Media slot to control: `primary` or `background` ([audio](../features/audio.md)). For `save_state` and `load_state`, the save state slot number instead, where the launcher [supports it](../features/launchers.md#current-support) |
-| `seconds` | number     | `10`    | Seek amount for `fast_forward` and `rewind` on [audio playback](../features/audio.md) |
+| `slot`    | string     | `primary` | Media slot to control: `primary` or `background` ([audio](../play/audio.md)). For `save_state` and `load_state`, the save state slot number instead, where the launcher [supports it](../library/launchers.md#current-support) |
+| `seconds` | number     | `10`    | Seek amount for `fast_forward` and `rewind` on [audio playback](../play/audio.md) |
 | `name`    | string     | -       | For `cheat`, the cheat's file name in the game's cheat files. The extension can be left off |
 | `mode`    | string     | `on`    | For `cheat`: `on`, `off`, `toggle`, or `clear` to turn every cheat off. `clear` takes no `name` |
 
@@ -357,7 +363,7 @@ Save to state slot 2:
 **control:save_state?slot=2
 ```
 
-Pause [background music](../features/audio.md) without affecting the active game:
+Pause [background music](../play/audio.md) without affecting the active game:
 
 ```zapscript
 **control:pause?slot=background

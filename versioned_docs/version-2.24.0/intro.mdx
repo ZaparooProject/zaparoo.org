@@ -16,21 +16,23 @@ import {
   CircuitBoard,
   Cloud,
   Code2,
+  Compass,
   Cpu,
   CreditCard,
+  Database,
+  Gamepad2,
   Hammer,
   LifeBuoy,
   ListChecks,
   Monitor,
   Palette,
-  Puzzle,
   ScanLine,
-  Search,
   ShoppingCart,
   Smartphone,
+  Terminal,
   Tv,
   Users,
-  Wand2,
+  Webhook,
   Zap,
 } from "lucide-react";
 import { shopUrl } from "@site/src/data/products";
@@ -39,7 +41,7 @@ import { shopUrl } from "@site/src/data/products";
 
 Zaparoo launches games and media when you scan a [token](./tokens/index.md) (an NFC card, a toy, a QR code, a disc) on a [reader](./readers/index.md) connected to a device running [Zaparoo Core](./core/index.md). The free [Zaparoo App](./app/index.md) writes tokens and manages settings from your phone. Terms you don't recognize are in the [glossary](./glossary.md).
 
-New here? Use the setup guide. Know what you want to do? Try common tasks. Otherwise, browse the sections below.
+New here? Use the setup guide or read how Zaparoo works. Know what you want to do? Try common tasks. Otherwise, browse the sections below.
 
 <DocsActionGroup
   actions={[
@@ -51,16 +53,16 @@ New here? Use the setup guide. Know what you want to do? Try common tasks. Other
       umamiEvent: "docs-home-setup-guide",
     },
     {
+      icon: Compass,
+      title: "How it works",
+      link: "./how-it-works/",
+      umamiEvent: "docs-home-how-it-works",
+    },
+    {
       icon: ListChecks,
       title: "Common tasks",
       link: "./common-tasks/",
       umamiEvent: "docs-home-common-tasks",
-    },
-    {
-      icon: Search,
-      title: "Search documentation",
-      link: "/search",
-      umamiEvent: "docs-home-search",
     },
   ]}
 />
@@ -90,6 +92,13 @@ New here? Use the setup guide. Know what you want to do? Try common tasks. Other
       umamiEvent: "docs-home-card-tokens",
     },
     {
+      icon: Palette,
+      title: "Cards and Labels",
+      description: "Design custom artwork in Zaparoo Designer, print labels, and finish your cards.",
+      link: "./labels/",
+      umamiEvent: "docs-home-card-labels",
+    },
+    {
       icon: CircuitBoard,
       title: "ZapESP32",
       description: "Build and configure a wireless DIY NFC reader with an ESP32.",
@@ -107,12 +116,46 @@ New here? Use the setup guide. Know what you want to do? Try common tasks. Other
 />
 
 <NavCardGroup
+  title="Play and customize"
+  cards={[
+    {
+      icon: Gamepad2,
+      title: "Play and Household",
+      description: "Set up device backups, playlists, background music, play controls, and device profiles.",
+      link: "./play/",
+      umamiEvent: "docs-home-card-play",
+    },
+    {
+      icon: Database,
+      title: "Library and Launching",
+      description: "Index and scrape media, map read-only tokens, filter by tags, link media servers, and add custom launchers.",
+      link: "./library/",
+      umamiEvent: "docs-home-card-library",
+    },
+    {
+      icon: Code2,
+      title: "ZapScript",
+      description: "Control what happens when a token is scanned, from launches and playlists to custom actions.",
+      link: "./zapscript/",
+      umamiEvent: "docs-home-card-zapscript",
+    },
+    {
+      icon: Webhook,
+      title: "Automation",
+      description: "Run lifecycle hooks and publish real-time Core events to MQTT or LED marquees.",
+      link: "./automation/",
+      umamiEvent: "docs-home-card-automation",
+    },
+  ]}
+/>
+
+<NavCardGroup
   title="Apps and services"
   cards={[
     {
       icon: Smartphone,
       title: "Zaparoo App",
-      description: "Connect to Core, scan tokens, write NFC tags, and manage your device from iOS or Android.",
+      description: "Connect to Core, scan tokens, write NFC tags, and manage your device from iOS, Android, or the Web UI.",
       link: "./app/",
       umamiEvent: "docs-home-card-app",
     },
@@ -126,7 +169,7 @@ New here? Use the setup guide. Know what you want to do? Try common tasks. Other
     {
       icon: Cloud,
       title: "Zaparoo Online",
-      description: "Free play history sync, virtual cards and decks, and the User API. Warp supports development and adds cloud backup.",
+      description: "Free play history sync, library sync, virtual cards and decks, and the User API. Warp adds cloud backup.",
       link: "./online/",
       umamiEvent: "docs-home-card-online",
     },
@@ -134,49 +177,35 @@ New here? Use the setup guide. Know what you want to do? Try common tasks. Other
 />
 
 <NavCardGroup
-  title="Customize and automate"
+  title="Core and developers"
   cards={[
     {
       icon: Cpu,
       title: "Zaparoo Core",
-      description: "Configure the service that reads tokens, launches media, and powers Zaparoo clients.",
+      description: "Manage the background service with the TUI, CLI, automatic updates, and config.toml.",
       link: "./core/",
       umamiEvent: "docs-home-card-core",
     },
     {
-      icon: Puzzle,
-      title: "Features",
-      description: "Set up mappings, profiles, playlists, backups, play controls, and custom launchers.",
-      link: "./features/",
-      umamiEvent: "docs-home-card-features",
+      icon: Terminal,
+      title: "Core API",
+      description: "Local JSON-RPC methods, notifications, pairing, and encryption for custom clients.",
+      link: "./core/api/",
+      umamiEvent: "docs-home-card-api",
     },
     {
-      icon: Code2,
-      title: "ZapScript",
-      description: "Control what happens when a token is scanned, from launches to custom actions.",
-      link: "./zapscript/",
-      umamiEvent: "docs-home-card-zapscript",
+      icon: Hammer,
+      title: "Developer Guide",
+      description: "Core internals, scan behavior, media title matching, scrapers, and contributing.",
+      link: "./core/contributing/",
+      umamiEvent: "docs-home-card-dev",
     },
   ]}
 />
 
 <NavCardGroup
-  title="Design and community"
+  title="Community and help"
   cards={[
-    {
-      icon: Wand2,
-      title: "Zaparoo Designer",
-      description: "Create custom card label artwork in your browser.",
-      link: "./designer/",
-      umamiEvent: "docs-home-card-designer",
-    },
-    {
-      icon: Palette,
-      title: "Labels",
-      description: "Choose templates, print artwork, and apply labels to your cards.",
-      link: "./labels/",
-      umamiEvent: "docs-home-card-labels",
-    },
     {
       icon: Hammer,
       title: "Community Projects",
@@ -191,25 +220,19 @@ New here? Use the setup guide. Know what you want to do? Try common tasks. Other
       link: "./community-hub/",
       umamiEvent: "docs-home-card-community",
     },
-  ]}
-/>
-
-<NavCardGroup
-  title="Help"
-  cards={[
-    {
-      icon: LifeBuoy,
-      title: "Something not working?",
-      description: "Where to ask, how to collect logs, and what to include in a report.",
-      link: "/support/",
-      umamiEvent: "docs-home-card-help",
-    },
     {
       icon: BookOpen,
       title: "Glossary",
       description: "Token, reader, Core, mapping, UID, NDEF, and the other terms used in these docs.",
       link: "./glossary/",
       umamiEvent: "docs-home-card-glossary",
+    },
+    {
+      icon: LifeBuoy,
+      title: "Something not working?",
+      description: "Where to ask, how to collect logs, and what to include in a report.",
+      link: "/support/",
+      umamiEvent: "docs-home-card-help",
     },
   ]}
 />

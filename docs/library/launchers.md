@@ -94,7 +94,7 @@ Built-in launcher support currently includes:
 | Kodi launchers: `KodiLocalVideo`, `KodiMovie`, `KodiTVEpisode`, `KodiLocalAudio`, `KodiAlbum`, `KodiArtist`, `KodiTVShow`, `KodiSong` | `toggle_pause`, `pause`, `resume`, `stop`, `fast_forward`, `rewind`, `next`, `previous` |
 | Plex and Jellyfin launchers | `toggle_pause`, `pause`, `resume`, `stop`, `fast_forward`, `rewind`, `next`, `previous` |
 | Built-in RetroArch launchers on Linux, SteamOS, Windows, and Lakka, including EmuDeck | `save_state`, `load_state`, `toggle_menu`, `toggle_pause`, `pause`, `resume`, `reset`, `fast_forward`, `rewind`, `stop`, plus `toggle_tray`, `next`, and `previous` for swapping discs in a loaded multi-disc game |
-| Native audio launcher (`Audio` system, see [Audio Playback](./audio.md)) | `toggle_pause`, `pause`, `resume`, `stop`, `fast_forward`, `rewind` |
+| Native audio launcher (`Audio` system, see [Audio Playback](../play/audio.md)) | `toggle_pause`, `pause`, `resume`, `stop`, `fast_forward`, `rewind`, `next`, `previous` |
 | Custom launchers | Whatever is defined in the launcher's `controls` table |
 
 EmuDeck standalone emulator launchers and RetroDECK launchers do not currently define built-in launcher controls.
@@ -105,7 +105,7 @@ On MiSTer, Batocera, and RePlayOS, controls also work on games started from the 
 
 `save_state` and `load_state` take an optional `slot` argument, such as `**control:save_state?slot=2`. MiSTer accepts slots 1 to 4 and RePlayOS 1 to 18, and the default is slot 1. Batocera picks the slot itself and rejects the argument.
 
-To control [background audio](./audio.md) instead of the active game, add `?slot=background` to the control action.
+To control [background audio](../play/audio.md) instead of the active game, add `?slot=background` to the control action.
 
 ### ZapScript control
 
@@ -147,7 +147,7 @@ Use a system default when every game in one system should use the same launcher.
 
 API clients can save a per-media launcher override through [`media.meta.update`](../core/api/methods.md#mediametaupdate). Use this when one game should always use a different launcher from the rest of its system. A one-shot `**launch?launcher=` override from a setup token lasts five minutes and is rejected immediately when the launcher ID does not exist, so a typo shows up on the setup token rather than on the next game.
 
-Per-media overrides are stored alongside favorites in Core's user database, separate from the rebuildable media database, so they are kept even if Core has to rebuild the media database after corruption. This user data is included in Core's [device backups](./backups.md).
+Per-media overrides are stored alongside favorites in Core's user database, separate from the rebuildable media database, so they are kept even if Core has to rebuild the media database after corruption. This user data is included in Core's [device backups](../play/backups.md).
 
 Use `launchers.preference` when you want an ordered fallback across launcher groups or IDs. Unavailable preference entries are skipped. SteamOS, Linux, Bazzite, and ChimeraOS support the `Native`, `EmuDeck`, and `RetroDECK` groups, for example:
 

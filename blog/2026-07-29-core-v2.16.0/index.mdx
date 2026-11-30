@@ -61,7 +61,7 @@ A big thank you to [BossRighteous](https://github.com/BossRighteous) for custom 
 
 **Applies to:** All Core platforms. MiSTer also gets separate saves, save states, and RetroAchievements accounts.
 
-Families and other shared-device setups can now create a [profile](/docs/features/profiles/) for each person. Profiles can:
+Families and other shared-device setups can now create a [profile](/docs/play/profiles/) for each person. Profiles can:
 
 - Inherit the device's playtime settings or use individual daily and session limits
 - Track usage against the person who launched the game
@@ -87,7 +87,7 @@ MiSTer users running [odelot's custom RetroAchievements Main](https://github.com
 
 **Applies to:** MiSTer.
 
-MiSTer devices can now create [portable backups](/docs/features/backups/). Local backups are ZIP files and do not require an online account.
+MiSTer devices can now create [portable backups](/docs/play/backups/). Local backups are ZIP files and do not require an online account.
 
 **Included:** Zaparoo configuration and user data, MiSTer settings, input mappings, saves, save states, and profile-specific save directories.
 
@@ -139,7 +139,7 @@ Image requests can now use 32px and 64px resize tiers alongside existing larger 
 
 **Applies to:** Setups using `gamelist.xml` metadata and artwork.
 
-Thanks to [BossRighteous](https://github.com/BossRighteous), Core can now import [per-system `gamelist.xml` bundles](/docs/features/scraping/#custom-gamelist-bundles) stored separately from ROM folders. This keeps a curated metadata and artwork library in a separate location while leaving game storage unchanged.
+Thanks to [BossRighteous](https://github.com/BossRighteous), Core can now import [per-system `gamelist.xml` bundles](/docs/library/scraping/#custom-gamelist-bundles) stored separately from ROM folders. This keeps a curated metadata and artwork library in a separate location while leaving game storage unchanged.
 
 Set [`scraper.gamelist_xml.custom_path`](/docs/core/config/media/#scraper-gamelist-xml-custom-path) to the bundle directory, with one subfolder for each system ID.
 
@@ -261,7 +261,7 @@ Neo Geo games are also indexed under both `NeoGeo` and `NeoGeoMVS`. MVS entries 
 
 **Applies to:** All Core platforms. MiSTer also supports ROM-less FPGA cores and built-in Other-core overrides.
 
-Thanks to work from [Grant McNaught](https://github.com/gmcnaught), [custom launchers can now create virtual systems](/docs/features/launchers/#launchables) that appear in browse and search without needing a media file.
+Thanks to work from [Grant McNaught](https://github.com/gmcnaught), [custom launchers can now create virtual systems](/docs/library/launchers/#launchables) that appear in browse and search without needing a media file.
 
 - Selecting a virtual entry runs its configured command, exposing tools, apps, or other launch-only entries through the same interface used for games and media.
 - MiSTer users can add ROM-less FPGA cores that are not included in Core's built-in `_Other` list.
@@ -293,7 +293,7 @@ Core v2.16.0 adds support for new Zaparoo Online features that we'll cover in a 
 ### MiSTer
 
 - **Fixed:** Games launched manually from the MiSTer menu are tracked again, including recent entries stored on SD or USB. This restores accurate active-game state and play history for those launches.
-- **Fixed:** [Native audio playback](/docs/features/audio/) now remains smooth while Core is busy or playing scan feedback sounds, avoiding crackles and dropouts on low-power hardware.
+- **Fixed:** [Native audio playback](/docs/play/audio/) now remains smooth while Core is busy or playing scan feedback sounds, avoiding crackles and dropouts on low-power hardware.
 - **Fixed:** [Neo Geo indexing](/docs/platforms/mister/launchers/#neogeo) now handles root-level, nested, and symlinked ROM-set folders, with safer `romsets.xml` fallback handling and clearer diagnostics.
 - **Fixed:** Core detection now refreshes after `.rbf` files are added, removed, replaced, or changed through symlinks. Standardized unstable-nightly filenames work as fallbacks for systems such as 3DO, while regular cores keep priority.
 - **Fixed:** [AmigaVision](/docs/platforms/mister/launchers/#amigavision-amiga) and Amiga 500 virtual entries now route through the installed AmigaVision MGL instead of failing with `No RBF found!`.
@@ -307,7 +307,7 @@ Core v2.16.0 adds support for new Zaparoo Online features that we'll cover in a 
 
 - **Improved:** Relative paths on [external drive tokens](/docs/readers/external-drive/#launch-media-from-the-drive) can launch games stored on the drive without depending on its mount point. Add `?system=` to identify top-level files or formats shared by several systems.
 - **New:** API clients can query their pairing status, role, and effective profile and settings capabilities.
-- **Fixed:** Reloading Core no longer duplicates entries from [mapping files](/docs/features/mappings/#mapping-files).
+- **Fixed:** Reloading Core no longer duplicates entries from [mapping files](/docs/library/mappings/#mapping-files).
 - **Fixed:** Reloading Core now preserves credentials already in memory if `auth.toml` is malformed or unreadable.
 - **Fixed:** Absolute-folder [`launch.random`](/docs/zapscript/launch/#launchrandom) commands no longer time out after large libraries are indexed, including organized MiSTer arcade folders, and still respect tag filters.
 - **Fixed:** Thanks to [Gareth Jones](https://github.com/symm), [`/run/` URLs](/docs/core/api/#launch-endpoint) now handle media paths containing encoded spaces or parentheses.

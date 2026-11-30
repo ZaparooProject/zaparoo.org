@@ -47,7 +47,7 @@ Manual configuration is also available through [`readers.connect`](/docs/readers
 - Search now keeps cached results within the requested media type and filters. Negative tag filters are also faster on large libraries.
 - Editing media tags now refreshes the affected caches and correctly replaces an existing value when the tag type allows only one.
 - When a physical disc matches several indexed copies, Core now prefers a regular release over samples, prototypes, hacks, translations, and other variants instead of refusing to launch anything.
-- [Backups](/docs/features/backups/) no longer fail on platforms without platform-specific files to include. The terminal UI also reports unchanged cloud backup runs more clearly.
+- [Backups](/docs/play/backups/) no longer fail on platforms without platform-specific files to include. The terminal UI also reports unchanged cloud backup runs more clearly.
 - When [Zaparoo Online play history sync](/docs/online/#play-history-sync) is enabled, Core now sends a complete media identity. Existing history is updated in the background after indexing, with work paused during gameplay.
 
 ## Reader, launch, and playback fixes
@@ -55,7 +55,7 @@ Manual configuration is also available through [`readers.connect`](/docs/readers
 - [Hold mode](/docs/core/config/readers/#scan-mode) now stays tied to the token that launched the game. Scanning and removing a command card no longer closes the active game or resets its exit countdown.
 - Reinserting a launch token during a delayed `on_remove` hook now cancels the remaining hook and keeps the game running.
 - Stop requests now wait for an in-progress launch to finish, fixing a race that could leave the new game running.
-- [Native audio](/docs/features/audio/) stays responsive while playback controls run. Playlist pause and resume state is also preserved and reported correctly to API clients.
+- [Native audio](/docs/play/audio/) stays responsive while playback controls run. Playlist pause and resume state is also preserved and reported correctly to API clients.
 - MiSTer [TTY2OLED displays](/docs/readers/tty2oled/) now show game artwork for arcade launches, including artwork identified from the active `.mra` file.
 - MiSTer no longer reports a successful launch when an `.mgl`, `.mra`, or `.rbf` file is missing.
 - MiSTer utility widgets can run ZapScript controls again. ZapScript suppression is now limited to the main terminal UI.

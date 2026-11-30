@@ -48,6 +48,10 @@ The [Zaparoo App](../app/index.md) can scan QR codes with your phone's camera. I
 NeoGeo/mslug.zip
 ```
 
+## Hardware barcode and QR scanners
+
+2D barcode scanners that support USB-COM or RS-232 serial mode can scan printed QR codes directly into Zaparoo Core without a phone. See [hardware barcode scanners](../readers/barcode/index.md#hardware-scanners) for setup.
+
 ## Phone camera URL
 
 You can also make a QR code that opens Zaparoo Core's [launch endpoint](../core/api/index.md#launch-endpoint) directly from a normal phone camera app. Use this format:

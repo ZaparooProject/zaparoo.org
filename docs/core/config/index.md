@@ -7,7 +7,7 @@ keywords: [zaparoo config, zaparoo core config, config.toml zaparoo, zaparoo con
 
 # Config File
 
-The config file is the main configuration file of the [Zaparoo Core](./index.md) software service.
+The config file is the main configuration file of the [Zaparoo Core](../index.md) software service.
 
 Its location depends on the [platform](../../platforms/index.mdx) where the service is running. On [MiSTer](../../platforms/mister/index.md), it's located in the `/media/fat/zaparoo` folder (i.e. `zaparoo` folder in the root of the SD card).
 
@@ -41,7 +41,7 @@ Optionally, Zaparoo Core can run in portable mode, where the config and all othe
 
 ## A minimal config
 
-Most setups never need more than a few lines. This is a complete, working `config.toml` that turns on debug logging and adds one custom launcher for shell scripts:
+Most setups never need more than a few lines. This is a complete, working `config.toml` that turns on debug logging and allows shell scripts in a folder to be launched:
 
 ```toml
 config_schema = 1
@@ -53,7 +53,7 @@ allow_file = [
 ]
 ```
 
-Everything else falls back to its default. The [complete example](#complete-example) at the bottom of this page shows every section together.
+Everything else falls back to its default. The [example config](#complete-example) at the bottom of this page shows common sections together.
 
 ## Sections
 
@@ -64,14 +64,14 @@ The options are split across these pages by the TOML table they live in:
 | This page | Global settings, `[updates]`, `[backup]`, `[library]` |
 | [Audio, input, media, and scraper](./media.md) | `[audio]`, `[input]`, `[media]`, `[scraper]` |
 | [Readers](./readers.md) | `[readers]`, `[readers.scan]`, `[[readers.connect]]`, `[readers.drivers]` |
-| [Systems and launchers](./launchers.md) | `[[systems.default]]`, `[[systems.category]]`, `[launchers]`, `[[launchers.default]]`, `[[launchers.custom]]`, `[groovy]` |
+| [Systems and launchers](./launchers.md) | `[[systems.default]]`, `[[systems.category]]`, `[launchers]`, `[[launchers.default]]`, `[groovy]` |
 | [ZapScript](./zapscript.md) | `[zapscript]`, `[zapscript.input]` |
-| [Service and auth file](./service.md) | `[service]`, `[service.discovery]`, `[service.remote_control]`, `[[service.publishers]]`, `auth.toml` |
+| [Service and auth file](./service.md) | `[service]`, `[service.discovery]`, `[service.ble]`, `[service.remote_control]`, `[[service.publishers.mqtt]]`, `[[service.publishers.pixelcade]]`, `auth.toml` |
 | [Profiles and playtime](./profiles.md) | `[profiles]`, `[playtime]`, `[playtime.limits]` |
 
 The global settings section does not start with a section header and is the only section that behaves this way. It's reserved for certain options that affect all parts of Core or the config file itself.
 
-## Global Settings
+## Global settings
 
 ```toml
 config_schema = 1
@@ -168,7 +168,7 @@ auto_backup = true
 | `remote.schedule` | string | `"daily"` | Cloud schedule: `"daily"`, `"weekly"`, or `"manual"`. |
 | `remote.auto_backup` | boolean | `true` | Also runs a cloud backup shortly after each game stops, while `remote.enabled` is on. Has no effect when `remote.schedule` is `"manual"`. |
 
-Full platform backups are currently supported on MiSTer, SteamOS, and Batocera. See [Device Backups](../../features/backups.md) for included data and restore behavior.
+Full platform backups are currently supported on MiSTer, SteamOS, and Batocera. See [Device Backups](../../play/backups.md) for included data and restore behavior.
 
 To back up to your own server instead of Zaparoo Online, set [`online_base_url`](./service.md#online_base_url).
 
@@ -194,7 +194,7 @@ You can also change it under **Settings > Online** in the [terminal UI](../tui.m
 <details>
   <summary>Click to view a complete example config.toml file</summary>
 
-An example `config.toml` file with all fields filled, using the example sections shown above.
+An example `config.toml` file showing common sections together. See the individual section pages above for every available key.
 
 ```toml title="config.toml"
 config_schema = 1

@@ -40,7 +40,7 @@ This release tightens a few security defaults. If you use [`allow_execute`](/doc
 
 ## Launch guard
 
-When enabled, [Launch Guard](/docs/features/play-controls/#launch-guard) holds incoming scans while a game is already running instead of launching immediately. A sound plays when the staged scan is ready, and a deliberate second tap confirms the switch. If nothing happens within 15 seconds, the scan is discarded and the running game continues uninterrupted.
+When enabled, [Launch Guard](/docs/play/play-controls/#launch-guard) holds incoming scans while a game is already running instead of launching immediately. A sound plays when the staged scan is ready, and a deliberate second tap confirms the switch. If nothing happens within 15 seconds, the scan is discarded and the running game continues uninterrupted.
 
 This helps with accidental scans from cards left on readers, bumped setups, or children enthusiastically scanning everything in reach.
 
@@ -57,7 +57,7 @@ The `delay` setting adds a mandatory wait before the second tap is accepted, so 
 
 ## PixelCade
 
-[PixelCade](https://pixelcade.org) LED matrix displays now work as a [publisher](/docs/features/publishers/#pixelcade) in Zaparoo. When a game starts, Zaparoo sends the system and launched filename to PixelCade's local API and the matching artwork appears on the display. Dozens of systems are mapped out of the box, with a lowercase fallback for anything not in the list.
+[PixelCade](https://pixelcade.org) LED matrix displays now work as a [publisher](/docs/automation/publishers/#pixelcade) in Zaparoo. When a game starts, Zaparoo sends the system and launched filename to PixelCade's local API and the matching artwork appears on the display. Dozens of systems are mapped out of the box, with a lowercase fallback for anything not in the list.
 
 Configure it in `config.toml`:
 
@@ -107,7 +107,7 @@ Handy for a dedicated "last played" card, or a physical button that cycles throu
 - **Server-Sent Events**: new [`/api/v0.1/events`](/docs/core/api/#server-sent-events-sse) endpoint for receiving API notifications over a standard HTTP connection
 - **Tag database expanded**: dozens of new tags from the [GameDataBase project](https://github.com/PigSaint/GameDataBase) for arcade boards, input devices, and more. Old deprecated tag names on existing cards resolve automatically, so nothing breaks
 - **Linux external drives**: [external drive readers](/docs/readers/external-drive/) now listen for UDisks2 and inotify mount changes, with duplicate suppression and stale-state cleanup
-- **Relative media paths**: custom launcher [`media_dirs`](/docs/features/custom-launchers/#creating-a-custom-launcher) entries can now use paths relative to the Core executable directory
+- **Relative media paths**: custom launcher [`media_dirs`](/docs/library/custom-launchers/#creating-a-custom-launcher) entries can now use paths relative to the Core executable directory
 - **New API method**: [`confirm`](/docs/core/api/methods/#confirm) confirms a staged Launch Guard scan for physical buttons and automations
 
 ## Bug fixes

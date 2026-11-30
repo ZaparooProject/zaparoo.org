@@ -1,0 +1,59 @@
+---
+description: "Optional Zaparoo Core features for everyday play, households, and arcades: device backups, playlists, audio playback, play controls, and device profiles."
+keywords: [zaparoo play, zaparoo backups, zaparoo playlists, zaparoo audio, zaparoo play controls, zaparoo profiles]
+---
+
+import { NavCardGroup } from "@site/src/components/DocsNavGrid";
+import {
+  HardDriveDownload,
+  ListMusic,
+  Music,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+
+# Play and Household
+
+Everything in this section is optional. Zaparoo launches games out of the box; turn these features on when you want backups, shared family setups, arcade protections, playlists, or background music.
+
+<NavCardGroup
+  cards={[
+    {
+      icon: HardDriveDownload,
+      title: "Device Backups",
+      description: "Save and restore Zaparoo settings, data, and supported platform saves locally or off-site with Warp.",
+      link: "./backups/",
+      umamiEvent: "play-hub-backups",
+    },
+    {
+      icon: ListMusic,
+      title: "Playlists",
+      description: "Put a folder, deck, or list of games on one card and step through it with repeated scans or timers.",
+      link: "./playlists/",
+      umamiEvent: "play-hub-playlists",
+    },
+    {
+      icon: Music,
+      title: "Audio Playback",
+      description: "Play music, chiptunes, MIDI, and internet radio through Core, including background music while you game.",
+      link: "./audio/",
+      umamiEvent: "play-hub-audio",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Play Controls",
+      description: "Protect active games with launch guard confirmation and enforce daily or session playtime limits.",
+      link: "./play-controls/",
+      umamiEvent: "play-hub-play-controls",
+    },
+    {
+      icon: Users,
+      title: "Device Profiles",
+      description: "Give each person their own settings, playtime limits, kiosk mode, and (on MiSTer) separate save files.",
+      link: "./profiles/",
+      umamiEvent: "play-hub-profiles",
+    },
+  ]}
+/>
+
+Looking for a specific task instead? Check [Common Tasks](../common-tasks.md) or [How Zaparoo Works](../how-it-works.md).

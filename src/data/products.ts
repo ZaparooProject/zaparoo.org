@@ -70,7 +70,7 @@ export const products = {
   online: {
     name: "Zaparoo Online",
     summary:
-      "Zaparoo Online is a free, optional account for play history sync, virtual cards and decks, and the User API. Warp adds cloud backup and supports development.",
+      "Zaparoo Online is a free, optional account for play history sync, library sync, virtual cards and decks, and the User API. Warp adds cloud backup and supports development.",
     url: "https://online.zaparoo.com",
   },
   appPro: {

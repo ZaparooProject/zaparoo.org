@@ -34,7 +34,7 @@ export default function WarpCallout({
         {warp.summary} {warp.snapshots}{" "}
         {isMister
           ? "MiSTer snapshots also cover saves, save states, settings, and input mappings. "
-          : ""}
+          : `${warp.platformNote} `}
         {warp.priceLine} {warp.freeLine}
       </p>
       <a

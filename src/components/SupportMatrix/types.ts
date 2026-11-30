@@ -55,10 +55,17 @@ export function getStatusSymbol(status: SupportStatus): string {
 
 const docsSections = new Set([
   "app",
+  "automation",
+  "community-hub",
+  "community-projects",
   "core",
   "designer",
-  "features",
+  "frontend",
+  "labels",
+  "library",
+  "online",
   "platforms",
+  "play",
   "readers",
   "tokens",
   "zapesp32",

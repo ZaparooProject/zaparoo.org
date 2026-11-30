@@ -75,6 +75,13 @@ export const readerSupportByPlatform = {
           "href": "readers/external-drive",
           "support": "supported",
           "setup": "Manual enable"
+        },
+        {
+          "name": "Epilogue Operator",
+          "href": "readers/epilogue-operator",
+          "support": "supported",
+          "setup": "Auto-detected",
+          "note": "Requires the Epilogue Operator bridge."
         }
       ]
     },
@@ -342,7 +349,7 @@ export const readerSupportByPlatform = {
           "href": "readers/nfc/pn532-module",
           "support": "supported",
           "setup": "Depends on wiring",
-          "note": "UART can auto-detect. I2C is supported."
+          "note": "UART over a USB-serial adapter can auto-detect."
         },
         {
           "name": "ACR122U",
@@ -770,7 +777,7 @@ export const readerSupportByPlatform = {
           "href": "readers/nfc/pn532-module",
           "support": "supported",
           "setup": "Depends on wiring",
-          "note": "UART can auto-detect. I2C is supported."
+          "note": "UART over a USB-serial adapter can auto-detect."
         },
         {
           "name": "RC522",

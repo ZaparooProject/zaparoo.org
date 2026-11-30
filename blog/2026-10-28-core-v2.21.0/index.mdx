@@ -55,7 +55,7 @@ Core will let you know about this release in the Inbox. On MiSTer, Update All in
 
 **Applies to:** All Core platforms. Idle rotation needs a device where Core can watch the keyboard, mouse, and controllers.
 
-Until now a playlist sat on its current item until a card or command moved it. Now it [moves on when the item ends](/docs/features/playlists/#moving-to-the-next-item-on-its-own):
+Until now a playlist sat on its current item until a card or command moved it. Now it [moves on when the item ends](/docs/play/playlists/#moving-to-the-next-item-on-its-own):
 
 - **A video or song that plays to the end** starts the next item straight away.
 - **Quitting a game** starts a 10 second countdown to the next item. Press a button or key, scan a card, or launch something else to cancel it. On MiSTer the countdown shows on screen with **Play now** and **Stop playlist**.
@@ -73,14 +73,14 @@ Load a playlist with `idle` and it waits in the background, then starts on its o
 **playlist.load:deck://0k3v9x2rq7bm?idle=5m&repeat=all
 ```
 
-Timed and idle switches happen straight away. `countdown` sets how long the countdown after a quit runs, and `countdown=0` skips it. [`launch.random`](/docs/zapscript/launch/#launchrandom) takes the same arguments, so `**launch.random:Arcade?advance=15m` rolls a new random game every 15 minutes until you stop it. See [timed and idle switching](/docs/features/playlists/#timed-and-idle-switching) for which platforms support `idle`.
+Timed and idle switches happen straight away. `countdown` sets how long the countdown after a quit runs, and `countdown=0` skips it. [`launch.random`](/docs/zapscript/launch/#launchrandom) takes the same arguments, so `**launch.random:Arcade?advance=15m` rolls a new random game every 15 minutes until you stop it. See [timed and idle switching](/docs/play/playlists/#timed-and-idle-switching) for which platforms support `idle`.
 
 ## Playlists remember where you left them
 
-- **Each playlist reopens where you left it,** with the same shuffle order. That works for decks, folders, `.pls` files, inline playlists, and Kodi collections, and it is kept separately for each [profile](/docs/features/profiles/). A playlist that played to its end starts over next time. Add [`start`](/docs/zapscript/playlist/#choosing-the-starting-item) to pick the item yourself, such as `start=1` to go back to the beginning.
+- **Each playlist reopens where you left it,** with the same shuffle order. That works for decks, folders, `.pls` files, inline playlists, and Kodi collections, and it is kept separately for each [profile](/docs/play/profiles/). A playlist that played to its end starts over next time. Add [`start`](/docs/zapscript/playlist/#choosing-the-starting-item) to pick the item yourself, such as `start=1` to go back to the beginning.
 - **A restart keeps your place.** The playlist that was open comes back paused, ready for `**playlist.play` to carry on.
 - **A card for another playlist opens it where you left it,** instead of at the first item, and in hold mode, putting a playlist's card back opens it on the item it was on.
-- **Long audio tracks resume.** A track of 10 minutes or more, such as an audiobook chapter or a podcast, picks up where it stopped the next time it plays. See [resuming long tracks](/docs/features/audio/#resuming-long-tracks).
+- **Long audio tracks resume.** A track of 10 minutes or more, such as an audiobook chapter or a podcast, picks up where it stopped the next time it plays. See [resuming long tracks](/docs/play/audio/#resuming-long-tracks).
 
 ## USB smart card readers
 
@@ -95,7 +95,7 @@ The new [`ccid` driver](/docs/readers/nfc/usb-smart-card-readers/) supports USB 
 
 ## Launcher controls
 
-[Launcher controls](/docs/features/launchers/#launcher-controls) send actions like save state or reset to the running game from a card.
+[Launcher controls](/docs/library/launchers/#launcher-controls) send actions like save state or reset to the running game from a card.
 
 - **MiSTer and MiSTeX:** `toggle_menu`, `reset`, and `stop`, plus `save_state` and `load_state` on cores with save states.
 - **Batocera:** save and load state, menu, pause, reset, fast forward, rewind, next disc, and stop, as far as the running emulator supports them.
@@ -128,9 +128,9 @@ On MiSTer, the first keys typed after a core loads no longer go missing.
 
 ## Library and scraping
 
-- **Game details from GameDataBase.** Core ships with a copy of [GameDataBase](https://github.com/PigSaint/GameDataBase) by [PigSaint](https://github.com/PigSaint), and the new [`gamedatabase`](/docs/features/scraping/#gamedatabase) source uses it to fill in genre, players, controls, developer, publisher, release year, franchise, and more. It needs no download, runs on every platform, and runs on its own after a media database update.
-- **A Doom system.** Doom WADs get their own [`Doom`](/docs/features/systems/) system instead of sitting among DOS games, and RetroArch's PrBoom core launches them. There's a new `LaserActive` system too.
-- **Local artwork shows up by itself.** The [`media-folder`](/docs/features/scraping/#media-folder) source runs after every media database update and fills in missing artwork, and it accepts libretro folder names like `Named_Boxarts` in any letter case.
+- **Game details from GameDataBase.** Core ships with a copy of [GameDataBase](https://github.com/PigSaint/GameDataBase) by [PigSaint](https://github.com/PigSaint), and the new [`gamedatabase`](/docs/library/scraping/#gamedatabase) source uses it to fill in genre, players, controls, developer, publisher, release year, franchise, and more. It needs no download, runs on every platform, and runs on its own after a media database update.
+- **A Doom system.** Doom WADs get their own [`Doom`](/docs/library/systems/) system instead of sitting among DOS games, and RetroArch's PrBoom core launches them. There's a new `LaserActive` system too.
+- **Local artwork shows up by itself.** The [`media-folder`](/docs/library/scraping/#media-folder) source runs after every media database update and fills in missing artwork, and it accepts libretro folder names like `Named_Boxarts` in any letter case.
 - **libretro thumbnails work offline** from the images already downloaded when the thumbnail server cannot be reached.
 - **Library counts stay put** after a media database update or a scrape, instead of disappearing from the App and Frontend.
 - **Titles that start with numbers** like "10-Yard Fight" and "720 Degrees" keep them.
@@ -138,7 +138,7 @@ On MiSTer, the first keys typed after a core loads no longer go missing.
 ## Kodi
 
 - **A random episode or song.** [`launch.random`](/docs/zapscript/launch/#launchrandom) takes a `kodi-show://`, `kodi-album://`, or `kodi-artist://` link and plays one random item from it. It also takes a `deck://` link.
-- **Shows, albums, and artists as playlists.** [`playlist.play`](/docs/features/playlists/#kodi-collection) turns them into a Zaparoo playlist, so shuffle, `**playlist.next`, and playlist memory work on them.
+- **Shows, albums, and artists as playlists.** [`playlist.play`](/docs/play/playlists/#kodi-collection) turns them into a Zaparoo playlist, so shuffle, `**playlist.next`, and playlist memory work on them.
 - **Core knows when Kodi finishes playing,** so a Kodi video in a playlist moves on to the next item when it ends.
 
 ## Other platforms

@@ -70,7 +70,7 @@ Windows requires encrypted connections from remote clients. Pair a phone, browse
 | Type | Reader | Support | Setup | Notes |
 | ---- | ------ | ------- | ----- | ----- |
 | NFC/RFID | [PN532 USB](../../readers/nfc/pn532-usb.md) | Supported | Auto-detected |  |
-| NFC/RFID | [PN532 Module](../../readers/nfc/pn532-module.md) | Supported | Depends on wiring | UART can auto-detect. I2C is supported. |
+| NFC/RFID | [PN532 Module](../../readers/nfc/pn532-module.md) | Supported | Depends on wiring | UART over a USB-serial adapter can auto-detect. |
 | NFC/RFID | [ACR122U](../../readers/nfc/acr122u.md) | Supported | Auto-detected |  |
 | NFC/RFID | [USB smart card readers](../../readers/nfc/usb-smart-card-readers.md) | Supported | Auto-detected |  |
 | NFC/RFID | [RC522](../../readers/nfc/rc522.md) | Limited | Via Simple Serial | Requires a microcontroller; not a direct USB reader. |
@@ -97,7 +97,7 @@ Each reader's page has setup steps and troubleshooting. See [readers](../../read
 | Standalone emulators | 60+ emulators | Auto-detected, scans `index_root` folders |
 | Flashpoint | PC | Manual token creation |
 | Kodi | Video, Music | Local files and library media |
-| Plex, Jellyfin, RomM | Video, Music, Games | Plex and Jellyfin play on a TV or other player, and RomM downloads games. See [Media Servers](../../features/media-servers.md) |
+| Plex, Jellyfin, RomM | Video, Music, Games | Plex and Jellyfin play on a TV or other player, and RomM downloads games. See [Media Servers](../../library/media-servers.md) |
 | PinUP Popper | Pinball | Auto-detected, launches through Popper |
 | Web Browser | Any | Opens URLs in default browser |
 | Executables | Any | `.exe` files (requires allow list) |

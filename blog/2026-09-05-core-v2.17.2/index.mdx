@@ -69,14 +69,14 @@ Core will let you know about this release in the Inbox. On MiSTer, Update All in
 
 ## MiSTer
 
-- **Arcade artwork from Update All matches.** The `mister-docs` scraper now follows the [MiSTer Artwork Pack](https://github.com/chipster6502/MiSTer_artwork_pack) format its Game Artwork DBs use, so arcade games get their box art instead of almost none of them. See [mister-docs](/docs/features/scraping/#mister-docs).
+- **Arcade artwork from Update All matches.** The `mister-docs` scraper now follows the [MiSTer Artwork Pack](https://github.com/chipster6502/MiSTer_artwork_pack) format its Game Artwork DBs use, so arcade games get their box art instead of almost none of them. See [mister-docs](/docs/library/scraping/#mister-docs).
 - **Descriptions follow your language.** The scraper picks synopses by [`media.default_langs`](/docs/core/config/media/#default_langs) instead of English only, gives games listed in `gameinfo.tsv` without an image their year, genre, developer, and players anyway, and reports progress during a step. Run Update metadata with the `mister-docs` source again after updating.
 - **The scraper is much faster on big sets.** A lookup that took minutes on an Arcade library now takes seconds, and the same lookup serves clients fetching batches of images.
 - **Browsing huge system folders no longer times out.** A system folder with tens of thousands of files, especially one spread across the SD card and a USB drive, could take so long to load that [Frontend](/docs/frontend/) showed "failed to load". It now loads right away, and tag filters and the letter index on those folders are faster too.
 
 ## Launchers and library
 
-- **Custom launchers can add `media_dirs` to an existing system.** Games in those folders are indexed, launch through the platform's own launcher for that system, and Frontend can browse the folder even outside the scan roots. See [add media to an existing system](/docs/features/custom-launchers/#add-media-to-an-existing-system).
+- **Custom launchers can add `media_dirs` to an existing system.** Games in those folders are indexed, launch through the platform's own launcher for that system, and Frontend can browse the folder even outside the scan roots. See [add media to an existing system](/docs/library/custom-launchers/#add-media-to-an-existing-system).
 - **Duplicate launcher IDs are rejected.** An entry that reuses a built-in launcher's ID, or another custom one's, is skipped with an error in the log instead of silently matching nothing.
 - **`pause_on_launch` survives API edits.** An API client updating system defaults dropped [`pause_on_launch`](/docs/core/config/launchers/#pause_on_launch) from `config.toml`, because [`settings.update`](/docs/core/api/methods/#settingsupdate) could not carry it.
 - **An idle service stops polling the database.** It ran a query every few seconds to check for a corruption marker. It now reads the marker file only.

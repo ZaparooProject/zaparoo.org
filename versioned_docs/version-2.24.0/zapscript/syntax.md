@@ -245,7 +245,7 @@ Expressions have access to a set of environment variables:
   - `launcher_id`: ID of the launcher launching the media.
   - `system_id`: ID of the media's system.
   - `path`: path to the media file.
-- `hook`: object with information about the current [hook](../features/hooks.md), when a script is running from a hook.
+- `hook`: object with information about the current [hook](../automation/hooks.md), when a script is running from a hook.
   - `name`: name of the current hook, such as `on_scan`, `on_boot`, or `on_ready`.
   - `first_boot_start`: `true` if this Core start is the first service start for the current OS boot.
 
@@ -257,7 +257,7 @@ There is no guarantee that a command will update environment variables before th
 
 ## JSON arguments
 
-If an argument starts with a `{` character, it will be specially parsed and validated as a JSON object until the matching `}` end character. This is used by [playlist commands](../features/playlists.md#inline-json) for inline playlist definitions.
+If an argument starts with a `{` character, it will be specially parsed and validated as a JSON object until the matching `}` end character. This is used by [playlist commands](../play/playlists.md#inline-json) for inline playlist definitions.
 
 ## Deprecated commands
 

@@ -60,7 +60,7 @@ Add to `/storage/.config/autostart.sh`:
 
 1. Stop the service: `/storage/zaparoo -service stop`
 2. Remove the line you added to `/storage/.config/autostart.sh`.
-3. Delete `/storage/zaparoo`, and `/storage/.local/share/zaparoo` if you also want to remove your configuration and data.
+3. Delete `/storage/zaparoo`, plus `/storage/.config/zaparoo` and `/storage/.local/share/zaparoo` if you also want to remove your configuration and data.
 
 ## File paths
 
@@ -99,7 +99,7 @@ Each reader's page has setup steps and troubleshooting. See [readers](../readers
 
 ## Launchers
 
-LibreELEC uses Kodi as its primary launcher. Kodi media is played through the Kodi JSON-RPC API. Plex and Jellyfin launchers play on a TV or other player. See [Media Servers](../features/media-servers.md).
+LibreELEC uses Kodi as its primary launcher. Kodi media is played through the Kodi JSON-RPC API. Plex and Jellyfin launchers play on a TV or other player. See [Media Servers](../library/media-servers.md).
 
 ### Local Files
 

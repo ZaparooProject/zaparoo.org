@@ -25,7 +25,7 @@ There are several NTAG types. For Zaparoo tokens, the practical difference is st
 | NTAG215  | 504 bytes   | 496 bytes                  |
 | NTAG216  | 888 bytes   | 872 bytes                  |
 
-The text you can store is about 10 to 15 bytes less than the payload limit, because the NDEF record itself takes some room. NTAG213 can be too small for long file paths or several chained ZapScript commands. If you already have NTAG213 tags, use the [Title ID format](../../zapscript/launch.md#launchtitle) or [mappings](../../features/mappings.md) to keep the data on each tag small.
+The text you can store is about 10 to 15 bytes less than the payload limit, because the NDEF record itself takes some room. NTAG213 can be too small for long file paths or several chained ZapScript commands. If you already have NTAG213 tags, use the [Title ID format](../../zapscript/launch.md#launchtitle) or [mappings](../../library/mappings.md) to keep the data on each tag small.
 
 Some NFC toys use NTAG chips internally, such as [Amiibo](../nfc-toys/index.md#amiibo) (NTAG215) and [Lego Dimensions](../nfc-toys/index.md#lego-dimensions) (NTAG213). They are locked, so map their UID to a game instead of writing to them.
 

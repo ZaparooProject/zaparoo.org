@@ -12,7 +12,7 @@ Use it to play a single track, a folder of music as a [playlist](./playlists.md)
 
 ## Supported files
 
-The native audio launcher handles the `Audio` [system](./systems.md) and plays these formats:
+The native audio launcher handles the `Audio` [system](../library/systems.md) and plays these formats:
 
 | Type | Extensions |
 | ---- | ---------- |
@@ -136,8 +136,8 @@ Use the [`control`](../zapscript/utilities.md#control) command, or the [`media.c
 | `stop` | Stop playback |
 | `fast_forward` | Seek forward |
 | `rewind` | Seek backward |
-| `next` | Next track of a multi-track chiptune file |
-| `previous` | Previous track of a multi-track chiptune file |
+| `next` | Next track of a multi-track chiptune file, `.cue` rip, or audio CD |
+| `previous` | Previous track of a multi-track chiptune file, `.cue` rip, or audio CD |
 
 To control background audio, add the slot:
 

@@ -60,7 +60,7 @@ The settings live in `/media/fat/config/zaparoo_settings.bin`, not in `MiSTer.in
 
 Kiosk mode is for setups where cards are the only way to start a game, such as a cabinet or a console for kids. With it on, nothing opens the OSD: not Menu or `F12`, not the front-panel button, not the keyboard combos, and not the boot-time INI selector. Cards still launch cores and games, and the screensaver still follows the timeouts in `MiSTer.ini`.
 
-Core's [kiosk mode](../../features/profiles.md#kiosk-mode) turns this on while the device is locked and off again when it unlocks.
+Core's [kiosk mode](../../play/profiles.md#kiosk-mode) turns this on while the device is locked and off again when it unlocks.
 
 Getting back in needs something other than the OSD, so set it up before you turn kiosk mode on:
 
@@ -107,7 +107,7 @@ For saves and cheats a card does not need a script: the [`**control`](../../zaps
 
 ## Game tracking
 
-Main writes the path of the running game to `/tmp/ACTIVEGAME` when a game starts from the MiSTer menu or from a file browser inside a core, and clears it when a bare core starts. Core reads that file, so games started outside Zaparoo count for [playtime tracking](../../features/play-controls.md#playtime-limits) and play history without the `recents=1` and `log_file_entry=1` setup that stock Main needs. Main no longer forces those two settings on either, so they follow your `MiSTer.ini`.
+Main writes the path of the running game to `/tmp/ACTIVEGAME` when a game starts from the MiSTer menu or from a file browser inside a core, and clears it when a bare core starts. Core reads that file, so games started outside Zaparoo count for [playtime tracking](../../play/play-controls.md#playtime-limits) and play history without the `recents=1` and `log_file_entry=1` setup that stock Main needs. Main no longer forces those two settings on either, so they follow your `MiSTer.ini`.
 
 ## Core starts before the menu
 

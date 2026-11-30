@@ -160,7 +160,7 @@ The Core installer offers it when Decky Loader is already installed. You can als
 
 **Applies to:** SteamOS.
 
-Device backups, local and cloud, now include EmuDeck and RetroDECK settings, ES-DE settings and gamelists, and the configuration, BIOS files, saves, and save states of RetroArch and the standalone emulators Core launches, along with saves inside non-Steam Proton prefixes and Bottles, Faugus, Kodi, and Moonlight configuration. Games, ROMs, runtimes, and caches stay out. See [device backups](/docs/features/backups/).
+Device backups, local and cloud, now include EmuDeck and RetroDECK settings, ES-DE settings and gamelists, and the configuration, BIOS files, saves, and save states of RetroArch and the standalone emulators Core launches, along with saves inside non-Steam Proton prefixes and Bottles, Faugus, Kodi, and Moonlight configuration. Games, ROMs, runtimes, and caches stay out. See [device backups](/docs/play/backups/).
 
 ### Zaparoo Runtime and the installer
 
@@ -195,7 +195,7 @@ A new `Cave68000` system classifies CAVE boards the way `CPS1` and `PGM` already
 
 **Applies to:** MiSTer.
 
-A new `mister-docs` scraper imports box art, year, genre, developer, player count, descriptions, and manuals from the packs Update All installs under `docs/<system>`. The Game Manuals database is available in Update All now and the artwork databases are coming soon; Core never downloads anything itself. See [mister-docs](/docs/features/scraping/#mister-docs).
+A new `mister-docs` scraper imports box art, year, genre, developer, player count, descriptions, and manuals from the packs Update All installs under `docs/<system>`. The Game Manuals database is available in Update All now and the artwork databases are coming soon; Core never downloads anything itself. See [mister-docs](/docs/library/scraping/#mister-docs).
 
 ### Fixes and performance
 
@@ -226,13 +226,13 @@ A burned data disc can carry its own ZapScript in a `zaparoo.txt` file, the same
 
 **Applies to:** All Core platforms.
 
-An administrator can hand out extra time without stopping the game or editing a limit. A card holding `**playtime.extend:15m?profile=<admin switch ID>` adds 15 minutes to the session being limited, and `today` in place of a duration waives the session limit until midnight; the daily limit stays the ceiling. The card only works from a physical reader, alone on the token, with an admin profile's switch ID, and admin clients can do the same through the `playtime.extend` API method. See [extend a session](/docs/features/play-controls/#extend-a-session).
+An administrator can hand out extra time without stopping the game or editing a limit. A card holding `**playtime.extend:15m?profile=<admin switch ID>` adds 15 minutes to the session being limited, and `today` in place of a duration waives the session limit until midnight; the daily limit stays the ceiling. The card only works from a physical reader, alone on the token, with an admin profile's switch ID, and admin clients can do the same through the `playtime.extend` API method. See [extend a session](/docs/play/play-controls/#extend-a-session).
 
 ### Exit hooks everywhere
 
 **Applies to:** All Core platforms.
 
-The `before_exit` hook on a system default runs whenever media for that system is about to stop or be replaced: another card, `stop`, `playlist.stop`, `media.stop`, a playtime limit, or a hold-mode removal. Before, it only ran on a hold-mode removal, and only on MiSTer. A failing script is logged and never blocks the exit. See [exit hooks](/docs/features/hooks/#exit-hooks).
+The `before_exit` hook on a system default runs whenever media for that system is about to stop or be replaced: another card, `stop`, `playlist.stop`, `media.stop`, a playtime limit, or a hold-mode removal. Before, it only ran on a hold-mode removal, and only on MiSTer. A failing script is logged and never blocks the exit. See [exit hooks](/docs/automation/hooks/#exit-hooks).
 
 ### Writing tags
 
@@ -255,13 +255,13 @@ A tag being written is no longer scanned as a token mid-write, so a write cannot
 
 **Applies to:** All Core platforms.
 
-Bracketed patch notes in filenames, such as `[FastROM hack by Author v1.1]`, become `patch` tags like `patch:fastrom:1-1` or `patch:uncensored`. Core recognizes around 45 patch markers, patched variants are selected correctly when a title ID asks for them, and tag filters now work in `media.browse` and `systems` as well as `media.search`. See [tags](/docs/features/tags/#useful-tag-types).
+Bracketed patch notes in filenames, such as `[FastROM hack by Author v1.1]`, become `patch` tags like `patch:fastrom:1-1` or `patch:uncensored`. Core recognizes around 45 patch markers, patched variants are selected correctly when a title ID asks for them, and tag filters now work in `media.browse` and `systems` as well as `media.search`. See [tags](/docs/library/tags/#useful-tag-types).
 
 ### Disc folders
 
 **Applies to:** All Core platforms.
 
-A folder that holds one game, whether a `.cue` with its `.bin` tracks, an `.m3u` with its discs, or a single ROM, now shows up as that game when browsing on every platform, with its artwork and tags, instead of as a bare folder. Until now only MiSTer did this. The `gamelist.xml` scraper reads `<folder>` entries and ES-DE's folder-named-as-ROM convention for those games, and the media-folder scraper matches artwork named after the folder. See [scraping](/docs/features/scraping/).
+A folder that holds one game, whether a `.cue` with its `.bin` tracks, an `.m3u` with its discs, or a single ROM, now shows up as that game when browsing on every platform, with its artwork and tags, instead of as a bare folder. Until now only MiSTer did this. The `gamelist.xml` scraper reads `<folder>` entries and ES-DE's folder-named-as-ROM convention for those games, and the media-folder scraper matches artwork named after the folder. See [scraping](/docs/library/scraping/).
 
 ### Backups
 

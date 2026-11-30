@@ -6,7 +6,7 @@ keywords: [zaparoo optical drive, cd token, dvd token, physical disc launcher, d
 
 # Optical Drive Reader
 
-A CD, DVD, or Blu-ray drive can work as a [Zaparoo token](../tokens/index.md) reader on Linux-based systems. Connect the drive to the device running [Core](../core/index.md), and inserting a disc works like scanning a card: Core launches the matching game from your indexed library, plays the disc from the drive, plays an audio CD, or runs a [mapping](../features/mappings.md) or [ZapScript](../zapscript/index.md) command.
+A CD, DVD, or Blu-ray drive can work as a [Zaparoo token](../tokens/index.md) reader on Linux-based systems. Connect the drive to the device running [Core](../core/index.md), and inserting a disc works like scanning a card: Core launches the matching game from your indexed library, plays the disc from the drive, plays an audio CD, or runs a [mapping](../library/mappings.md) or [ZapScript](../zapscript/index.md) command.
 
 <img src="/img/showcase/Liz_cuphead_custom_disc.webp" alt="Custom-printed Cuphead DVD in a matching steelbook case" width="450" loading="lazy" />
 
@@ -96,7 +96,7 @@ Turn off **Auto-run discs** in the [Zaparoo page of the OSD](../platforms/mister
 
 ## Play an audio CD
 
-Core plays an audio CD as an album through its [audio player](../features/audio.md), with track names from the disc's CD-Text when it has them. This works on every platform the reader supports.
+Core plays an audio CD as an album through its [audio player](../play/audio.md), with track names from the disc's CD-Text when it has them. This works on every platform the reader supports.
 
 To play audio CDs with another launcher, set `audio_cd_launcher` to its ID. On MiSTer, `PSXCDPlayer` plays the disc through the PlayStation core's CD player, and `MiSTerHiFi` plays it with [MiSTer Hi-Fi](https://github.com/Anime0t4ku/MiSTer_Hi-Fi) when `Scripts/misterhifi.sh` is installed. See [MiSTer launchers](../platforms/mister/launchers.md#physical-discs-and-audio-cds).
 

@@ -35,7 +35,7 @@ Now available via [Update All](https://github.com/theypsilon/Update_All_MiSTer) 
 - **Frontend API support**: faster latest-history lookup, resized media images, more reliable media browsing, and WebSocket request prioritization.
 - **[MiSTer updates](/docs/platforms/mister/launchers/#alternate-launchers)**: DB9 core launchers, RA Atari2600, RA Game Boy Color, RA Super Game Boy, RA set names, NeoGeo subfolder scanning, and AmigaVision diagnostics.
 - **[ZapScript updates](/docs/zapscript/input/#inputcoinp1--inputcoinp2--inputcoinp3--inputcoinp4)**: system launcher defaults now apply to direct path launches, and `input.coinp3` / `input.coinp4` are available.
-- **[Service hooks](/docs/features/hooks/#service-startup-hooks)**: new `on_boot` and `on_ready` hooks run ZapScript during Core startup.
+- **[Service hooks](/docs/automation/hooks/#service-startup-hooks)**: new `on_boot` and `on_ready` hooks run ZapScript during Core startup.
 
 ## Download
 
@@ -138,7 +138,7 @@ ZapScript gets [`input.coinp3` and `input.coinp4`](/docs/zapscript/input/#inputc
 
 ## Core: Startup hooks
 
-Core v2.14.0 adds two [service startup hooks](/docs/features/hooks/#service-startup-hooks): `on_boot` and `on_ready`.
+Core v2.14.0 adds two [service startup hooks](/docs/automation/hooks/#service-startup-hooks): `on_boot` and `on_ready`.
 
 `on_boot` runs once after the device boots. `on_ready` runs every time Core starts and reaches readiness. Both run ZapScript, and `**execute:` scripts receive `ZAPAROO_ENVIRONMENT` with hook context.
 

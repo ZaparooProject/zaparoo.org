@@ -85,7 +85,7 @@ The API offers the same steps separately:
 
 ## Beta channel
 
-`channel = "beta"` includes beta and release candidate builds. Moving back to stable after a beta that changed the media database layout makes Core rebuild the media database on its next start; favorites and launcher overrides are copied to the user database first, and an Inbox message tells you if that copy fails. Import artwork again afterwards with the [scraper](../features/scraping.md).
+`channel = "beta"` includes beta and release candidate builds. Moving back to stable after a beta that changed the media database layout makes Core rebuild the media database on its next start; favorites and launcher overrides are copied to the user database first, and an Inbox message tells you if that copy fails. Import artwork again afterwards with the [scraper](../library/scraping.md).
 
 ## Troubleshooting
 

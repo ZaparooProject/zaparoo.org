@@ -81,9 +81,14 @@ export default function UseCases(): ReactNode {
           })}
         </div>
         <p className={styles.beyondGames}>
-          Makers can build with the <Link to="/docs/core/api/">Core API</Link>,
-          while <Link to="/docs/zapscript/">ZapScript</Link> can launch media
-          and trigger custom actions beyond games.
+          Once your first card works, grow at your own pace with{" "}
+          <Link to="/docs/play/playlists/">playlists</Link>,{" "}
+          <Link to="/docs/tokens/nfc-toys/">NFC toys</Link>,{" "}
+          <Link to="/docs/play/profiles/">profiles</Link>,{" "}
+          <Link to="/docs/play/play-controls/">play controls</Link>, and{" "}
+          <Link to="/docs/play/backups/">backups</Link>. Makers can go further
+          with <Link to="/docs/zapscript/">ZapScript</Link> and the{" "}
+          <Link to="/docs/core/api/">Core API</Link>.
         </p>
         <div className={styles.buttonGroup}>
           <Link

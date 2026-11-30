@@ -140,7 +140,7 @@ A deck is a playlist saved on the device: an ordered collection of games and scr
 
 Decks live in Core, with or without an account. Create and edit them in the [Zaparoo App](../app/index.md#decks) or in [Zaparoo Online](../online/index.md#cards-and-decks), and [Library sync](../online/index.md#library-sync) keeps the device and the account in step. Scanning a [Zap Link](../zapscript/zap-links.md) to a shared deck keeps a read-only copy on the device, so the link works offline after that.
 
-Games in a deck carry a `user:deck:<id>` [tag](./tags.md#user-tags), so `**launch.random:SNES?tags=user:deck:0k3v9x2rq7bm` picks from the deck.
+Games in a deck carry a `user:deck:<id>` [tag](../library/tags.md#user-tags), so `**launch.random:SNES?tags=user:deck:0k3v9x2rq7bm` picks from the deck.
 
 ### Kodi collection
 

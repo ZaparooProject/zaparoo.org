@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 sidebar_class_name: hidden
-description: "Zaparoo Core on macOS: beta platform support for NFC game launching on Mac."
+description: "Zaparoo Core on macOS: experimental platform support for NFC game launching on Mac."
 ---
 
 # macOS
@@ -14,7 +14,7 @@ Zaparoo Core on macOS supports shell script launching. Full launcher support is 
 
 ## Install
 
-Download Zaparoo Core for macOS from the [Downloads page](/downloads/), unzip it and copy the `zaparoo` file to `/usr/local/bin`.
+Download Zaparoo Core for macOS from the [Zaparoo Core GitHub releases](https://github.com/ZaparooProject/zaparoo-core/releases/latest), unzip it and copy the `zaparoo` file to `/usr/local/bin`.
 
 ```bash
 cd /usr/local/bin
@@ -44,7 +44,7 @@ Where `~` is the home directory of the current user.
 | Type | Reader | Support | Setup | Notes |
 | ---- | ------ | ------- | ----- | ----- |
 | NFC/RFID | [PN532 USB](../readers/nfc/pn532-usb.md) | Supported | Auto-detected |  |
-| NFC/RFID | [PN532 Module](../readers/nfc/pn532-module.md) | Supported | Depends on wiring | UART can auto-detect. I2C is supported. |
+| NFC/RFID | [PN532 Module](../readers/nfc/pn532-module.md) | Supported | Depends on wiring | UART over a USB-serial adapter can auto-detect. |
 | NFC/RFID | [RC522](../readers/nfc/rc522.md) | Limited | Via Simple Serial | Requires a microcontroller; not a direct USB reader. |
 | Barcode and QR | [Zaparoo App camera](../app/index.md) | Supported | Via Zaparoo App |  |
 | Barcode and QR | [Serial barcode scanner](../readers/barcode/index.md) | Supported | Manual config |  |

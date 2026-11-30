@@ -36,7 +36,7 @@ The media to launch. Accepts multiple formats - see [Path Formats](#path-formats
 | `set_name_same_dir` | string     | -       | Platform-specific flag for keeping the original game directory     |
 | `name`              | string     | -       | Custom display name for remote downloads                           |
 | `pre_notice`        | string     | -       | Message to show before launching                                   |
-| `slot`              | string     | `primary` | Media slot to play in: `primary` or `background` ([audio](../features/audio.md)) |
+| `slot`              | string     | `primary` | Media slot to play in: `primary` or `background` ([audio](../play/audio.md)) |
 
 ### Examples
 
@@ -86,7 +86,7 @@ Play an audio file as background music so it keeps playing while you launch game
 /media/fat/music/album/track01.flac?slot=background
 ```
 
-Audio files (`.wav`, `.mp3`, `.ogg`, `.flac`) launch through Core's built-in [audio playback](../features/audio.md). The `slot` argument is only used by audio playback; other launchers ignore it.
+Audio files, chiptunes, MIDI, CD rips, audio playlists, and internet radio streams launch through Core's built-in [audio playback](../play/audio.md). The `slot` argument is only used by audio playback; other launchers ignore it.
 
 `set_name` and `set_name_same_dir` are currently used by MiSTer launchers. Unsupported platforms may ignore them. On MiSTer, `set_name` maps to the MGL `<setname>` tag. Add `set_name_same_dir=1` when you want a separate core config name while still loading games from the original core folder. Without `set_name_same_dir=1`, MiSTer also changes the core's games folder.
 
@@ -130,7 +130,7 @@ Tag operators:
 - `(-tag:value)` - must not have this tag (NOT)
 - `(~tag:value)` - at least one `~` tag of each tag type must match (OR within a type)
 
-See the [Tags documentation](../features/tags.md) for available filters.
+See the [Tags documentation](../library/tags.md) for available filters.
 
 #### System lookup
 
@@ -193,7 +193,7 @@ _Arcade/@Arcade - Konami.zip/Pong.mra
 Genesis/@Genesis - 2022-05-18.zip/Sonic.md
 ```
 
-#### URI Schemes
+#### URI schemes
 
 URIs are passed directly to the appropriate platform launcher:
 
@@ -291,7 +291,7 @@ Launching a system by ID is supported on [MiSTer](../platforms/mister/index.md).
 ### Arguments
 
 **`system`** (required)
-The [system ID](../features/systems.md) to launch. Use `menu` to return to the main menu.
+The [system ID](../library/systems.md) to launch. Use `menu` to return to the main menu.
 
 ### Advanced arguments
 
@@ -351,10 +351,10 @@ One of the following formats:
 | `all`                     | Random from any system         |
 | `/path/to/folder`         | Random file from a folder      |
 | `<system>/*pattern*`      | Random indexed media matching a search query |
-| `deck://<id>`             | Random item from a [deck](../features/playlists.md#deck) |
-| Kodi collection           | Random episode or song from a [Kodi show, album, or artist](../features/playlists.md#kodi-collection) |
+| `deck://<id>`             | Random item from a [deck](../play/playlists.md#deck) |
+| Kodi collection           | Random episode or song from a [Kodi show, album, or artist](../play/playlists.md#kodi-collection) |
 
-When the selected [system has fallbacks](../features/systems.md#usage-notes), Core tries the requested system first and only moves to the next fallback tier when no matching media exists.
+When the selected [system has fallbacks](../library/systems.md#usage-notes), Core tries the requested system first and only moves to the next fallback tier when no matching media exists.
 
 If the picked game cannot be launched, Core tries another candidate, up to 16 in total. Launchable virtual entries, such as `steam://` games, are drawn from the media database like file paths, so `tags` filters apply to them too.
 
@@ -415,7 +415,7 @@ Launch a random arcade game, and switch to another one every 15 minutes:
 **launch.random:Arcade?advance=15m
 ```
 
-`advance` and `idle` turn the command into a one-item playlist that repeats, so it keeps rolling until you stop it or launch something else. They work the same way as on [playlists](../features/playlists.md#timed-and-idle-switching).
+`advance` and `idle` turn the command into a one-item playlist that repeats, so it keeps rolling until you stop it or launch something else. They work the same way as on [playlists](../play/playlists.md#timed-and-idle-switching).
 
 `all` leaves out the `Script` and `Application` systems, so a random pick never runs a script or opens an app. Name either system to include it.
 
@@ -442,7 +442,7 @@ Searches indexed media and launches the first result.
 A media database search query. `*` can be used for broad partial matches.
 
 **`system`** (optional)
-The system ID to search within. If omitted, searches all systems. When the selected [system has fallbacks](../features/systems.md#usage-notes), Core searches the requested system first and only moves to the next fallback tier when no matching media exists.
+The system ID to search within. If omitted, searches all systems. When the selected [system has fallbacks](../library/systems.md#usage-notes), Core searches the requested system first and only moves to the next fallback tier when no matching media exists.
 
 ### Advanced arguments
 
@@ -528,5 +528,5 @@ Cycle back to the third most recently played unique game:
 ```
 
 :::info
-Requires [playtime tracking](../features/play-controls.md#playtime-limits) to have recorded history. If not enough unique games are in history to satisfy the offset, the command logs a warning and does nothing.
+Requires [playtime tracking](../play/play-controls.md#playtime-limits) to have recorded history. If not enough unique games are in history to satisfy the offset, the command logs a warning and does nothing.
 :::

@@ -123,7 +123,7 @@ Cloud snapshots contain the same data as a local backup; see [device backups](#d
 
 ## Device backups
 
-SteamOS supports portable [device backups](../../features/backups.md) that include Zaparoo data plus emulator settings, saves, and save states from EmuDeck, RetroDECK, and standalone emulators, non-Steam game saves, and Bottles, Faugus Launcher, Kodi, and Moonlight configuration. Games, ROMs, and runtimes are not included. Create local backups from the Core terminal UI, or link Zaparoo Online for cloud snapshots.
+SteamOS supports portable [device backups](../../play/backups.md) that include Zaparoo data plus emulator settings, saves, and save states from EmuDeck, RetroDECK, and standalone emulators, non-Steam game saves, and Bottles, Faugus Launcher, Kodi, and Moonlight configuration. Games, ROMs, and runtimes are not included. Create local backups from the Core terminal UI, or link Zaparoo Online for cloud snapshots.
 
 ## Readers
 
@@ -158,7 +158,7 @@ Each reader's page has setup steps and troubleshooting. See [readers](../../read
 | Faugus           | PC       | Games from Faugus Launcher                 |
 | Moonlight        | PC       | Streamed apps through Moonlight            |
 | Kodi             | Media    | Videos, movies, TV shows, music            |
-| Plex, Jellyfin, RomM | Media, Games | Plex and Jellyfin play on a TV or other player, and RomM downloads games. See [Media Servers](../../features/media-servers.md) |
+| Plex, Jellyfin, RomM | Media, Games | Plex and Jellyfin play on a TV or other player, and RomM downloads games. See [Media Servers](../../library/media-servers.md) |
 | Shell Scripts    | Any      | Custom `.sh` file execution                |
 
 Each launcher's detection rules, paths, and configuration are on [SteamOS launchers](./launchers.md).

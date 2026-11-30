@@ -62,7 +62,7 @@ SCAN\ttext=SNES/Super Mario World\n
 SCAN\ttext=**launch.random:Arcade\n
 ```
 
-`uid` is optional metadata for the physical token. Core can use it for features such as [mappings](../features/mappings.md).
+`uid` is optional metadata for the physical token. Core can use it for features such as [mappings](../library/mappings.md).
 
 ```text
 SCAN\tuid=04a1b2c3d4e5f6\ttext=Genesis/Sonic The Hedgehog\n
@@ -109,7 +109,7 @@ Your device only needs to do a few things:
 3. Keep sending the same line while a physical token should remain active.
 4. Stop sending when the token is gone.
 
-Core only sends data from the serial device to Zaparoo. Writing tokens through Simple Serial is not supported.
+Core only reads data from the serial device. Writing tokens through Simple Serial is not supported.
 
 ## Troubleshooting
 

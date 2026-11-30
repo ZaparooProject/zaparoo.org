@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import Link from "@docusaurus/Link";
 import SponsorCallout from "@site/src/components/SponsorCallout";
 import products from "@site/src/data/products";
 import {
@@ -100,6 +101,7 @@ interface TokenConfig {
   name: string;
   icon: React.ComponentType<{ size?: number | string }>;
   description: string;
+  badge?: string;
   requires: Capability[]; // What this token needs from a platform
   provides: Capability[]; // What this token offers to readers
 }
@@ -109,6 +111,7 @@ interface ReaderConfig {
   name: string;
   icon: React.ComponentType<{ size?: number | string }>;
   description: string;
+  badge?: string;
   requires: Capability[]; // What this reader needs from a token
 }
 
@@ -128,6 +131,7 @@ const tokens: TokenConfig[] = [
     name: "NFC cards and tags",
     icon: SmartphoneNfc,
     description: "Cards, stickers, and keyfobs",
+    badge: "Most popular",
     requires: [], // Works on all platforms
     provides: [CAPABILITIES.NFC_TAG],
   },
@@ -136,6 +140,7 @@ const tokens: TokenConfig[] = [
     name: "QR codes",
     icon: QrCode,
     description: "Print your own for free",
+    badge: "No extra hardware",
     requires: [], // Works on all platforms
     provides: [CAPABILITIES.QR_CODE],
   },
@@ -187,6 +192,7 @@ const readers: ReaderConfig[] = [
     name: "USB NFC reader",
     icon: Usb,
     description: "Plug-and-play hardware",
+    badge: "Most popular",
     requires: [CAPABILITIES.NFC_TAG],
   },
   {
@@ -288,62 +294,78 @@ export const StartWizard: React.FC = () => {
     token: null,
     reader: null,
   });
+  const [announcement, setAnnouncement] = useState("");
+  const [isProgressStuck, setIsProgressStuck] = useState(false);
+  const progressSentinelRef = React.useRef<HTMLDivElement>(null);
+  const platformSectionRef = React.useRef<HTMLElement>(null);
   const tokenSectionRef = React.useRef<HTMLElement>(null);
   const readerSectionRef = React.useRef<HTMLElement>(null);
   const summarySectionRef = React.useRef<HTMLElement>(null);
 
-  // Track if we're restoring from URL hash (initial load)
-  const isRestoringFromHash = React.useRef(false);
+  // Track if we're restoring from URL on initial load
+  const isRestoringFromUrl = React.useRef(false);
 
-  // Parse URL fragment on mount
+  const getScrollBehavior = (): ScrollBehavior => {
+    if (isRestoringFromUrl.current) return "auto";
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return "auto";
+    }
+    return "smooth";
+  };
+
+  // Parse query params (preferred) or legacy base64 URL hash on mount
   useEffect(() => {
-    const hash = window.location.hash.slice(1);
-    if (!hash) return;
-
-    try {
-      const decoded = atob(hash);
-      const params = new URLSearchParams(decoded);
-      const platform = params.get("platform") as Platform;
-      const token = params.get("token") as Token;
-      const reader = params.get("reader") as Reader;
-
-      const validPlatform = platforms.find((p) => p.id === platform);
-      if (validPlatform) {
-        const validToken = getValidTokens(validPlatform).find(
-          (candidate) => candidate.id === token,
-        );
-        const validReader = validToken
-          ? getValidReaders(validToken).find(
-              (candidate) => candidate.id === reader,
-            )
-          : undefined;
-
-        isRestoringFromHash.current = true;
-        setChoice({
-          platform: validPlatform.id,
-          token: validToken?.id ?? null,
-          reader: validReader?.id ?? null,
-        });
-        // Reset flag after state updates have processed
-        setTimeout(() => {
-          isRestoringFromHash.current = false;
-        }, 150);
+    let params: URLSearchParams | null = null;
+    const searchParams = new URLSearchParams(window.location.search);
+    if (searchParams.get("platform")) {
+      params = searchParams;
+    } else {
+      const hash = window.location.hash.slice(1);
+      if (hash) {
+        try {
+          params = new URLSearchParams(atob(hash));
+        } catch {
+          // Invalid hash, ignore
+        }
       }
-    } catch (e) {
-      // Invalid hash, ignore
+    }
+    if (!params) return;
+
+    const platform = params.get("platform") as Platform;
+    const token = params.get("token") as Token;
+    const reader = params.get("reader") as Reader;
+
+    const validPlatform = platforms.find((p) => p.id === platform);
+    if (validPlatform) {
+      const validToken = getValidTokens(validPlatform).find(
+        (candidate) => candidate.id === token,
+      );
+      const validReader = validToken
+        ? getValidReaders(validToken).find(
+            (candidate) => candidate.id === reader,
+          )
+        : undefined;
+
+      isRestoringFromUrl.current = true;
+      setChoice({
+        platform: validPlatform.id,
+        token: validToken?.id ?? null,
+        reader: validReader?.id ?? null,
+      });
+      setTimeout(() => {
+        isRestoringFromUrl.current = false;
+      }, 150);
     }
   }, []);
 
-  // Update URL fragment when choices change
+  // Keep readable query params in sync when choices change
   useEffect(() => {
     if (!choice.platform && !choice.token && !choice.reader) {
-      // Clear fragment if no choices
-      if (window.location.hash) {
-        history.replaceState(
-          null,
-          "",
-          `${window.location.pathname}${window.location.search}`,
-        );
+      if (window.location.search || window.location.hash) {
+        history.replaceState(null, "", window.location.pathname);
       }
       return;
     }
@@ -353,23 +375,45 @@ export const StartWizard: React.FC = () => {
     if (choice.token) params.set("token", choice.token);
     if (choice.reader) params.set("reader", choice.reader);
 
-    const encoded = btoa(params.toString());
-    const newHash = `#${encoded}`;
-    if (window.location.hash !== newHash) {
+    const newSearch = `?${params.toString()}`;
+    if (window.location.search !== newSearch || window.location.hash) {
       history.replaceState(
         null,
         "",
-        `${window.location.pathname}${window.location.search}${newHash}`,
+        `${window.location.pathname}${newSearch}`,
       );
     }
   }, [choice]);
+
+  // Detect when the sticky progress bar attaches below the navbar
+  useEffect(() => {
+    const sentinel = progressSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") return;
+
+    const navbarHeight = Math.round(
+      document.querySelector(".navbar")?.getBoundingClientRect().height ?? 60,
+    );
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsProgressStuck(
+          !entry.isIntersecting && entry.boundingClientRect.top < navbarHeight,
+        );
+      },
+      {
+        rootMargin: `-${navbarHeight}px 0px 0px 0px`,
+        threshold: 0,
+      },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
 
   // Auto-scroll to next section when platform is selected
   useEffect(() => {
     if (choice.platform && tokenSectionRef.current) {
       setTimeout(() => {
         tokenSectionRef.current?.scrollIntoView({
-          behavior: isRestoringFromHash.current ? "auto" : "smooth",
+          behavior: getScrollBehavior(),
           block: "start",
         });
       }, 100);
@@ -381,7 +425,7 @@ export const StartWizard: React.FC = () => {
     if (choice.token && readerSectionRef.current) {
       setTimeout(() => {
         readerSectionRef.current?.scrollIntoView({
-          behavior: isRestoringFromHash.current ? "auto" : "smooth",
+          behavior: getScrollBehavior(),
           block: "start",
         });
       }, 100);
@@ -393,7 +437,7 @@ export const StartWizard: React.FC = () => {
     if (choice.reader && summarySectionRef.current) {
       setTimeout(() => {
         summarySectionRef.current?.scrollIntoView({
-          behavior: isRestoringFromHash.current ? "auto" : "smooth",
+          behavior: getScrollBehavior(),
           block: "start",
         });
       }, 100);
@@ -403,15 +447,102 @@ export const StartWizard: React.FC = () => {
   const updateChoice = (updates: Partial<Choice>) => {
     const newChoice = { ...choice, ...updates };
     setChoice(newChoice);
+    const plat = platforms.find((p) => p.id === newChoice.platform);
+    const tok = tokens.find((t) => t.id === newChoice.token);
+    const rdr = readers.find((r) => r.id === newChoice.reader);
+    if (plat && tok && rdr) {
+      setAnnouncement(
+        `Your Zaparoo setup is ready for ${plat.name} with ${tok.name} and ${rdr.name}.`,
+      );
+    } else if (plat && tok) {
+      setAnnouncement(`${tok.name} selected. Step 3: pick a reader.`);
+    } else if (plat) {
+      setAnnouncement(`${plat.name} selected. Step 2: pick a token.`);
+    }
   };
 
   const selectedPlatform = platforms.find((p) => p.id === choice.platform);
   const selectedToken = tokens.find((t) => t.id === choice.token);
+  const selectedReader = readers.find((r) => r.id === choice.reader);
+
+  const jumpTo = (ref: React.RefObject<HTMLElement | null>) => {
+    ref.current?.scrollIntoView({
+      behavior: getScrollBehavior(),
+      block: "start",
+    });
+  };
 
   return (
     <div id="start-wizard" className={styles.wizard}>
+      <div className={styles.srOnly} aria-live="polite" role="status">
+        {announcement}
+      </div>
+
+      {/* Step progress indicator */}
+      <div
+        ref={progressSentinelRef}
+        className={styles.progressSentinel}
+        aria-hidden="true"
+      />
+      <nav
+        aria-label="Setup guide progress"
+        className={`${styles.progressBar} ${
+          isProgressStuck ? styles.progressBarStuck : ""
+        }`}
+      >
+        <button
+          type="button"
+          className={`${styles.progressStep} ${
+            selectedPlatform ? styles.progressDone : styles.progressCurrent
+          }`}
+          onClick={() => jumpTo(platformSectionRef)}
+        >
+          <span className={styles.progressNum}>1</span>
+          <span className={styles.progressText}>
+            <strong>Platform</strong>
+            <small>{selectedPlatform?.name ?? "Choose"}</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={`${styles.progressStep} ${
+            selectedToken
+              ? styles.progressDone
+              : selectedPlatform
+                ? styles.progressCurrent
+                : ""
+          }`}
+          disabled={!selectedPlatform}
+          onClick={() => jumpTo(tokenSectionRef)}
+        >
+          <span className={styles.progressNum}>2</span>
+          <span className={styles.progressText}>
+            <strong>Token</strong>
+            <small>{selectedToken?.name ?? "Choose"}</small>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={`${styles.progressStep} ${
+            selectedReader
+              ? styles.progressDone
+              : selectedToken
+                ? styles.progressCurrent
+                : ""
+          }`}
+          disabled={!selectedToken}
+          onClick={() => jumpTo(readerSectionRef)}
+        >
+          <span className={styles.progressNum}>3</span>
+          <span className={styles.progressText}>
+            <strong>Reader</strong>
+            <small>{selectedReader?.name ?? "Choose"}</small>
+          </span>
+        </button>
+      </nav>
+
       {/* Step 1: Platform */}
-      <section className={styles.step}>
+      <section className={styles.step} ref={platformSectionRef}>
         <h2 className={styles.stepTitle}>Pick a platform</h2>
         <div className={styles.grid}>
           {platforms.map((platform) => (
@@ -461,7 +592,7 @@ export const StartWizard: React.FC = () => {
       {choice.platform && selectedPlatform && (
         <section
           className={`${styles.step} ${
-            !isRestoringFromHash.current ? styles.animated : ""
+            !isRestoringFromUrl.current ? styles.animated : ""
           }`}
           ref={tokenSectionRef}
         >
@@ -493,6 +624,9 @@ export const StartWizard: React.FC = () => {
                   </div>
                   <div className={styles.name}>{token.name}</div>
                   <div className={styles.description}>{token.description}</div>
+                  {token.badge && (
+                    <span className={styles.choiceBadge}>{token.badge}</span>
+                  )}
                 </button>
               );
             })}
@@ -504,7 +638,7 @@ export const StartWizard: React.FC = () => {
       {choice.token && selectedToken && (
         <section
           className={`${styles.step} ${
-            !isRestoringFromHash.current ? styles.animated : ""
+            !isRestoringFromUrl.current ? styles.animated : ""
           }`}
           ref={readerSectionRef}
         >
@@ -534,6 +668,9 @@ export const StartWizard: React.FC = () => {
                   </div>
                   <div className={styles.name}>{reader.name}</div>
                   <div className={styles.description}>{reader.description}</div>
+                  {reader.badge && (
+                    <span className={styles.choiceBadge}>{reader.badge}</span>
+                  )}
                 </button>
               );
             })}
@@ -545,7 +682,7 @@ export const StartWizard: React.FC = () => {
       {choice.platform && choice.token && choice.reader && (
         <section
           className={`${styles.step} ${
-            !isRestoringFromHash.current ? styles.animated : ""
+            !isRestoringFromUrl.current ? styles.animated : ""
           }`}
           ref={summarySectionRef}
         >
@@ -576,12 +713,16 @@ const CopySetupLink: React.FC = () => {
   return (
     <button
       type="button"
-      className="button button--secondary button--outline button--sm"
+      className={`button button--secondary button--outline button--sm ${styles.copyLinkButton}`}
       onClick={copy}
       data-umami-event="start-summary-copy-link"
       aria-live="polite"
     >
-      {copied ? <Check size={14} /> : <Link2 size={14} />}{" "}
+      {copied ? (
+        <Check size={14} aria-hidden="true" />
+      ) : (
+        <Link2 size={14} aria-hidden="true" />
+      )}
       {copied ? "Link copied" : "Copy link to this setup"}
     </button>
   );
@@ -871,10 +1012,17 @@ const SummaryContent: React.FC<{ choice: Choice }> = ({ choice }) => {
             )}
             {needsOpticalDrive && (
               <>
-                <li>
-                  Configure the{" "}
-                  <a href="/docs/readers/optical-drive">reader driver</a>
-                </li>
+                {choice.platform !== "mister" &&
+                  choice.platform !== "batocera" &&
+                  choice.platform !== "libreelec" && (
+                    <li>
+                      Enable the{" "}
+                      <a href="/docs/readers/optical-drive">
+                        optical drive reader
+                      </a>{" "}
+                      in config
+                    </li>
+                  )}
                 <li>Connect your optical drive</li>
               </>
             )}
@@ -935,27 +1083,25 @@ const SummaryContent: React.FC<{ choice: Choice }> = ({ choice }) => {
               ))}
             {choice.token === "barcode" && (
               <li>
-                Set up <a href="/docs/features/mappings">mappings</a> to barcode
+                Set up <a href="/docs/library/mappings/">mappings</a> to barcode
                 values
               </li>
             )}
             {choice.token === "amiibo" && (
               <li>
-                Set up <a href="/docs/features/mappings">UID mappings</a> to the
+                Set up <a href="/docs/library/mappings/">UID mappings</a> to the
                 figurines
               </li>
             )}
             {choice.token === "optical" && (
-              <>
-                <li>
-                  <a href="/docs/readers/optical-drive">Prepare your discs</a>{" "}
-                  (must have data)
-                </li>
-                <li>
-                  Set up <a href="/docs/features/mappings">mappings</a> to the disc
-                  IDs
-                </li>
-              </>
+              <li>
+                Insert supported game discs or audio CDs to launch
+                automatically, or use{" "}
+                <a href="/docs/readers/optical-drive">
+                  <code>zaparoo.txt</code> / disc ID mappings
+                </a>{" "}
+                for other discs
+              </li>
             )}
             {choice.token === "removable-media" && (
               <li>
@@ -963,10 +1109,12 @@ const SummaryContent: React.FC<{ choice: Choice }> = ({ choice }) => {
                 <a href="/docs/zapscript">ZapScript</a> on your drives
               </li>
             )}
-            {isMister && (
+            {(isMister ||
+              choice.platform === "steamos" ||
+              choice.platform === "batocera") && (
               <li>
                 Optional:{" "}
-                <a href="/docs/features/backups/">
+                <a href="/docs/play/backups/">
                   back up your saves and settings
                 </a>
                 . Local backups are free; Warp adds automatic off-site copies.
@@ -1019,6 +1167,93 @@ const SummaryContent: React.FC<{ choice: Choice }> = ({ choice }) => {
           <a href="/docs/core/tui">TUI</a> alternatives.
         </Admonition>
       )}
+
+      {/* Next steps after first setup */}
+      <div className={styles.nextStepsSection}>
+        <h3>
+          {choice.token === "nfc-cards"
+            ? "Once your first card works"
+            : "Once your setup works"}
+        </h3>
+        <p className={styles.nextStepsSubtitle}>
+          Everything else in Zaparoo is optional. Explore these when you are
+          ready to do more:
+        </p>
+        <div className={styles.nextStepsGrid}>
+          {choice.token === "nfc-cards" ? (
+            <Link
+              to="/docs/labels/"
+              className={styles.nextStepCard}
+              data-umami-event="start-next-labels"
+            >
+              <strong>Design and print labels</strong>
+              <span>
+                Create custom card artwork in Zaparoo Designer and print it at
+                home or at a shop.
+              </span>
+            </Link>
+          ) : (
+            <Link
+              to="/docs/tokens/"
+              className={styles.nextStepCard}
+              data-umami-event="start-next-tokens"
+            >
+              <strong>Mix other token types</strong>
+              <span>
+                Use NFC cards, toys, QR codes, barcodes, discs, and USB sticks
+                on the same device.
+              </span>
+            </Link>
+          )}
+          {isMister ? (
+            <Link
+              to="/docs/frontend/"
+              className={styles.nextStepCard}
+              data-umami-event="start-next-frontend"
+            >
+              <strong>Try Zaparoo Frontend</strong>
+              <span>
+                Browse and launch your MiSTer library from a TV and
+                controller-friendly interface.
+              </span>
+            </Link>
+          ) : (
+            <Link
+              to="/docs/play/backups/"
+              className={styles.nextStepCard}
+              data-umami-event="start-next-backups"
+            >
+              <strong>Back up your setup</strong>
+              <span>
+                Save your settings and data locally for free, or automatically
+                off-site with Warp.
+              </span>
+            </Link>
+          )}
+          <Link
+            to="/docs/play/"
+            className={styles.nextStepCard}
+            data-umami-event="start-next-play"
+          >
+            <strong>Playlists, profiles, and play controls</strong>
+            <span>
+              Put folders on one card, add background music, or set up family
+              and arcade limits.
+            </span>
+          </Link>
+          <Link
+            to="/docs/how-it-works/"
+            className={styles.nextStepCard}
+            data-umami-event="start-next-docs"
+          >
+            <strong>See how Zaparoo works</strong>
+            <span>
+              See how all the pieces fit together, plus ZapScript, media
+              servers, and automation.
+            </span>
+          </Link>
+        </div>
+      </div>
 
       {/* Sponsor callout */}
       <SponsorCallout variant="sponsor" className={styles.sponsorCallout} />
