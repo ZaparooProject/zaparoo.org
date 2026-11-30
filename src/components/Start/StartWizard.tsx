@@ -295,8 +295,8 @@ export const StartWizard: React.FC = () => {
     reader: null,
   });
   const [announcement, setAnnouncement] = useState("");
-  const [isProgressStuck, setIsProgressStuck] = useState(false);
   const progressSentinelRef = React.useRef<HTMLDivElement>(null);
+  const progressBarRef = React.useRef<HTMLElement>(null);
   const platformSectionRef = React.useRef<HTMLElement>(null);
   const tokenSectionRef = React.useRef<HTMLElement>(null);
   const readerSectionRef = React.useRef<HTMLElement>(null);
@@ -388,24 +388,27 @@ export const StartWizard: React.FC = () => {
   // Detect when the sticky progress bar attaches below the navbar
   useEffect(() => {
     const sentinel = progressSentinelRef.current;
-    if (!sentinel || typeof IntersectionObserver === "undefined") return;
+    const progressBar = progressBarRef.current;
+    if (!sentinel || !progressBar) return;
 
-    const navbarHeight = Math.round(
-      document.querySelector(".navbar")?.getBoundingClientRect().height ?? 60,
-    );
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsProgressStuck(
-          !entry.isIntersecting && entry.boundingClientRect.top < navbarHeight,
-        );
-      },
-      {
-        rootMargin: `-${navbarHeight}px 0px 0px 0px`,
-        threshold: 0,
-      },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
+    let wasStuck = false;
+    const updateStuck = () => {
+      const stuck =
+        sentinel.getBoundingClientRect().top <
+        progressBar.getBoundingClientRect().top - 1;
+      if (stuck !== wasStuck) {
+        wasStuck = stuck;
+        progressBar.classList.toggle(styles.progressBarStuck, stuck);
+      }
+    };
+
+    updateStuck();
+    window.addEventListener("scroll", updateStuck, { passive: true });
+    window.addEventListener("resize", updateStuck, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateStuck);
+      window.removeEventListener("resize", updateStuck);
+    };
   }, []);
 
   // Auto-scroll to next section when platform is selected
@@ -485,10 +488,9 @@ export const StartWizard: React.FC = () => {
         aria-hidden="true"
       />
       <nav
+        ref={progressBarRef}
         aria-label="Setup guide progress"
-        className={`${styles.progressBar} ${
-          isProgressStuck ? styles.progressBarStuck : ""
-        }`}
+        className={styles.progressBar}
       >
         <button
           type="button"

@@ -473,13 +473,17 @@ ol.gettingStartedList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 0 -0.75rem 2rem;
-  padding: 0.75rem;
-  background-color: transparent;
+  margin: 0 -1rem 2rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0);
   border-bottom: 1px solid transparent;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background-color 0.08s ease-out, border-color 0.08s ease-out,
+    box-shadow 0.08s ease-out;
+}
+
+[data-theme="dark"] .progressBar {
+  background-color: rgba(27, 27, 29, 0);
 }
 
 .progressBarStuck {
@@ -581,15 +585,23 @@ ol.gettingStartedList {
 }
 
 @media (max-width: 640px) {
+  .step {
+    scroll-margin-top: 11rem;
+  }
+
   .progressBar {
     gap: 0.4rem;
-    margin: 0 -0.5rem 1.5rem;
-    padding: 0.5rem;
+    margin: 0 -1rem 1.5rem;
+    padding: 0.5rem 1rem;
   }
 
   .progressStep {
-    gap: 0.4rem;
-    padding: 0.5rem 0.55rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.35rem;
   }
 
   .progressNum {
@@ -598,12 +610,19 @@ ol.gettingStartedList {
     font-size: 0.75rem;
   }
 
+  .progressText {
+    align-items: center;
+    width: 100%;
+  }
+
   .progressText strong {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
   }
 
   .progressText small {
     font-size: 0.72rem;
+    max-width: 100%;
   }
 }
 
