@@ -17,7 +17,7 @@ Input commands work on [MiSTer](../platforms/mister/index.md), [Batocera](../pla
 | Command | Notes |
 | ------- | ----- |
 | `input.keyboard`, `input.text`, `input.coinp1` to `input.coinp4` | On Windows, keys cannot reach windows running as administrator or the lock screen. `input.text` types single characters, so on desktop platforms it needs the input mode set to `unrestricted`. |
-| `input.gamepad` | Uses a virtual gamepad that games must map by hand. Off by default on Batocera, where it can interfere with some emulators, on Knulli, ROCKNIX, AmberELEC, muOS, and RePlayOS, and on Windows, where it also needs the ViGEmBus driver. Turn it on with [`gamepad_enabled`](../core/config/media.md#gamepad_enabled). |
+| `input.gamepad` | Uses a virtual gamepad that games must map by hand, except on MiSTer with the [Zaparoo Main build](../platforms/mister/main.md), where it presses buttons as a [real player](#players-on-mister). Off by default on Batocera, where it can interfere with some emulators, on Knulli, ROCKNIX, AmberELEC, muOS, and RePlayOS, and on Windows, where it also needs the ViGEmBus driver. Turn it on with [`gamepad_enabled`](../core/config/media.md#gamepad_enabled). |
 
 ## input.keyboard
 
@@ -34,7 +34,11 @@ Simulates keyboard key presses.
 **`keys`** (required)
 The keys to press. Each parsed key is pressed with a short delay between keys, 100ms by default and configurable with the `speed` advanced argument. Special keys are entered using curly braces.
 
-**Special keys:** `{esc}`, `{backspace}`, `{tab}`, `{enter}`, `{lctrl}`, `{rctrl}`, `{lshift}`, `{backslash}`, `{rshift}`, `{lalt}`, `{ralt}`, `{space}`, `{caps}`, `{num}`, `{scroll}`, `{f1}`-`{f12}`, `{home}`, `{up}`, `{pgup}`, `{left}`, `{right}`, `{end}`, `{down}`, `{pgdn}`, `{ins}`, `{del}`, `{volup}`, `{voldn}`
+**Special keys:** `{esc}`, `{backspace}`, `{tab}`, `{enter}`, `{lctrl}`, `{rctrl}`, `{lshift}`, `{backslash}`, `{rshift}`, `{lalt}`, `{ralt}`, `{space}`, `{caps}`, `{num}`, `{scroll}`, `{f1}`-`{f12}`, `{home}`, `{up}`, `{pgup}`, `{left}`, `{right}`, `{end}`, `{down}`, `{pgdn}`, `{ins}`, `{del}`, `{volup}`, `{voldn}`, `{mute}`, `{win}` (also `{meta}` or `{super}`, with `{lwin}` and `{rwin}` for one side), `{apps}`, `{prtsc}`, `{pause}`, `{102nd}`, `{f13}`-`{f24}`
+
+**Keypad keys:** `{kp0}`-`{kp9}`, `{kpdot}`, `{kpenter}`, `{kpplus}`, `{kpminus}`, `{kpasterisk}`, `{kpslash}`
+
+**Media keys:** `{playpause}`, `{mediastop}`, `{nexttrack}`, `{prevtrack}`
 
 **Escaping:** Use `\{` and `\}` for literal curly braces, `\\` for a literal backslash.
 
@@ -126,6 +130,12 @@ Open the MiSTer OSD menu:
 **input.keyboard:{f12}
 ```
 
+Mute or unmute the sound on MiSTer:
+
+```zapscript
+**input.keyboard:{mute}
+```
+
 ---
 
 ## input.text
@@ -165,6 +175,16 @@ Simulates gamepad button presses.
 
 This command uses a separate virtual gamepad device, not an existing connected controller, which gives it limited use. It must be mapped manually in game or emulator settings, and it can't pretend to be player 1 if a real controller is already connected as player 1.
 
+### Players on MiSTer
+
+With the [Zaparoo Main build](../platforms/mister/main.md), MiSTer presses the buttons as player 1 in the running core, as if they came from your own controller. No virtual gamepad is added, so nothing needs mapping and your controller stays player 1. Add `?player=` to press them as another player, from 1 to 6:
+
+```zapscript
+**input.gamepad:{start}?player=2
+```
+
+`?player=virtual` uses the virtual gamepad instead, which is still how to move around the MiSTer menu. Without the Zaparoo Main build, or while the menu core is running, MiSTer uses the virtual gamepad, and a press with a player number fails. A press as a player fails while the OSD is open.
+
 ### Syntax
 
 ```zapscript
@@ -201,6 +221,7 @@ The buttons to press in sequence. Supports both single characters and named butt
 | Argument | Type       | Default | Description                                                        |
 | -------- | ---------- | ------- | ------------------------------------------------------------------ |
 | `speed`  | duration   | `100ms` | Delay between button presses. Milliseconds (`50`) or a duration (`200ms`). Lower is faster |
+| `player` | string     |         | On MiSTer with the Zaparoo Main build, the player to press as, `1` to `6`, or `virtual` for the virtual gamepad. See [players on MiSTer](#players-on-mister) |
 
 ### Examples
 
@@ -277,5 +298,7 @@ Insert 2 coins for each player:
 ```
 
 :::info
-These commands press the `5`, `6`, `7`, or `8` key for players 1 through 4, which are standard coin insert keys for MiSTer arcade cores and MAME. If it doesn't work, try mapping the coin insert keys manually.
+These commands press the `5`, `6`, `7`, or `8` key for players 1 through 4, which are standard coin insert keys for MiSTer arcade cores and MAME. If it doesn't work, try mapping the coin insert keys manually. On MiSTer with the [Zaparoo Main build](../platforms/mister/main.md), they press the core's own Coin button for that player instead, and fall back to the keys when the core has none.
 :::
+
+If the running launcher defines an `insert_coin` [launcher control](../library/launchers.md#launcher-controls), such as in a [custom launcher](../library/custom-launchers.md), the coin commands run it instead.

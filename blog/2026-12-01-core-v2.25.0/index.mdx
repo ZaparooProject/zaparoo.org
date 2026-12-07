@@ -1,0 +1,249 @@
+---
+slug: core-v2.25.0
+title: "Zaparoo Core v2.25.0 released"
+description: "Zaparoo Core v2.25.0 gives tokens their own memory for counters, timers, and credits, runs on macOS as a menu bar app, scrapes artwork and game details from ScreenScraper and LaunchBox, and maps Amiibo and Skylanders figures by character."
+tags: [software, core]
+authors: [wizzo]
+---
+
+Zaparoo Core v2.25.0 gives tokens a memory. A token can keep its own values and change them each time it's scanned, so a card can count its plays, work once a day, or hold 10 credits and spend one per scan.
+
+Core also runs on macOS now, as a signed app in the menu bar, and it can scrape game details and artwork from ScreenScraper, LaunchBox, and more. NFC toys got easier to set up too: one mapping can cover every Spyro figure instead of one mapping per figure.
+
+{/* truncate */}
+
+**The highlights:**
+
+- **[Token memory](#token-memory)**: tokens that store values and change them each scan, for counters, timers, and credits
+- **[macOS](#macos)**: Core as a menu bar app on Apple silicon and Intel Macs
+- **[New scrapers](#new-scrapers)**: game details and artwork from ScreenScraper, Hasheous, LaunchBox, and RetroAchievements, artwork from SteamGridDB, arcade histories from ArcadeDB, pinball tables from the Virtual Pinball Spreadsheet, and movie and music details from Plex, Jellyfin, and Kodi
+- **[Toy figures by character](#toy-figures-by-character)**: map every figure of a character or series at once
+- **[Library lists](#library-lists)**: play from your favorites, play later, or most played games, and add to them from a card
+- **[Launch modifier cards](#launch-modifier-cards)**: leave a modifier card on a reader and it applies to every game you scan
+- **[Card slots](#card-slots)**: a row of readers holds a lineup of games, and a playlist picks from it
+- **[Script files](#script-files)**: keep a script on the device and point several cards at it
+- **[Player input on MiSTer](#player-input-on-mister)**: buttons and coins go to a real player
+- **[Arcade cards](#arcade-cards)**: emulated arcade games like Initial D save to your NFC card
+- **[More](#more)**: audio output device, more keyboard keys, FeliCa cards, a translated TUI, and TeknoParrot on Windows
+
+## Download
+
+<div className="margin-bottom--md">
+  <Button
+    icon={<FAIcon icon="download" />}
+    label="Core v2.25.0"
+    link="https://zaparoo.org/downloads#zaparoo-core"
+    variant="primary"
+  />{" "}
+  <Button
+    icon={<FAIcon icon="fa-brands fa-github" />}
+    label="GitHub"
+    link="https://github.com/ZaparooProject/zaparoo-core/releases/tag/v2.25.0"
+    variant="primary"
+  />
+</div>
+
+Core will let you know about this release in the Inbox. On MiSTer, Update All installs it, and on Batocera the package manager does. Everywhere else it installs itself if you have turned on [automatic installs](/docs/core/updates/#automatic-installs), or you can download it above.
+
+## Before you update
+
+- **The most specific mapping now wins.** When more than one [mapping](/docs/library/mappings/#multiple-mappings) matches a token, Core now uses the one on the token's ID first, then its data, then its text, then its traits. Before, the first match won, with database mappings checked first. If you have overlapping mappings, check they still do what you expect.
+- **Update the Zaparoo LaunchBox plugin** to v1.3.3 if you use [LaunchBox](/docs/platforms/windows/launchers/#launchbox), so a broken game entry can't hold up launches.
+
+## Token memory
+
+**Applies to:** All Core platforms. Needs a reader using the `pn532`, libnfc, or `ccid` driver.
+
+Until now, a token had no way to remember anything between scans. With [token memory](/docs/zapscript/memory/), it keeps values of its own at the end of its script:
+
+```zapscript
+@SNES/Super Metroid||$plays=0
+```
+
+The rest of the script works with those values:
+
+- [Expressions](/docs/zapscript/syntax/#expressions) read them as `memory.<key>`.
+- The `memory.set`, `memory.add`, and `memory.clear` commands change them.
+- The new [`when`](/docs/zapscript/flow/#when) command ends a script early when its condition is false.
+
+Core writes the changed values back to the card, so they go wherever the card goes. What you build with that is up to you. This card launches a random SNES game at most once a day:
+
+```zapscript
+**when:[[now - memory.last > 86400]]||**memory.set:last=[[now]]||**launch.random:SNES||$last=0
+```
+
+This one moves to the next system in its list on every scan:
+
+```zapscript
+**launch.random:[[get(memory.systems, memory.next)]]||**memory.set:next=[[(memory.next + 1) % len(memory.systems)]]||$systems=["SNES","Genesis","PSX"] $next=0
+```
+
+Spending from a counter is common enough to get a shorthand. Add `?credits` to any command and each scan costs one of the card's `credits`, and fails once they run out. That makes a coin card:
+
+```zapscript
+**input.coinp1?credits||$credits=10
+```
+
+Memory only changes from the script written on the token itself. Scripts from hooks and mappings can't change it. The [token memory page](/docs/zapscript/memory/#examples) has more examples.
+
+## macOS
+
+**Applies to:** macOS 13 or later, on Apple silicon and Intel Macs.
+
+Core now has a proper [macOS app](/docs/platforms/mac/). Download the disk image, drag Zaparoo Core into Applications, and it runs in the menu bar, where you can open the web UI, pair a phone, view the log, and install updates. It's signed and notarized, starts at login once it's in Applications, and updates itself in place.
+
+It launches games through Steam, RetroArch, OpenEmu, Heroic, and 27 standalone emulators such as Dolphin, DuckStation, and PPSSPP, and plays media through Kodi, Plex, and Jellyfin. PN532, ACR122U, and other USB smart card readers work, and so do Bluetooth Simple Serial readers. macOS is a beta platform for now, so expect some rough edges, and please report what you find.
+
+## New scrapers
+
+**Applies to:** All Core platforms.
+
+New [scrapers](/docs/library/scraping/#scrapers) fill in your library. These download from online sources:
+
+- **[ScreenScraper](/docs/library/scraping/#screenscraper)** downloads descriptions, release years, developers, genres, ratings, and artwork for most systems. It works without an account, one game at a time. Add your ScreenScraper login to `auth.toml` and it goes as fast as your account allows.
+- **[Hasheous](/docs/library/scraping/#hasheous)** matches games by checksum and reads their details and artwork from IGDB.
+- **[RetroAchievements](/docs/library/scraping/#retroachievements)** adds details and artwork, and for games with an achievement set that works with your copy, the number of achievements and points. Those games get an `achievements:retroachievements` tag, so a card can launch a random game that has achievements. It needs your RetroAchievements username and web API key in `auth.toml`.
+- **[LaunchBox](/docs/library/scraping/#launchbox)** reads the LaunchBox Games Database, with descriptions, ratings, and most kinds of artwork. The database is one download of about 110 MB, fetched again only when it changes.
+- **[ArcadeDB](/docs/library/scraping/#arcadedb)** fills in arcade games by MAME set, with each game's history from arcade-history.com as its description, plus screenshots, title screens, marquees, flyers, and cabinet photos.
+- **[SteamGridDB](/docs/library/scraping/#steamgriddb)** downloads posters, banners, fan art, and logos for any system, with no game details. It needs a free SteamGridDB API key in `auth.toml`.
+- **[VPS](/docs/library/scraping/#vps)** fills in pinball tables from the Virtual Pinball Spreadsheet, with manufacturers, designers, machine types, themes, and backglass and playfield images.
+
+These run only when you start them. The new [`[scraper] media`](/docs/core/config/media/#scraper-media) setting picks which artwork they download: box art, screenshots, title screens, and logos by default, with more such as videos and manuals available. SteamGridDB and VPS default to the kinds of artwork they have.
+
+**[MAME](/docs/library/scraping/#mame)** fills in arcade details from MAME's own machine list, such as each clone's parent set, player count, and whether the game is marked `good` or `imperfect`. It runs on its own after a media database update and needs no download.
+
+Movies, shows, and music from a [Plex or Jellyfin server](/docs/library/media-servers/), or from Kodi's library, get [their own scrapers](/docs/library/scraping/#kodi-jellyfin-and-plex). After a media database update they add descriptions, genres, directors, cast, ratings, posters, and fan art, matched exactly to each item on the server.
+
+## Toy figures by character
+
+**Applies to:** All Core platforms, with readers using the `pn532`, libnfc, or `ccid` driver.
+
+Mapping NFC toys used to mean mapping every figure's UID one by one. Core now identifies [Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions](/docs/tokens/nfc-toys/#map-toys-by-character-or-series) figures when they're scanned and adds what they are to the token as traits, such as the character, series, and Skylanders element. A mapping with `token_key = 'traits'` matches on them:
+
+```toml
+[[mappings.entry]]
+token_key = 'traits'
+match_pattern = '#character=spyro'
+zapscript = '@PSX/Spyro the Dragon'
+```
+
+That launches Spyro for any Spyro figure. A UID mapping for one figure still wins, so you can map a whole series and give one figure its own game. Traits mappings are made in mapping files for now. The Zaparoo App can't create them yet.
+
+## Library lists
+
+**Applies to:** All Core platforms.
+
+Your library's own lists work in [`launch.random`](/docs/zapscript/launch/#launchrandom) and the playlist commands, so a card can play a random game from your favorites, your play later list, your most played games, or games similar to the one running. See [library list](/docs/play/playlists/#library-list) for every list.
+
+```zapscript
+**launch.random:playlater://
+```
+
+The new [`collection.add`](/docs/zapscript/media/#collectionadd) and `collection.remove` commands put the running game in a list or one of your decks, so a card can favorite whatever you're playing. Decks can now be picked by name as well as by ID, as in `deck://Party Games`.
+
+## Launch modifier cards
+
+**Applies to:** All Core platforms. Staying active needs a reader in hold mode that detects removal.
+
+A [launch modifier card](/docs/zapscript/launch/#launch-modifier-cards), such as `**launch?launcher=RetroArch`, changes how the next game you scan launches. In hold mode, it now stays active for every game launched while it's on the reader. Leave it on one reader and scan games on another, and they all launch with RetroArch. Lift it before any game launches and it still applies to the next one, so a single reader works as before.
+
+## Card slots
+
+**Applies to:** All Core platforms. Needs one reader per slot.
+
+Give a few readers a [name](/docs/core/config/readers/#readers-connect-name) and a new `track` [scan mode](/docs/core/config/readers/#readers-connect-scan-mode), and they become slots: a card placed on one launches nothing, and Core only notes which card is there. A [`readers://` playlist](/docs/play/playlists/#cards-on-readers) then plays from whatever cards are in the slots:
+
+```zapscript
+**playlist.play:readers://slot1,slot2,slot3?idle=90s
+```
+
+Swap a card and the playlist follows without stopping the game that's running. It's made for a cabinet with cartridge slots, where the cards in the slots set the lineup and the playlist rotates through it.
+
+## Script files
+
+**Applies to:** All Core platforms.
+
+[`include`](/docs/zapscript/flow/#include) runs the ZapScript in a text file from the `scripts` folder in Core's data folder. Point several cards at one file and changing the file changes all of them:
+
+```zapscript
+**include:party
+```
+
+Script files are part of [device backups](/docs/play/backups/).
+
+## Player input on MiSTer
+
+**Applies to:** MiSTer with the [Zaparoo Main build](/docs/platforms/mister/main/).
+
+Until now, [`input.gamepad`](/docs/zapscript/input/#inputgamepad) on MiSTer pressed buttons on a virtual gamepad, which took a player slot and had to be mapped in each core. With the Zaparoo Main build, buttons go straight to player 1 in the running core, as if they came from your own controller. Add `?player=2`, up to 6, to press as another player:
+
+```zapscript
+**input.gamepad:{start}?player=2
+```
+
+[Coin commands](/docs/zapscript/input/#inputcoinp1--inputcoinp2--inputcoinp3--inputcoinp4) press the core's own Coin button for the right player too, instead of a keyboard key the core might not map. And a new [`mouse_emulation`](/docs/zapscript/media/#control) control lets a controller move and click the mouse pointer, so a card can launch a DOS game and make it playable from a pad.
+
+## Arcade cards
+
+**Applies to:** Batocera, Knulli, Linux, SteamOS, Bazzite, ChimeraOS, Windows, and MiSTer. Needs a reader using the `pn532`, libnfc, or `ccid` driver.
+
+Very few people will have a use for this one, but it shows what token memory can be built into. Some arcade games saved your progress to a card you carried between cabinets: your car in Initial D, your horse in Derby Owners Club. Emulators keep that card as a file on the device. If you emulate those games, [arcade cards](/docs/play/arcade-cards/) keep it on the NFC card that launches the game instead:
+
+```zapscript
+@NAOMI/Initial D Arcade Stage||$card=""
+```
+
+Scan it, play, and Core copies the game's save back to your NFC card. It covers NAOMI, Triforce, and Lindbergh card games in Flycast and Dolphin, PGM2 games in MAME, and the Neo Geo memory card on MiSTer. The arcade cards page lists [the games and emulators](/docs/play/arcade-cards/#supported-games-and-emulators) and explains how saving works.
+
+I've tested it on hardware with Initial D in Flycast on Batocera and The King of Fighters '98 on MiSTer. The other emulators haven't been tried on a real setup, so please report anything that doesn't work.
+
+## More
+
+- **Choose the sound output.** The new [`[audio] device`](/docs/core/config/media/#device) setting sends scan sounds and music to a device you name, such as `h340`, or to the first USB sound card on Linux with `auto`. A speaker plugged in later is used without a restart.
+- **More keyboard keys.** [`input.keyboard`](/docs/zapscript/input/#inputkeyboard) can send `{mute}`, the Windows key, keypad keys, F13 to F24, and media keys. On MiSTer, `{mute}` toggles the sound and `{win+prtsc}` takes a screenshot.
+- **FeliCa cards on PN532 readers.** Turn on the `felica` [reader feature](/docs/core/config/readers/#readers-drivers-features) and a PN532 reader also scans FeliCa cards and reports their IDs, ready for a mapping. I haven't been able to test this with a real FeliCa card yet, so reports are welcome.
+- **TeknoParrot on Windows.** The new [TeknoParrot](/docs/platforms/windows/launchers/#teknoparrot) launcher indexes the games you have set up in TeknoParrot and launches them.
+- **The TUI in your language.** The [TUI](/docs/core/tui/#tui-settings) and the messages Core shows on screen on MiSTer, Batocera, Knulli, ROCKNIX, ArkOS, and AmberELEC can be shown in German, Spanish, French, Dutch, Japanese, Korean, or Simplified Chinese. Pick one under **Settings** > **TUI**. The translations are machine-written, so corrections are welcome.
+- **[Device backups](/docs/play/backups/) include deck covers**, and upload only the changed parts of large files.
+- **New system:** PolyGame Master 2 (`PGM2`). See [systems](/docs/library/systems/).
+
+## Fixes
+
+- **Lifting a card from one reader no longer clears another reader's active card.**
+- **On MiSTer, a game is no longer lost** when you put a card straight back after lifting it, or tap a second card while the first one's game is still loading.
+- **PN532 readers retry a card that fails to read**, instead of reporting it by its UID alone and skipping the script written on it.
+- **In hold mode, removing a card no longer stops a game launched after it** from the App or a reader that doesn't detect removal.
+- **The [input block list](/docs/core/config/zapscript/#zapscript-input-block) also catches other names for a blocked key and combos that include it**, so `{lwin}` or `{win+r}` no longer get past the default block on `{meta}` and `{super}`.
+- **`launch.search` skips hidden games** unless the search asks for `user:hidden`.
+- **On Windows, a broken LaunchBox game entry no longer blocks every launch** until Core restarts. Update the plugin to v1.3.3 as well, so LaunchBox keeps taking launches while it shows an error, and reconnects to Core after Core restarts.
+- **On MiSTer, Core no longer logs a stale mount every second**, and a USB stick's `zaparoo.txt` is no longer picked up as if it were on the SD card.
+- **On MiSTer, games inside older ZIP files are indexed under their proper names** when those names use accented or non-English characters.
+- **Titles with "St.", "No.", or "feat." match their spelled-out forms**, such as "Saint" and "Number".
+- **Multi-disc games in browse follow tag filters.** Thanks to [Sami](https://github.com/Yshuro) for this fix.
+- **With "pause music during gameplay" on, music stays paused** when you switch games or launch another core.
+- **On Batocera, the MultiScreens backglass and DMD follow games Zaparoo launches**, instead of showing the game selected before.
+- **On SteamOS in Gaming Mode, custom launchers show their window and keep running**, through Zaparoo Runtime like the built-in launchers.
+- **On MiSTer, DOS CD images (`.iso`, `.cue`, `.chd`) launch in AO486**, and so do AO486 disk images inside a ZIP.
+- **On MiSTer with the December 3 Main update or newer, NES, SNES, and 32 other systems load their games again** instead of opening the core with no game. ColecoVision and Apple-I are still affected.
+- **On MiSTer, PC-FX discs boot in the new PC-FX core**, and `.iso` PC-FX games are indexed. If a disc was loaded as the FX-BMP card before this fix, choose **Eject FX-BMP card** in the core's menu or delete `config/PCFX.s2`.
+
+## API changes
+
+- The new `cards.arcade` notification reports arcade card saves as `pending`, `saved`, or `failed`.
+- `tokens` lists every card resting on a reader and the active launch modifiers, and the new `tokens.modifiers` notification reports changes to them.
+- Mappings have a new `traits` type, and toy traits appear in `tokens.added` and history.
+- `settings` and `settings.update` have `features` and `name` on reader connections, accept `track` as a connection's `scanMode`, and include `[scraper] media` and `max_image_size`.
+- The new `readers.tokens` notification reports cards placed on or lifted off any reader that detects removal. `readers` reports each reader's `scanMode`, `name`, and current `token`.
+- `tokens.added` includes the `readerId`, and `tokens.removed` carries the removed token.
+- `input.gamepad` takes an optional `player`.
+- Every method error carries a category alongside its message.
+- `systems` adds `categoryIds` and `manufacturerId` keys for translating categories and manufacturers.
+- Restoring a backup takes `librarySync` to choose whether library data comes from the linked account or the backup.
+
+See the [API reference](/docs/core/api/methods/) for details.
+
+---
+
+As always, feedback and bug reports are welcome on our [Discord](https://zaparoo.org/discord) or [GitHub](https://github.com/ZaparooProject/zaparoo-core/).
+
+<SponsorCallout variant="combined" />

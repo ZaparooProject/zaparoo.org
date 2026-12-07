@@ -106,7 +106,7 @@ The new [`ccid` driver](/docs/readers/nfc/usb-smart-card-readers/) supports USB 
 
 ## Wait for the game to start
 
-[`**delay:media_ready`](/docs/zapscript/utilities/#delay) pauses a script until the launched game is ready for input, so typed text and controls after a launch reach the game instead of a loading screen. Before this release, no launcher could tell Core when that was, so the wait ended straight away.
+[`**delay:media_ready`](/docs/zapscript/flow/#delay) pauses a script until the launched game is ready for input, so typed text and controls after a launch reach the game instead of a loading screen. Before this release, no launcher could tell Core when that was, so the wait ended straight away.
 
 Core now knows on MiSTer (consoles, arcade, computer cores, Amiga, and MGL launches), Batocera, RePlayOS, RetroArch with network commands turned on, Kodi, and on Windows for Steam, LaunchBox, PinUP Popper, RetroBat, and Flashpoint. Anything else carries on straight away, as before.
 

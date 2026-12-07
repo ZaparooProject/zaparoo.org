@@ -31,12 +31,17 @@ const displayArch = (arch: Arch) => {
       return "ARM32";
     case "386":
       return "x86";
+    case "universal":
+      return "Universal";
     default:
       return arch;
   }
 };
 
 const downloadUrl = (platform: string, arch: Arch, version: string) => {
+  if (platform === "mac") {
+    return `https://github.com/ZaparooProject/zaparoo-core/releases/download/v${version}/Zaparoo-Core-${version}.dmg`;
+  }
   if (platform === "windows") {
     return `https://github.com/ZaparooProject/zaparoo-core/releases/download/v${version}/zaparoo-${arch}-${version}-setup.exe`;
   }

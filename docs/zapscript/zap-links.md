@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 12
 description: "Zap Links: point a token at an HTTPS URL that serves ZapScript, so the script can change without rewriting the tag. Covers detection, headers, security rules, and self-hosting."
 keywords: [zap links, zaparoo remote zapscript, zaparoo virtual cards, zapscript url, self-host zap links]
 ---

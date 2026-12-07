@@ -36,7 +36,7 @@ The same settings are `updateCheck`, `updateInstall`, and `updateChannel` on [`s
 ## Where update status shows
 
 - The **Version** line on the [terminal UI](./tui.md) main screen shows a waiting release next to the running version, and says when the last update was rolled back.
-- The Windows system tray has an update entry that shows the current state and installs a waiting release.
+- The Windows system tray and the macOS menu bar have an update entry that shows the current state and installs a waiting release.
 - `-update` on the [command line](./cli.md#check-for-updates) prints the same status.
 - The Inbox message announces a new release, and the `update.status` [API method](./api/index.md#methods) reports the last check's result without contacting the release server.
 
@@ -63,7 +63,7 @@ Run `-update` on the device to install a release when one is waiting:
 ./zaparoo -update
 ```
 
-It prints the current version and update state, checks for a new release, and only installs when there is something to install. On Windows, use the tray entry instead.
+It prints the current version and update state, checks for a new release, and only installs when there is something to install. On Windows and in the macOS app, use the tray entry instead.
 
 The API offers the same steps separately:
 
@@ -81,6 +81,7 @@ The API offers the same steps separately:
 | -------- | --------------- |
 | MiSTer, Batocera | Check only when managed by Update All or the Batocera Content Downloader; otherwise updates in place. Batocera updates carry the EmulationStation hook, `multimedia_keys.conf`, the Ports entry, the service files, and the write-game script. |
 | Windows | Updates in place when Core can write to its install folder and rename `Zaparoo.exe`; otherwise the Inbox message says to run the installer. |
+| macOS | The app updates in place when it is in a folder Core can write to, such as Applications. Run from the disk image or a read-only folder, it can't update itself. |
 | All other platforms | Updates in place. |
 
 ## Beta channel

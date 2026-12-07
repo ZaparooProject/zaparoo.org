@@ -1,0 +1,129 @@
+---
+sidebar_position: 16
+title: "Launch Games with NFC Cards on macOS"
+sidebar_label: "macOS"
+description: "Install Zaparoo on macOS: a menu bar app for Apple silicon and Intel Macs with support for Steam, RetroArch, OpenEmu, standalone emulators, and custom launchers."
+keywords: [zaparoo macos, zaparoo mac, nfc game launcher mac, zaparoo openemu, zaparoo retroarch mac, zaparoo steam mac]
+---
+
+# macOS
+
+:::warning[Beta]
+macOS is a [beta platform](./index.mdx#support-levels): Core installs and runs, but some launchers and setup paths are still being completed.
+:::
+
+Zaparoo Core on macOS is an app that runs in the menu bar. It launches games through Steam, RetroArch, OpenEmu, Heroic, and standalone emulators, plays media through Kodi, Plex, and Jellyfin, and runs shell scripts. It needs macOS 13 or later and runs on Apple silicon and Intel Macs.
+
+## Install
+
+1. Download the macOS disk image from the [Downloads page](/downloads/).
+2. Open it and drag **Zaparoo Core** onto the **Applications** folder.
+3. Open Zaparoo Core from Applications. The Zaparoo icon appears in the menu bar.
+
+The first time it runs from Applications, Core turns on **Start at Login**, so it starts again after a restart. Untick it in the menu to stop that. Run from the disk image or the Downloads folder, Core doesn't offer it.
+
+Once running, use the [Zaparoo App](/docs/app/) on your phone or the built-in web UI to manage your setup and write tokens.
+
+## Uninstall
+
+Untick **Start at Login** in the menu, choose **Quit**, then drag **Zaparoo Core** from Applications to the Trash. This leaves your configuration and user data in `~/Library/Application Support/zaparoo`. Delete that folder too to remove them.
+
+## File paths
+
+| Item               | Path                                                  |
+| ------------------ | ----------------------------------------------------- |
+| Config file        | `~/Library/Application Support/zaparoo/config.toml`   |
+| Data directory     | `~/Library/Application Support/zaparoo`               |
+| Log file           | `~/Library/Application Support/zaparoo/logs/core.log` |
+| Mappings directory | `~/Library/Application Support/zaparoo/mappings`      |
+| Launcher directory | `~/Library/Application Support/zaparoo/launchers`     |
+
+Where `~` is your home folder. To open one in Finder, choose **Go > Go to Folder** and paste the path.
+
+## Updates
+
+Core checks for new releases on its own and can install them in place from the menu bar when the app is in a folder Core can write to, such as Applications. Run from the disk image or a read-only folder, it can't update itself. See [Core updates](../core/updates.md).
+
+## Menu bar
+
+Click the Zaparoo icon in the menu bar to access the following options:
+
+| Menu Item | Description |
+|-----------|-------------|
+| Open | Opens the Zaparoo web UI in your browser |
+| Address | Shows the local IP address and copies it to clipboard |
+| Edit Config | Opens `config.toml` in your default text editor |
+| Mappings | Opens the mappings folder in Finder |
+| Launchers | Opens the custom launchers folder in Finder |
+| Reload | Reloads Core settings and files without restarting |
+| View Log | Opens the log file for troubleshooting |
+| Upload Log | Uploads the log for support and copies the link to the clipboard |
+| Pair Device... | Shows a PIN for pairing a phone, tablet, or browser |
+| Check for Updates | Shows the update state and installs a waiting release; the label changes to **Install** with the version when one is waiting |
+| Start at Login | Starts Zaparoo Core when you log in. Only shown when the app is in Applications |
+| Quit | Stops the Zaparoo service and exits |
+
+## Client security
+
+macOS requires encrypted connections from remote clients. Pair a phone, browser, or other client with the six-digit PIN that Core shows under **Pair Device...** in the menu. The PIN expires after five minutes. See [encryption](../core/config/service.md#encryption) for how paired clients and their permissions work.
+
+## Readers
+
+| Type | Reader | Support | Setup | Notes |
+| ---- | ------ | ------- | ----- | ----- |
+| NFC/RFID | [PN532 USB](../readers/nfc/pn532-usb.md) | Supported | Auto-detected |  |
+| NFC/RFID | [PN532 Module](../readers/nfc/pn532-module.md) | Supported | Depends on wiring | UART over a USB-serial adapter can auto-detect. |
+| NFC/RFID | [ACR122U](../readers/nfc/acr122u.md) | Supported | Auto-detected |  |
+| NFC/RFID | [USB smart card readers](../readers/nfc/usb-smart-card-readers.md) | Supported | Auto-detected |  |
+| NFC/RFID | [RC522](../readers/nfc/rc522.md) | Limited | Via Simple Serial | Requires a microcontroller; not a direct USB reader. |
+| Barcode and QR | [Zaparoo App camera](../app/index.md) | Supported | Via Zaparoo App |  |
+| Barcode and QR | [Serial barcode scanner](../readers/barcode/index.md) | Supported | Manual config |  |
+| Optical and Media | [Optical Drive](../readers/optical-drive.md) | Not supported |  | Linux only |
+| Optical and Media | [External Drive](../readers/external-drive.md) | Supported | Manual enable |  |
+| Custom and Virtual | [MQTT Reader](../readers/mqtt.md) | Supported | Manual config |  |
+| Custom and Virtual | [Simple Serial](../readers/simple-serial.md) | Supported | Manual config |  |
+| Custom and Virtual | [File Reader](../readers/file.md) | Supported | Manual config |  |
+| Displays and Integrations | [TTY2OLED](../readers/tty2oled.md) | Supported | Manual enable |  |
+
+Each reader's page has setup steps and troubleshooting. See [readers](../readers/index.md) to compare them, or the [setup guide](/start/) to pick one for your setup.
+
+## Launchers
+
+| Launcher | Systems | Notes |
+|----------|---------|-------|
+| Steam | PC | Installed Steam games |
+| RetroArch | 90+ | Uses installed cores |
+| OpenEmu | 36 | Systems OpenEmu has a core for |
+| Standalone emulators | 27 emulators | Found in Applications or Homebrew, scans `index_root` folders |
+| Heroic | PC | Epic Games and GOG titles |
+| Moonlight | PC | Streamed apps from `.moonlight` files (requires allow list) |
+| Kodi | Video, Music | Local files and library media |
+| Plex, Jellyfin, RomM | Video, Music, Games | Plex and Jellyfin play on a TV or other player, and RomM downloads games. See [Media Servers](../library/media-servers.md) |
+| Web Browser | Any | Opens URLs in default browser |
+| Shell Scripts | Any | `.sh` files (requires allow list) |
+
+Core scans for games in `~/ROMs`, plus any folders set in [`launchers.index_root`](../core/config/launchers.md#index_root). Put games in ES-DE-style system folders such as `nes`, `snes`, and `megadrive`. If you use ES-DE, Core also reads game details from its gamelists in `~/ES-DE/gamelists`.
+
+**RetroArch** launchers need the matching cores installed from RetroArch. A launcher whose core is missing is reported as unavailable. Games start in fullscreen, and Core adds the in-game controls (save state, pause, reset, and so on) through a small config file of its own without changing your RetroArch settings.
+
+**OpenEmu** opens each game in OpenEmu and quits OpenEmu to stop it.
+
+**Standalone emulators** are MAME, Flycast, Dolphin, Cemu, Ryujinx, Azahar, melonDS, mGBA, SameBoy, Mesen, Snes9x, DuckStation, PCSX2, PPSSPP, RPCS3, Vita3K, shadPS4, Mednafen, xemu, ares, Stella, Hatari, openMSX, DOSBox Staging, DOSBox-X, ScummVM, and Ruffle. Core looks for them in `/Applications`, `~/Applications`, and `/Applications/Utilities`, and for the Homebrew builds of MAME, mGBA, and Mednafen. They use the same launcher IDs and folders as on [Windows](./windows/launchers.md#standalone-emulators). To point Core at an emulator somewhere else, set `install_dir` in its [launcher defaults](../core/config/launchers.md).
+
+**Moonlight** and **Shell Scripts** require an `allow_file` entry in your `config.toml` before they can be launched. Shell scripts also cover anything without a built-in launcher. See [custom launchers](../library/custom-launchers.md) to add your own.
+
+Launching a whole system, such as opening an emulator to its menu, is not supported on macOS.
+
+## Input
+
+ZapScript [input commands](../zapscript/input.md) send keyboard presses to the active app. macOS asks for the Accessibility permission the first time Core sends a key. Allow it in **System Settings > Privacy & Security > Accessibility**. Gamepad input is not supported on macOS.
+
+## Troubleshooting
+
+**Core stops applying settings after you edit `config.toml`.** One syntax error makes Core ignore the whole file. Open it from the menu (**Edit Config**) and check it against the [config reference](../core/config/index.md).
+
+**Core is not running.** Open Zaparoo Core from Applications. Use **View Log** in the menu to see why it stopped, or **Upload Log** to get a link you can share when asking for help.
+
+**Key presses do nothing.** Check that Zaparoo Core is allowed in **System Settings > Privacy & Security > Accessibility**.
+
+**A reader is not detected.** Serial readers use `/dev/cu.*` device names on macOS. See the [PN532 USB](../readers/nfc/pn532-usb.md) page to set one manually.

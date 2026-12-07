@@ -58,13 +58,11 @@ Launch with a specific launcher override:
 @Genesis/Sonic the Hedgehog?launcher=LLAPIMegaDrive
 ```
 
-Set a launcher override for the next game scanned from a reader:
+Set a launcher for other game cards scanned from a reader, using a [launch modifier card](#launch-modifier-cards):
 
 ```zapscript
 **launch?launcher=LLAPIMegaDrive
 ```
-
-Use this on a setup token when you want the next scanned game token to use a specific launcher. The override applies once, expires after five minutes, and fails immediately if the launcher ID does not exist.
 
 If a media row has a stored launcher override from [`media.meta.update`](../core/api/methods.md#mediametaupdate), Core uses it automatically for title, search, path, random, and history launches. A `?launcher=` argument on the token is still an explicit one-off override and takes priority.
 
@@ -89,6 +87,27 @@ Play an audio file as background music so it keeps playing while you launch game
 Audio files, chiptunes, MIDI, CD rips, audio playlists, and internet radio streams launch through Core's built-in [audio playback](../play/audio.md). The `slot` argument is only used by audio playback; other launchers ignore it.
 
 `set_name` and `set_name_same_dir` are currently used by MiSTer launchers. Unsupported platforms may ignore them. On MiSTer, `set_name` maps to the MGL `<setname>` tag. Add `set_name_same_dir=1` when you want a separate core config name while still loading games from the original core folder. Without `set_name_same_dir=1`, MiSTer also changes the core's games folder.
+
+### Launch modifier cards
+
+A launch modifier card changes how the game cards you scan after it launch, such as which launcher they use. It launches nothing itself. It's a `**launch` command with no path, only `launcher`, `set_name`, `set_name_same_dir`, or `action` arguments:
+
+```zapscript
+**launch?launcher=RetroArch
+```
+
+```zapscript
+**launch?set_name=GBC&set_name_same_dir=yes
+```
+
+How long it lasts depends on the card's [scan mode](../core/config/readers.md#scan-mode):
+
+- **Tap mode**, or a reader that can't detect removal: it applies to the next game launched from a reader, and expires if nothing launches within five minutes.
+- **Hold mode** on a reader that detects removal: it applies to every game launched while the card stays on the reader. With two readers, leave the modifier card on one and scan games on the other. If you lift the card before any game launches, it applies to the next launch only, so you can also place the modifier, lift it, then place the game on the same reader.
+
+Modifiers only apply to games launched by scanning a card, not to launches from the App, hooks, or playlists. They replace the game card's own arguments of the same name. With modifier cards on several readers, the newest card wins for each argument. `set_name` and `set_name_same_dir` always come from the same card.
+
+A modifier card with an unknown launcher, an `action` other than `run` or `details`, or an empty value is refused with the fail sound when scanned.
 
 ### Path formats
 
@@ -351,7 +370,8 @@ One of the following formats:
 | `all`                     | Random from any system         |
 | `/path/to/folder`         | Random file from a folder      |
 | `<system>/*pattern*`      | Random indexed media matching a search query |
-| `deck://<id>`             | Random item from a [deck](../play/playlists.md#deck) |
+| `deck://<id or name>`     | Random item from a [deck](../play/playlists.md#deck) |
+| Library list              | Random game from a [library list](../play/playlists.md#library-list), such as `favorites://` or `playlater://` |
 | Kodi collection           | Random episode or song from a [Kodi show, album, or artist](../play/playlists.md#kodi-collection) |
 
 When the selected [system has fallbacks](../library/systems.md#usage-notes), Core tries the requested system first and only moves to the next fallback tier when no matching media exists.
@@ -407,6 +427,12 @@ Launch a random Mario game from any system:
 
 ```zapscript
 **launch.random:all/*mario*
+```
+
+Launch a random Japanese game from your favorites:
+
+```zapscript
+**launch.random:favorites://?tags=region:jp
 ```
 
 Launch a random arcade game, and switch to another one every 15 minutes:

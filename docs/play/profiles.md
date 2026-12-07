@@ -50,7 +50,7 @@ A custom card can switch profiles and then launch media:
 **profile:<switchId>||@SNES/Super Mario World
 ```
 
-The profile command must come before the launch command. See the [`profile` ZapScript command](../zapscript/utilities.md#profile) for details.
+The profile command must come before the launch command. See the [`profile` ZapScript command](../zapscript/profiles.md#profile) for details.
 
 ## Profile playtime limits
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 10
 description: "ZapScript MiSTer-specific commands: load cores, control the OSD, and trigger MiSTer FPGA platform actions from Zaparoo tokens."
 keywords: [zapscript mister, mister fpga zaparoo, zapscript core load, mister osd zaparoo]
 ---
@@ -127,7 +127,7 @@ Run a script with arguments:
 ```
 
 :::info
-Without `hidden`, the current game closes and the script runs on screen as if launched from the Scripts menu.
+Without `hidden`, the current game closes and the script runs on screen as if launched from the Scripts menu. It needs MiSTer's console, so it doesn't run when `MiSTer.ini` has `fb_terminal=0`. Use `hidden` instead in that case.
 :::
 
 ---

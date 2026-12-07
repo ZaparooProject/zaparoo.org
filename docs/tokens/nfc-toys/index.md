@@ -1,13 +1,18 @@
 ---
 title: "Launch Games with Amiibo and Other NFC Toys"
 sidebar_label: "NFC Toys"
-description: "Use NFC toys as Zaparoo tokens: map Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures to games by their UID."
+description: "Use NFC toys as Zaparoo tokens: launch games with Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures by UID or by character."
 keywords: [zaparoo nfc toys, amiibo zaparoo, skylanders zaparoo, disney infinity zaparoo, lego dimensions zaparoo, nfc figure game launcher]
 ---
 
 # NFC Toys
 
-NFC toys like Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures work as Zaparoo tokens. Their chips are locked or hold game data Zaparoo can't use, so instead of writing to them you map each figure's unique ID (UID) to a game or [ZapScript](../../zapscript/index.md) with a [mapping](../../library/mappings.md). Every physical figure has its own UID, so each one is mapped individually.
+NFC toys like Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures work as Zaparoo tokens. Their chips are locked or hold game data Zaparoo can't use, so instead of writing to them you link them to a game or [ZapScript](../../zapscript/index.md) with a [mapping](../../library/mappings.md).
+
+There are two ways to map a toy:
+
+- **By UID.** Every physical figure has its own unique ID (UID), so a UID mapping covers one figure. This works with any reader.
+- **By traits.** Some readers can tell which figure was scanned, such as an Amiibo of Mario, so one mapping can cover every figure of a character or series. See [Map toys by character or series](#map-toys-by-character-or-series).
 
 ## Supported toys
 
@@ -15,10 +20,10 @@ NFC toys like Amiibo, Skylanders, Disney Infinity, and LEGO Dimensions figures w
 | -------- | ---- | ------------------------- |
 | [Amiibo](#amiibo) | NTAG215 | iPhone and Android |
 | [Skylanders](#skylanders) | MIFARE Classic 1K | Android only |
-| [Disney Infinity](#disney-infinity) | MIFARE | Android only |
+| [Disney Infinity](#disney-infinity) | MIFARE Mini | Android only |
 | [LEGO Dimensions](#lego-dimensions) | NTAG213 | iPhone and Android |
 
-Any NFC reader that Zaparoo supports can scan these toys. See [readers](../../readers/index.md).
+Any NFC reader that Zaparoo supports can scan these toys by UID. See [readers](../../readers/index.md).
 
 ### Amiibo
 
@@ -26,11 +31,11 @@ Nintendo Amiibo figures and cards use [NTAG215](../nfc/index.md#ntag-types) chip
 
 ### Skylanders
 
-Skylanders figures use [MIFARE Classic 1K](../nfc/mifare.md) chips. The data on them is encrypted and specific to the Skylanders game, so only the UID is used. iPhones can't read MIFARE Classic, so use an Android phone or a reader connected to Core to get the UID.
+Skylanders figures use [MIFARE Classic 1K](../nfc/mifare.md) chips. The data on them is encrypted and specific to the Skylanders game, so Zaparoo can't write to them. iPhones can't read MIFARE Classic, so use an Android phone or a reader connected to Core to get the UID.
 
 ### Disney Infinity
 
-Disney Infinity figures use [MIFARE](../nfc/mifare.md) chips with game-specific data, so only the UID is used. The same iPhone limitation as Skylanders applies.
+Disney Infinity figures use [MIFARE](../nfc/mifare.md) Mini chips with game-specific data, so Zaparoo can't write to them. The same iPhone limitation as Skylanders applies.
 
 ### LEGO Dimensions
 
@@ -59,6 +64,52 @@ zapscript = '@SNES/Super Mario Kart'
 ```
 
 Replace the UID with the one Core reports for your figure, from its logs or the App's scan history. Core matches UIDs in either case, with or without colons.
+
+## Map toys by character or series
+
+Readers using the `pn532`, libnfc, or `ccid` [drivers](../../readers/drivers.md) identify the figure when they scan one of these toys, and add what it is to the token as traits. A mapping with `token_key = 'traits'` can then match every figure of a character or series, so you don't have to map each figure's UID.
+
+This mapping launches Super Smash Bros. for any Super Smash Bros. series Amiibo:
+
+```toml
+[[mappings.entry]]
+token_key = 'traits'
+match_pattern = '#toy=amiibo #series="Super Smash Bros."'
+zapscript = '@N64/Super Smash Bros.'
+```
+
+And this one launches Spyro for any Skylanders figure of Spyro:
+
+```toml
+[[mappings.entry]]
+token_key = 'traits'
+match_pattern = '#character=spyro'
+zapscript = '@PSX/Spyro the Dragon'
+```
+
+A UID mapping for one figure wins over a traits mapping, so you can map a whole series and still give a single figure its own game. See [Match a toy figure by its traits](../../library/mappings.md#match-a-toy-figure-by-its-traits) for the matching rules.
+
+### Toy traits
+
+Every identified figure carries `toy` and its ID trait. Most of the others come from a table of figure names built into Core, so a figure missing from that table carries few traits beyond those two.
+
+| Trait | Toy lines | Value |
+| ----- | --------- | ----- |
+| `toy` | All | `amiibo`, `skylanders`, `disney_infinity`, or `lego_dimensions` |
+| `name` | All | The figure's full name, such as `Isabelle - Winter` |
+| `character` | All | The character, without the variant |
+| `type` | All | The kind of figure, such as `Figure`, `Card`, or `Vehicle` |
+| `game_series` | Amiibo | The character's franchise |
+| `series` | Amiibo, Disney Infinity | The product line or franchise |
+| `game` | Skylanders | The game the figure was released for |
+| `element` | Skylanders | The figure's element |
+| `variant` | Amiibo, Skylanders | The variant number stored on the figure |
+| `amiibo_id` | Amiibo | The figure's 16-digit hex ID |
+| `skylander_id` | Skylanders | The figure's toy ID number |
+| `dimensions_id` | LEGO Dimensions | The character or vehicle ID number |
+| `infinity_id` | Disney Infinity | The figure number |
+
+To see a figure's traits, scan it and find the `new token scanned` line in Core's [log](../../core/tui.md#logs). [Expressions](../../zapscript/syntax.md#expressions) can also read them as `scanned.traits` and `last_scanned.traits`, for example `last_scanned.traits.character`.
 
 ## Troubleshooting
 

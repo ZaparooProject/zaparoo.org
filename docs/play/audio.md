@@ -126,7 +126,7 @@ A track 10 minutes or longer, such as an audiobook chapter or a podcast episode,
 
 ## Controlling playback
 
-Use the [`control`](../zapscript/utilities.md#control) command, or the [`media.control`](../core/api/methods.md#mediacontrol) API method, to control audio. The native audio launcher supports:
+Use the [`control`](../zapscript/media.md#control) command, or the [`media.control`](../core/api/methods.md#mediacontrol) API method, to control audio. The native audio launcher supports:
 
 | Action | Effect |
 | ------ | ------ |

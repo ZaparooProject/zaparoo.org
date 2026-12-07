@@ -780,6 +780,18 @@ export const readerSupportByPlatform = {
           "note": "UART over a USB-serial adapter can auto-detect."
         },
         {
+          "name": "ACR122U",
+          "href": "readers/nfc/acr122u",
+          "support": "supported",
+          "setup": "Auto-detected"
+        },
+        {
+          "name": "USB smart card readers",
+          "href": "readers/nfc/usb-smart-card-readers",
+          "support": "supported",
+          "setup": "Auto-detected"
+        },
+        {
           "name": "RC522",
           "href": "readers/nfc/rc522",
           "support": "limited",

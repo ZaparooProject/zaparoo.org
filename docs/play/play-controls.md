@@ -88,7 +88,7 @@ If less than 1 minute remains, the launch is blocked entirely.
 
 ### Extend a session
 
-An administrator can give extra time to the session currently being limited without stopping the game or changing any limit. Write a card with the [`playtime.extend`](../zapscript/utilities.md#playtimeextend) command, authorized by an administrator profile's switch ID:
+An administrator can give extra time to the session currently being limited without stopping the game or changing any limit. Write a card with the [`playtime.extend`](../zapscript/profiles.md#playtimeextend) command, authorized by an administrator profile's switch ID:
 
 ```zapscript
 **playtime.extend:15m?profile=<admin-switch-id>

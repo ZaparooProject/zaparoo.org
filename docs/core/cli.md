@@ -277,7 +277,7 @@ Each platform's guide has the binary path and what `-install` sets up there.
 | `-daemon` | None | Runs the service without the TUI or system tray UI. |
 | `-gui` | None | Runs the service with the system tray UI. |
 
-Without either flag, the macOS build starts the local [TUI](tui.md) after starting or connecting to the Core service.
+With no flags, the binary inside the app starts in the menu bar, the same as `-gui`, whether you open the app or run it from a terminal. The standalone binary from the zip download starts the local [TUI](tui.md) instead, after starting or connecting to the Core service.
 
 ### Windows
 

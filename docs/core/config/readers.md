@@ -70,6 +70,8 @@ allow_relaunch = false
 
 `mode` is the device-wide default. One reader can override it with [`scan_mode`](#readers-connect-scan-mode) on its `[[readers.connect]]` entry or on its [driver](#readers-drivers-scan-mode), and one token can override its reader with the [`#tap` and `#hold` traits](../../zapscript/syntax.md#traits).
 
+A third mode, `track`, can only be set on a single reader's `scan_mode`. See [`scan_mode`](#readers-connect-scan-mode).
+
 #### exit_delay
 
 | Key        | Type         | Default |
@@ -284,9 +286,9 @@ This is useful for keeping a connection definition in the config while not activ
 
 #### scan_mode {#readers-connect-scan-mode}
 
-| Key       | Type                     | Default |
-| --------- | ------------------------ | ------- |
-| scan_mode | string ("tap" \| "hold") |         |
+| Key       | Type                                | Default |
+| --------- | ----------------------------------- | ------- |
+| scan_mode | string ("tap" \| "hold" \| "track") |         |
 
 `scan_mode` sets the [scan mode](#scan-mode) for this one reader, so a cartridge slot can hold while an NFC antenna on the same device taps. It takes priority over the driver's [`scan_mode`](#readers-drivers-scan-mode) and the global `mode`.
 
@@ -299,6 +301,38 @@ driver = 'pn532'
 path = '/dev/ttyUSB1'
 scan_mode = 'hold'
 ```
+
+`track` is only available here, on a single reader. A card placed on a track reader runs nothing: no ZapScript, no hooks, no history. Core only keeps track of which card is resting on it, and lifting the card never stops a game. Use it for slots that hold a card for a long time, and pick what plays from them with a [`readers://` playlist](../../play/playlists.md#cards-on-readers). Writing a token still works on a track reader.
+
+#### name {#readers-connect-name}
+
+| Key  | Type   | Default |
+| ---- | ------ | ------- |
+| name | string |         |
+
+`name` labels this reader so a [`readers://` playlist](../../play/playlists.md#cards-on-readers) can list it. Reader IDs are built from the port a reader is plugged into, so a name also keeps a slot's place if you move the reader to another port. Names can use letters, digits, `-`, `_`, and `.`, and each must be unique, ignoring case.
+
+```toml
+[[readers.connect]]
+driver = 'pn532'
+path = '/dev/ttyUSB0'
+scan_mode = 'track'
+name = 'slot1'
+
+[[readers.connect]]
+driver = 'pn532'
+path = '/dev/ttyUSB1'
+scan_mode = 'track'
+name = 'slot2'
+```
+
+#### features {#readers-connect-features}
+
+| Key      | Type             | Default |
+| -------- | ---------------- | ------- |
+| features | list of strings  |         |
+
+`features` turns on optional features for this one reader. It replaces the driver's [`features`](#readers-drivers-features) list, and `[]` turns every feature off for this reader. When it's not set, the reader uses the driver's list.
 
 ### readers.drivers
 
@@ -342,6 +376,21 @@ scan_mode = 'hold'
 ```toml
 [readers.drivers.opticaldrive]
 scan_mode = 'hold'
+```
+
+#### features {#readers-drivers-features}
+
+| Key      | Type             | Default |
+| -------- | ---------------- | ------- |
+| features | list of strings  |         |
+
+`features` turns on optional features for every reader that uses this driver. A `[[readers.connect]]` entry's own [`features`](#readers-connect-features) list replaces it. Core ignores names it doesn't know and logs a warning. The only feature so far is:
+
+- `felica`: `pn532` only. The reader also looks for FeliCa cards, such as Japanese transit cards, and reports each one by its ID. Core can't read or write their contents, so use them with a [mapping](../../library/mappings.md).
+
+```toml
+[readers.drivers.pn532]
+features = ["felica"]
 ```
 
 #### launch_order {#readers-drivers-launch-order}

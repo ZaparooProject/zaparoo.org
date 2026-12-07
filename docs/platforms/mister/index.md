@@ -138,6 +138,8 @@ An alternative version of MiSTer Main by [funkycochise](https://github.com/funky
 
 **Games started from the MiSTer menu are not tracked.** Playtime tracking needs `recents=1` and `log_file_entry=1` in `MiSTer.ini`. See [game tracking](#game-tracking).
 
+**ColecoVision and Apple-I games open the core with no game.** MiSTer Main from December 3, 2026 refuses the way Core loads games on these two systems. Load the game from the core's own menu instead.
+
 **A reader is detected by the wrong driver, or conflicts with another serial device.** Other USB serial devices, such as tty2oled or an Arduino, can confuse auto-detection. Disable `auto_detect` in `config.toml` and set the reader path manually; see [reader drivers](../../readers/drivers.md).
 
 **Logs are empty after a reboot.** MiSTer keeps the live log in `/tmp`, which is cleared at shutdown. A copy is written to `/media/fat/zaparoo/core.log` when Core shuts down cleanly, and when it stops on a startup problem that needs your attention, but not after a crash or power cut, so collect logs right after the problem happens; see the [help page](/support/).

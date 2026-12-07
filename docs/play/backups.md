@@ -35,6 +35,9 @@ Every backup includes:
 - Favorites, history, token mappings, profiles, and per-game launcher choices from the user database
 - Zaparoo Frontend and terminal UI configuration
 - Custom launcher and mapping TOML files
+- Script files from the `scripts` folder, used by [`include`](../zapscript/flow.md#include)
+- Core's copies of your [arcade cards](./arcade-cards.md)
+- Cover images set on [decks](./playlists.md#deck) on this device
 - Custom audio files from Core's `assets` folder: the success, fail, limit, pending, and ready sounds, plus any other `.ogg`, `.wav`, `.mp3`, or `.flac` files there
 
 MiSTer backups also include supported platform data:

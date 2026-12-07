@@ -71,6 +71,8 @@ Built-in action names include:
 | `load_state` | Load emulator state |
 | `save_ram` | Save RAM data |
 | `cheat` | Turn a game cheat on or off |
+| `insert_coin` | Insert a coin for a player |
+| `mouse_emulation` | Let the controller move and click the mouse pointer |
 | `toggle_menu` | Open or close an in-game menu |
 | `reset` | Reset active media |
 | `stop` | Stop active media |
@@ -88,7 +90,7 @@ Built-in launcher support currently includes:
 
 | Launcher | Supported actions |
 | -------- | ----------------- |
-| MiSTer and MiSTeX cores | `toggle_menu`, `reset`, `stop`, plus `save_state` and `load_state` on cores with save states. On MiSTer with the [Zaparoo Main build](../platforms/mister/main.md), also `save_ram` and `cheat` |
+| MiSTer and MiSTeX cores | `toggle_menu`, `reset`, `stop`, plus `save_state` and `load_state` on cores with save states. On MiSTer, also `insert_coin`, and with the [Zaparoo Main build](../platforms/mister/main.md), `save_ram`, `cheat`, and `mouse_emulation` |
 | Batocera EmulationStation launchers | `save_state`, `load_state`, `toggle_menu`, `toggle_pause`, `reset`, `fast_forward`, `rewind`, `next` (next disc), `stop`, as far as the running emulator supports them |
 | RePlayOS launchers | `save_state`, `load_state`, `reset`, `stop`. Needs [net control](../platforms/replayos.md#launcher-controls) turned on |
 | Kodi launchers: `KodiLocalVideo`, `KodiMovie`, `KodiTVEpisode`, `KodiLocalAudio`, `KodiAlbum`, `KodiArtist`, `KodiTVShow`, `KodiSong` | `toggle_pause`, `pause`, `resume`, `stop`, `fast_forward`, `rewind`, `next`, `previous` |
@@ -121,7 +123,7 @@ Save state for the active media, if the launcher supports it:
 **control:save_state
 ```
 
-See the [ZapScript utility command reference](../zapscript/utilities.md#control) for exact syntax and examples.
+See [`control`](../zapscript/media.md#control) for exact syntax and examples.
 
 ### API control
 
@@ -145,7 +147,7 @@ Core resolves launcher choices in this order:
 
 Use a system default when every game in one system should use the same launcher. Core applies it to title/search launches and direct path launches when it can infer the system from the path. System defaults remain authoritative even when their selected launcher is unavailable, so Core reports the missing dependency instead of choosing another launcher.
 
-API clients can save a per-media launcher override through [`media.meta.update`](../core/api/methods.md#mediametaupdate). Use this when one game should always use a different launcher from the rest of its system. A one-shot `**launch?launcher=` override from a setup token lasts five minutes and is rejected immediately when the launcher ID does not exist, so a typo shows up on the setup token rather than on the next game.
+API clients can save a per-media launcher override through [`media.meta.update`](../core/api/methods.md#mediametaupdate). Use this when one game should always use a different launcher from the rest of its system. To pick a launcher from a card instead, use a [launch modifier card](../zapscript/launch.md#launch-modifier-cards).
 
 Per-media overrides are stored alongside favorites in Core's user database, separate from the rebuildable media database, so they are kept even if Core has to rebuild the media database after corruption. This user data is included in Core's [device backups](../play/backups.md).
 

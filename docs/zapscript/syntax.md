@@ -172,6 +172,8 @@ All commands support an advanced argument called `when` which allows for basic c
 
 If the `when` advanced argument of a command resolves to either `true` or `yes` at runtime, the command will be run as usual. If not, the command will be silently skipped and Core will move to the next command in sequence.
 
+To stop the rest of the script instead of skipping one command, use the [`when`](./flow.md#when) command.
+
 A script that launches a game with the LLAPI core on MiSTer and the default launcher everywhere else:
 
 ```zapscript
@@ -229,6 +231,7 @@ Expressions have access to a set of environment variables:
   - `id`: ID/UID of the token.
   - `value`: value/text contents of the token.
   - `data`: raw binary data of the token as a hex string.
+  - `traits`: what the reader identified about a [toy figure](../tokens/nfc-toys/index.md#toy-traits), such as `last_scanned.traits.character`.
 - `media_playing`: returns true if media is currently playing. E.g. `true` or `false`
 - `media_ready`: returns true if active media is considered ready for controls or raw input. E.g. `true` or `false`
 - `active_media`: object with information about the active media.
@@ -241,6 +244,9 @@ Expressions have access to a set of environment variables:
   - `id`: ID/UID of the token.
   - `value`: value/text contents of the token.
   - `data`: raw binary data of the token as a hex string.
+  - `traits`: same as `last_scanned.traits`.
+- `memory`: the values the scanned token keeps in its [memory](./memory.md), such as `memory.plays`. A key the token doesn't have is empty.
+- `now`: the current time as a number of Unix seconds, for comparing against a time stored in memory. The `now()` function returns it as a date.
 - `launching`: object with information about the media being launched. Only available in the `before_media_start` hook.
   - `launcher_id`: ID of the launcher launching the media.
   - `system_id`: ID of the media's system.

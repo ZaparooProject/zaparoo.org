@@ -46,12 +46,12 @@ install_dir = "D:\\Steam"  # Optional custom Steam install directory
 The Zaparoo LaunchBox integration works in both the desktop LaunchBox interface and Big Box. Both interfaces use the same plugin, indexed game library, and `launchbox://` token format.
 
 :::tip Required Plugin
-LaunchBox integration requires the Zaparoo plugin. Download [Zaparoo LaunchBox Integration v1.3.0.zip](https://zaparoo.org/files/Zaparoo%20LaunchBox%20Integration%20v1.3.0.zip) and follow the installation steps below.
+LaunchBox integration requires the Zaparoo plugin. Download [Zaparoo LaunchBox Integration v1.3.3.zip](https://zaparoo.org/files/Zaparoo%20LaunchBox%20Integration%20v1.3.3.zip) and follow the installation steps below.
 :::
 
 ### Plugin Installation
 
-1. Download the [Zaparoo LaunchBox Integration v1.3.0.zip](https://zaparoo.org/files/Zaparoo%20LaunchBox%20Integration%20v1.3.0.zip) file
+1. Download the [Zaparoo LaunchBox Integration v1.3.3.zip](https://zaparoo.org/files/Zaparoo%20LaunchBox%20Integration%20v1.3.3.zip) file
 2. Extract the zip file
 3. Copy the `Zaparoo LaunchBox Integration` folder to the `Plugins` directory under your LaunchBox installation
 4. Restart LaunchBox
@@ -305,6 +305,12 @@ When two emulators can open the same file, the one listed first in the table is 
 | DOSBox-X | `DOSBoxX` | `dos` |
 | ScummVM | `ScummVMStandalone` | Launch by path |
 | Ruffle | `Ruffle` | `flash` |
+
+## TeknoParrot
+
+Launches arcade games set up in [TeknoParrot](https://teknoparrot.com/). Core finds TeknoParrot the same way as the [standalone emulators](#standalone-emulators), looking for `TeknoParrotUI.exe` or a `TeknoParrot` folder, and its `install_dir` uses the launcher ID `TeknoParrot`.
+
+Each game you have set up in TeknoParrot, with a game path in its user profile, is added to the media database under the `Arcade` system. To manually create a token, write `teknoparrot://<profile>`, where `<profile>` is the profile's file name in TeknoParrot's `UserProfiles` folder without `.xml`.
 
 ## Flashpoint
 

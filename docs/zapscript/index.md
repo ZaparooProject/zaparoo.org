@@ -19,6 +19,10 @@ That covers most cards. [Syntax](./syntax.md) explains the rest: escaping, quoti
 
 ## Quick reference
 
+### Launch
+
+Launch games, systems, and other media. See [Launch](./launch.md).
+
 | Command | Description |
 |---------|-------------|
 | [`launch`](./launch.md) | Launch media from a path or identifier |
@@ -27,12 +31,24 @@ That covers most cards. [Syntax](./syntax.md) explains the rest: escaping, quoti
 | [`launch.random`](./launch.md#launchrandom) | Launch a random game |
 | [`launch.search`](./launch.md#launchsearch) | Search indexed media and launch the first result |
 | [`launch.last`](./launch.md#launchlast) | Launch a recently played game |
+
+### Input
+
+Press keys and buttons, type text, and insert coins. See [Input](./input.md).
+
+| Command | Description |
+|---------|-------------|
 | [`input.keyboard`](./input.md#inputkeyboard) | Simulate keyboard input |
 | [`input.text`](./input.md#inputtext) | Type a string of literal text |
 | [`input.gamepad`](./input.md#inputgamepad) | Simulate gamepad input |
 | [`input.coinp1` to `input.coinp4`](./input.md#inputcoinp1--inputcoinp2--inputcoinp3--inputcoinp4) | Insert coins for players 1 to 4 |
-| [`http.get`](./http.md#httpget) | Make an HTTP GET request |
-| [`http.post`](./http.md#httppost) | Make an HTTP POST request |
+
+### Playlist
+
+Play, queue, and step through playlists. See [Playlist](./playlist.md).
+
+| Command | Description |
+|---------|-------------|
 | [`playlist.play`](./playlist.md#playlistplay) | Load and play a playlist |
 | [`playlist.load`](./playlist.md#playlistload) | Load a playlist without playing |
 | [`playlist.open`](./playlist.md#playlistopen) | Open playlist picker menu |
@@ -41,30 +57,79 @@ That covers most cards. [Syntax](./syntax.md) explains the rest: escaping, quoti
 | [`playlist.next`](./playlist.md#playlistnext) | Next playlist item |
 | [`playlist.previous`](./playlist.md#playlistprevious) | Previous playlist item |
 | [`playlist.goto`](./playlist.md#playlistgoto) | Jump to playlist position |
-| [`stop`](./utilities.md#stop) | Stop current media |
-| [`profile`](./utilities.md#profile) | Switch to a device profile |
-| [`profile.clear`](./utilities.md#profileclear) | Return to the shared profile |
-| [`playtime.extend`](./utilities.md#playtimeextend) | Grant extra playtime with an administrator's card |
-| [`echo`](./utilities.md#echo) | Log a message |
-| [`execute`](./utilities.md#execute) | Run a host command |
-| [`delay`](./utilities.md#delay) | Pause script execution |
-| [`control`](./utilities.md#control) | Send a control action to the active media's launcher |
-| [`screenshot`](./utilities.md#screenshot) | Capture the current platform display |
-| [`write`](./utilities.md#write) | Write ZapScript to the next token scanned |
+
+### Media control
+
+Act on the game that is already running. See [Media control](./media.md).
+
+| Command | Description |
+|---------|-------------|
+| [`stop`](./media.md#stop) | Stop current media |
+| [`control`](./media.md#control) | Send a control action to the active media's launcher |
+| [`screenshot`](./media.md#screenshot) | Capture the current platform display |
+| [`collection.add`](./media.md#collectionadd) | Add the running game to a library list or deck |
+| [`collection.remove`](./media.md#collectionremove) | Remove the running game from a library list or deck |
+
+### Script flow
+
+Wait, end a script early, or run a script kept in a file. See [Script flow](./flow.md).
+
+| Command | Description |
+|---------|-------------|
+| [`delay`](./flow.md#delay) | Pause script execution |
+| [`when`](./flow.md#when) | End the script when a condition is false |
+| [`include`](./flow.md#include) | Run a script file from the device |
+
+### Token memory
+
+Keep values on a token and change them each time it is scanned. See [Token memory](./memory.md).
+
+| Command | Description |
+|---------|-------------|
+| [`memory.set`](./memory.md#memoryset) | Set a value in the token's memory |
+| [`memory.add`](./memory.md#memoryadd) | Add to a number in the token's memory |
+| [`memory.clear`](./memory.md#memoryclear) | Remove a value from the token's memory |
+
+### Profiles and playtime
+
+Switch profiles and grant extra playtime. See [Profiles and playtime](./profiles.md).
+
+| Command | Description |
+|---------|-------------|
+| [`profile`](./profiles.md#profile) | Switch to a device profile |
+| [`profile.clear`](./profiles.md#profileclear) | Return to the shared profile |
+| [`playtime.extend`](./profiles.md#playtimeextend) | Grant extra playtime with an administrator's card |
+
+### HTTP
+
+Send web requests. See [HTTP](./http.md).
+
+| Command | Description |
+|---------|-------------|
+| [`http.get`](./http.md#httpget) | Make an HTTP GET request |
+| [`http.post`](./http.md#httppost) | Make an HTTP POST request |
+
+### MiSTer
+
+Commands that only work on MiSTer. See [MiSTer](./mister.md).
+
+| Command | Description |
+|---------|-------------|
 | [`mister.ini`](./mister.md#misterini) | Load MiSTer ini file |
 | [`mister.core`](./mister.md#mistercore) | Launch MiSTer core |
 | [`mister.script`](./mister.md#misterscript) | Run MiSTer script |
 | [`mister.mgl`](./mister.md#mistermgl) | Execute MGL content |
 | [`mister.wallpaper`](./mister.md#misterwallpaper) | Set or unset MiSTer menu wallpaper |
 
-## Command categories
+### Utilities
 
-- [Launch](./launch.md): Commands for launching games, systems, and media
-- [Input](./input.md): Commands for simulating keyboard and gamepad input
-- [HTTP](./http.md): Commands for making HTTP requests
-- [Playlist](./playlist.md): Commands for managing playlists
-- [Utilities](./utilities.md): Utility commands (stop, profile switching, playtime extension, delay, echo, execute, write, control, screenshot)
-- [MiSTer](./mister.md): Commands specific to the MiSTer platform
+Log a message, run a program on the device, or write a token. See [Utilities](./utilities.md).
+
+| Command | Description |
+|---------|-------------|
+| [`echo`](./utilities.md#echo) | Log a message |
+| [`execute`](./utilities.md#execute) | Run a host command |
+| [`write`](./utilities.md#write) | Write ZapScript to the next token scanned |
 
 ## Syntax
 

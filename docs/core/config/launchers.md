@@ -46,7 +46,7 @@ ID of the [launcher](../../library/launchers.md) that should be used by default 
 | ----------- | ------ | ------- |
 | before_exit | string |         |
 
-A [hook](../../automation/hooks.md#exit-hooks) containing a snippet of [ZapScript](../../zapscript/index.md) to run just before media for this system stops or is replaced, whether by another token, `stop`, a playtime limit, or a [hold mode](./readers.md#scan-mode) card removal. Core waits for it, up to 30 seconds, so commands like [`delay`](../../zapscript/utilities.md#delay) can be used. A failure is logged and does not stop the exit.
+A [hook](../../automation/hooks.md#exit-hooks) containing a snippet of [ZapScript](../../zapscript/index.md) to run just before media for this system stops or is replaced, whether by another token, `stop`, a playtime limit, or a [hold mode](./readers.md#scan-mode) card removal. Core waits for it, up to 30 seconds, so commands like [`delay`](../../zapscript/flow.md#delay) can be used. A failure is logged and does not stop the exit.
 
 A `before_exit` can also be set per launcher or launcher group on [`launchers.default`](#launchers-default-before-exit), or for everything under [`[launchers]`](#launchers-before-exit). An entry naming the launcher that started the media wins over this system entry, which wins over a group entry and the global one.
 

@@ -150,7 +150,7 @@ These are the tag types most likely to matter when writing title IDs by hand.
 | `set` | ROM set number or variant group | `set:1`, `set:2` |
 | `video` | Video standard | `video:ntsc`, `video:pal`, `video:pal-60` |
 
-Core defines many more tag types than this, including hardware add-ons, embedded cartridge chips, compatibility tags, publishers, developers, genres, and player counts. Most users do not need to write those by hand.
+Core defines many more tag types than this, including hardware add-ons, embedded cartridge chips, compatibility tags, publishers, developers, genres, player counts, pinball machine types, and achievement sets, plus film and music tags such as `filmgenre`, `director`, `cast`, `artist`, and `resolution` for media from library servers. Most users do not need to write those by hand.
 
 `patch` tags come from bracketed patch notes in filenames, such as `[FastROM hack by Author v1.1]`, and let a title ID pick that patched variant of a game.
 
@@ -176,7 +176,7 @@ A tag you write in a title ID or a filter should mean the same thing on every de
 
 - **Most tag types are a fixed list.** `genre`, `region`, `lang`, `arcadeboard`, `players`, `input`, the `search` franchises and features, and most of the filename types in the table above only accept values Core defines. Genres follow [GameDataBase](https://github.com/PigSaint/GameDataBase), for example `genre:shmup:v` or `genre:action:platformer`.
 - **A few follow a strict format** instead of a list: `year` (1950 to 2099), `builddate` (a real date), `rating` (0 to 100), the numbers in `disc`, `disctotal`, `set`, track and episode tags, and the versions in `rev` and `patch`.
-- **Only `developer`, `publisher` and `credit` accept any name**, because company names cannot be listed. Core stores them as normalized slugs, so `T&E Soft` becomes `t-and-e-soft`, and keeps the original spelling as a label.
+- **Only names and music styles accept any value**, because they cannot be listed: `developer`, `publisher` and `credit` for companies, `director`, `writer`, `cast` and `designer` for people, `artist`, `albumartist` and `album` for music, and `musicstyle`. Core stores them as normalized slugs, so `T&E Soft` becomes `t-and-e-soft`, and keeps the original spelling as a label.
 
 ## Scraped tags
 

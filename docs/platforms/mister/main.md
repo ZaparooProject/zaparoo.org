@@ -18,6 +18,7 @@ For every Zaparoo user on MiSTer, with or without Frontend:
 - Starts the Core service [before the menu loads](#core-starts-before-the-menu), so tokens work sooner after power on.
 - Hands the console to Core while Core runs a script or video on screen, so the OSD and menu stay out of the way.
 - Adds [kiosk mode](#kiosk-mode) and [auto-save](#auto-save), both off by default.
+- Lets [`input.gamepad` and the coin commands](../../zapscript/input.md#players-on-mister) press buttons as a real player, and lets the [`mouse_emulation`](../../zapscript/media.md#control) control lock a controller into working the mouse.
 - Adds [commands](#commands) a card can send to force a save, swap a disk, or toggle a cheat without opening the OSD.
 - Runs [RetroAchievements cores](alternate-launchers.md#retroachievements) itself instead of switching to the separate RetroAchievements Main, so everything on this page keeps working while you play them. The achievement list opens with F6 or from the **Achievements** row in the OSD.
 - Can keep a [persistent log](#logs) for support.
@@ -101,7 +102,7 @@ To send one from a card, save that as a script in `/media/fat/Scripts`, such as 
 | `zaparoo_cheat clear` | Turns every cheat off. |
 | `zaparoo_cheat list [text]` | Prints the cheats that are on, or every cheat whose name contains `text`. |
 
-For saves and cheats a card does not need a script: the [`**control`](../../zapscript/utilities.md#control) command's `save_ram` and `cheat` actions send `zaparoo_save` and `zaparoo_cheat` for you.
+For saves and cheats a card does not need a script: the [`**control`](../../zapscript/media.md#control) command's `save_ram` and `cheat` actions send `zaparoo_save` and `zaparoo_cheat` for you.
 
 `zaparoo_console` is in the list too. Core uses it to take over the console for on-screen scripts and video, and there is nothing to do with it yourself.
 

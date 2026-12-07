@@ -60,6 +60,7 @@ Important notes:
 - [Zaparoo MiSTer Main](https://zaparoo.org/docs/platforms/mister/main/): Zaparoo's build of MiSTer Main: the Zaparoo page in the OSD, kiosk mode, auto-save, disc autorun, MiSTer_cmd commands, direct game tracking, and an early Core start.
 - [Windows](https://zaparoo.org/docs/platforms/windows/): Install and configure Zaparoo on Windows.
 - [Windows Launchers](https://zaparoo.org/docs/platforms/windows/launchers/): Launching games and apps on Windows, including standalone emulators, RetroArch, Playnite, LaunchBox, and RetroBat.
+- [macOS](https://zaparoo.org/docs/platforms/mac/): Install Zaparoo on macOS, a menu bar app for Apple silicon and Intel Macs with Steam, RetroArch, OpenEmu, standalone emulator, and custom launchers (beta).
 - [SteamOS (Steam Deck)](https://zaparoo.org/docs/platforms/steamos/): Install Zaparoo on Steam Deck and SteamOS.
 - [SteamOS Launchers](https://zaparoo.org/docs/platforms/steamos/launchers/): Launching Steam games, emulators, EmuDeck, and RetroDECK on SteamOS, including Zaparoo Runtime in Gaming Mode.
 - [Decky Loader Plugin](https://zaparoo.org/docs/platforms/steamos/decky/): Install the Zaparoo plugin for Decky Loader to write tags, stop media, index, pair, and link Zaparoo Online from the Quick Access Menu.
@@ -107,6 +108,7 @@ Important notes:
 - [Play and Household Overview](https://zaparoo.org/docs/play/): Optional everyday, family, and arcade features in Zaparoo Core.
 - [Device Backups](https://zaparoo.org/docs/play/backups/): Back up and restore Core settings, user data, and MiSTer, SteamOS, and Batocera configuration, saves, and save states.
 - [Playlists and Decks](https://zaparoo.org/docs/play/playlists/): Play folders, playlist files, and decks from one token, with pickers, advance-on-rescan, automatic advance when media ends, timed and idle rotation, and per-profile playlist memory.
+- [Arcade Cards](https://zaparoo.org/docs/play/arcade-cards/): Keep emulated arcade player cards, such as Initial D and Mario Kart Arcade GP save cards, on Zaparoo NFC cards.
 - [Audio](https://zaparoo.org/docs/play/audio/): Play music files, chiptunes, MIDI, and internet radio through Core's native audio launcher, including a background slot for music.
 - [Play Controls](https://zaparoo.org/docs/play/play-controls/): Launch guard confirmation and daily or session playtime limits.
 - [Device Profiles](https://zaparoo.org/docs/play/profiles/): Give each person separate playtime limits, kiosk mode, and profile cards, with separate saves and save states on MiSTer.
@@ -134,7 +136,11 @@ Important notes:
 - [Syntax](https://zaparoo.org/docs/zapscript/syntax/): ZapScript syntax rules and command format.
 - [Launch Commands](https://zaparoo.org/docs/zapscript/launch/): Commands for launching games and media.
 - [Input Commands](https://zaparoo.org/docs/zapscript/input/): Send keyboard, mouse, gamepad, and MiSTer coin inputs via ZapScript.
-- [Utilities](https://zaparoo.org/docs/zapscript/utilities/): Utility commands: delays, variables, conditionals, and staged token writes.
+- [Media Control](https://zaparoo.org/docs/zapscript/media/): Stop the running game, send launcher controls like pause or save state, take screenshots, and add games to lists.
+- [Script Flow](https://zaparoo.org/docs/zapscript/flow/): Pause a script, end it early on a condition, and run script files kept on the device.
+- [Token Memory](https://zaparoo.org/docs/zapscript/memory/): Store values on a token, read them in expressions, and change them on each scan, including credits.
+- [Profiles and Playtime](https://zaparoo.org/docs/zapscript/profiles/): Switch to a person's profile from a card, return to the shared profile, and grant extra playtime.
+- [Utilities](https://zaparoo.org/docs/zapscript/utilities/): Log a message, run a command on the host device, and write ZapScript to the next token scanned.
 - [Playlists](https://zaparoo.org/docs/zapscript/playlist/): Cycle through a list of actions on repeated scans.
 - [Zap Links](https://zaparoo.org/docs/zapscript/zap-links/): Tokens that point to ZapScript hosted online, including shared decks.
 - [MiSTer Commands](https://zaparoo.org/docs/zapscript/mister/): MiSTer-specific ZapScript commands.

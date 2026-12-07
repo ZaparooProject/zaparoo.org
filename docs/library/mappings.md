@@ -6,9 +6,9 @@ keywords: [zaparoo mappings, nfc uid mapping, amiibo mapping, barcode mapping za
 
 # Mappings
 
-Mappings let Zaparoo Core run custom [ZapScript](../zapscript/index.md) when a scanned token matches a UID, barcode, stored text, or raw data pattern. They are useful for read-only tokens, including [barcodes](../tokens/barcodes.md) and NFC toys like [Amiibo](../tokens/nfc-toys/index.md#amiibo), where you cannot write ZapScript directly to the token.
+Mappings let Zaparoo Core run custom [ZapScript](../zapscript/index.md) when a scanned token matches a UID, barcode, stored text, or raw data pattern, or when a toy figure is a particular character. They are useful for read-only tokens, including [barcodes](../tokens/barcodes.md) and NFC toys like [Amiibo](../tokens/nfc-toys/index.md#amiibo), where you cannot write ZapScript directly to the token.
 
-Core can load mappings from local TOML files or from mappings stored in its database through the API. Database mappings are checked first. If a database mapping matches, Core uses that ZapScript and does not check file mappings or legacy platform mappings.
+Core can load mappings from local TOML files or from mappings stored in its database through the API. When more than one mapping matches a token, the most specific one wins. See [Multiple mappings](#multiple-mappings).
 
 The [Zaparoo App](../app/index.md) can manage database mappings from **Create > Mappings**. Use the app or API for mappings you want to create, edit, enable, disable, and delete interactively. Use mapping files for bulk lists, hand-authored mappings, or mappings you want to keep outside the Core database.
 
@@ -53,8 +53,9 @@ Use `token_key` to choose which token field Core should match. If `token_key` is
 | `id` | The token's identifier, such as an NFC UID or barcode contents. |
 | `value` | The text stored on the token. |
 | `data` | The raw token data as a hexadecimal string. |
+| `traits` | What a [toy figure](../tokens/nfc-toys/index.md) is, such as its character or series. See [Match a toy figure by its traits](#match-a-toy-figure-by-its-traits). |
 
-For API-managed mappings, the stored type names are also `id`, `value`, and `data`. The API still accepts the older `uid` and `text` names for compatibility, and API responses may return those older names.
+For API-managed mappings, the stored type names are also `id`, `value`, `data`, and `traits`. The API still accepts the older `uid` and `text` names for compatibility, and API responses may return those older names.
 
 ## Match patterns
 
@@ -121,11 +122,37 @@ zapscript = '@N64/Super Smash Bros.'
 
 Raw data is matched as a hexadecimal string.
 
+### Match a toy figure by its traits
+
+Some readers can tell which [toy figure](../tokens/nfc-toys/index.md) was scanned, such as an Amiibo of Mario, and add that to the token as traits. A `traits` mapping matches by those traits instead of by one figure's UID, so one mapping covers every figure of a character or series.
+
+```toml
+[[mappings.entry]]
+token_key = 'traits'
+match_pattern = '#toy=amiibo #series="Super Smash Bros."'
+zapscript = '@N64/Super Smash Bros.'
+```
+
+The pattern is written as [ZapScript traits](../zapscript/syntax.md#traits), and a token matches when it has every trait in the pattern:
+
+- Names ignore case, spacing, and punctuation, so `#series=super_smash_bros` also matches `Super Smash Bros.`.
+- A list matches any of its values: `#character=[Mario,Luigi]` matches either character.
+- ID traits such as `amiibo_id` must match exactly, ignoring case.
+
+The [NFC toys page](../tokens/nfc-toys/index.md#toy-traits) lists the traits for each toy line.
+
 ## Multiple mappings
 
-Core checks database mappings first, then file mappings, then legacy platform mappings such as MiSTer CSV mappings. The first match wins.
+When several database and file mappings match a token, the most specific one wins, whichever kind it is:
 
-Within mapping files, entries are loaded from `.toml` files in the `mappings` folder and its subfolders. File ordering can matter when two mappings could match the same token, so keep more specific mappings before broader ones when they are in the same file.
+1. `id` mappings.
+2. `data` mappings.
+3. `value` mappings.
+4. `traits` mappings. Among these, the one with more traits in its pattern wins, so `#toy=amiibo #character=mario` beats `#toy=amiibo`.
+
+If two matching mappings are equally specific, database mappings win over file mappings, and within each, the one listed first wins. Entries are loaded from `.toml` files in the `mappings` folder and its subfolders, so keep more specific patterns before broader ones when they are in the same file.
+
+Legacy platform mappings, such as MiSTer CSV mappings, are only checked when no database or file mapping matches.
 
 ```toml
 # NFC tag for SNES games
@@ -148,7 +175,7 @@ zapscript = '@Genesis/Sonic the Hedgehog'
 
 ## API-managed mappings
 
-Core also exposes API methods for creating, updating, deleting, listing, and reloading mappings. API-managed mappings are stored in the Core database, can be enabled or disabled without restarting Core, and take precedence over file mappings.
+Core also exposes API methods for creating, updating, deleting, listing, and reloading mappings. API-managed mappings are stored in the Core database, can be enabled or disabled without restarting Core, and win over file mappings that are equally specific.
 
 | Method | Purpose |
 | --- | --- |

@@ -78,7 +78,7 @@ Some listed cores require BIOS files, extra SDRAM, or a newer or patched MiSTer 
 | `NESMusic` | NES | `.nsf` |
 | `Nintendo64` | N64 | `.n64`, `.z64`, `.v64`, `.ndd` |
 | `Odyssey2` | ODYSSEY2 | `.bin` |
-| `PCFX` | PCFX | `.cue`, `.chd` |
+| `PCFX` | PCFX | `.cue`, `.chd`, `.iso` |
 | `PocketChallengeV2` | WonderSwan, PocketChallengeV2 | `.pc2` |
 | `PocketStation` | PocketStation | `.gme`, `.mcs`, `.sav`, `.bin` |
 | `PokemonMini` | PokemonMini | `.min` |

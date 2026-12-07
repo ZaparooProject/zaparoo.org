@@ -10,7 +10,7 @@ Zaparoo supports keeping a [playlist](../play/playlists.md) of media in memory a
 
 ## Playlist sources
 
-The `playlist.play`, `playlist.load`, and `playlist.open` commands take a source: a folder path, a `.pls`, `.m3u`, or `.m3u8` file path, an inline JSON playlist, a `deck://<id>` deck, or a [Kodi collection](../play/playlists.md#kodi-collection). The [playlists guide](../play/playlists.md#playlist-source-formats) documents each format, including how playlist file entries are treated as ZapScript and which fields inline JSON uses.
+The `playlist.play`, `playlist.load`, and `playlist.open` commands take a source: a folder path, a `.pls`, `.m3u`, or `.m3u8` file path, an inline JSON playlist, a [deck](../play/playlists.md#deck), a [library list](../play/playlists.md#library-list) such as `favorites://`, a [Kodi collection](../play/playlists.md#kodi-collection), or the [cards on a set of readers](../play/playlists.md#cards-on-readers) with `readers://`. The [playlists guide](../play/playlists.md#playlist-source-formats) documents each format, including how playlist file entries are treated as ZapScript and which fields inline JSON uses.
 
 ```zapscript
 **playlist.play:/media/fat/games/Genesis
@@ -71,7 +71,7 @@ Loads a playlist and immediately launches the item it [starts on](#choosing-the-
 ### Arguments
 
 **`source`** (optional)
-Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, `deck://<id>`, or Kodi collection. If omitted, resumes the current paused playlist.
+Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, deck, library list, Kodi collection, or `readers://`. If omitted, resumes the current paused playlist.
 
 ### Advanced arguments
 
@@ -121,7 +121,7 @@ Loads a playlist into memory without launching anything. With `idle`, the playli
 ### Arguments
 
 **`source`** (required)
-Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, `deck://<id>`, or Kodi collection.
+Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, deck, library list, Kodi collection, or `readers://`.
 
 ### Advanced arguments
 
@@ -169,7 +169,7 @@ Loads a playlist and opens an interactive picker menu to select an item.
 ### Arguments
 
 **`source`** (optional)
-Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, `deck://<id>`, or Kodi collection. If omitted, reopens the picker for the current playlist.
+Path to a folder, `.pls`/`.m3u`/`.m3u8` file, inline JSON playlist, deck, library list, Kodi collection, or `readers://`. If omitted, reopens the picker for the current playlist.
 
 ### Advanced arguments
 

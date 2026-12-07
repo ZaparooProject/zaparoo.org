@@ -31,7 +31,7 @@ The ACR122U is no longer produced by its original designer [ACS](https://www.acs
 
 The `ccid` driver is enabled and auto-detects the ACR122U when you plug it in, so most setups need no configuration. It can read and write [NTAG](../../tokens/nfc/index.md) and [MIFARE Classic](../../tokens/nfc/mifare.md) tags.
 
-On Windows and on Linux systems running the PC/SC service (`pcscd`), Core goes through that service. Elsewhere, such as on MiSTer, it talks to the reader over USB directly, so no extra software is needed. On desktop Linux and SteamOS, that needs the udev rule from Core's hardware support; see [Linux](../../platforms/linux/index.md#troubleshooting) or [SteamOS](../../platforms/steamos/index.md#an-nfc-reader-is-not-detected) if the reader does not scan.
+On Windows, macOS, and Linux systems running the PC/SC service (`pcscd`), Core goes through that service. Elsewhere, such as on MiSTer, it talks to the reader over USB directly, so no extra software is needed. On desktop Linux and SteamOS, that needs the udev rule from Core's hardware support; see [Linux](../../platforms/linux/index.md#troubleshooting) or [SteamOS](../../platforms/steamos/index.md#an-nfc-reader-is-not-detected) if the reader does not scan.
 
 ### Manual configuration
 
@@ -43,7 +43,7 @@ driver = "ccid"
 path = "ACS ACR122 0"
 ```
 
-The `path` is the reader's PC/SC name on Windows and on Linux with `pcscd`, and a USB port such as `usb:1-1.2:0` elsewhere. Both appear as `path=` on the `ccid: found smart card reader` line in the [log](../../core/tui.md#logs). Connections written for the old `acr122pcsc` driver still work.
+The `path` is the reader's PC/SC name on Windows, macOS, and Linux with `pcscd`, and a USB port such as `usb:1-1.2:0` elsewhere. Both appear as `path=` on the `ccid: found smart card reader` line in the [log](../../core/tui.md#logs). Connections written for the old `acr122pcsc` driver still work.
 
 ### libnfc driver
 

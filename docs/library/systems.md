@@ -312,6 +312,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `NeoGeoCD` | Neo Geo CD | | `NeoGeo` |
 | `NeoGeoMVS` | Neo Geo MVS (arcade) | | `NeoGeo`, `NeoGeoAES` |
 | `PGM` | PolyGame Master | | `Arcade` |
+| `PGM2` | PolyGame Master 2 | | `Arcade` |
 | `Pinball` | Pinball | `Pinball Machine`, `Virtual Pinball` | `Arcade` |
 | `SegaSTV` | Sega ST-V | | `Arcade` |
 | `SegaSystem16` | Sega System 16 | | `Arcade` |

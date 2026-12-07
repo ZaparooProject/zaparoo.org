@@ -20,7 +20,7 @@ After Core restarts, the playlist that was open comes back paused, ready for `**
 
 ## Playlist source formats
 
-The `playlist.play`, `playlist.load`, and `playlist.open` commands all take the same kind of source. A source can be a folder path, a `.pls` or `.m3u` file path, an inline JSON playlist, a deck, or a Kodi collection.
+The `playlist.play`, `playlist.load`, and `playlist.open` commands all take the same kind of source. A source can be a folder path, a `.pls` or `.m3u` file path, an inline JSON playlist, a deck, a library list, a Kodi collection, or the cards on a set of readers.
 
 | Source | Use it when |
 | ------ | ----------- |
@@ -29,6 +29,7 @@ The `playlist.play`, `playlist.load`, and `playlist.open` commands all take the 
 | Inline JSON | You want the whole playlist stored inside one ZapScript command. |
 | Deck | You want a saved playlist that stays on the device and can be edited without rewriting the token. |
 | Kodi collection | You want every episode of a TV show, or every song on an album or by an artist, from your Kodi library. |
+| Cards on readers | You want the games on the cards sitting in a row of readers, such as cartridge slots. |
 
 ### Folder
 
@@ -132,15 +133,48 @@ Because this is JSON, strings must be quoted and any quotes inside item ZapScrip
 
 ### Deck
 
-A deck is a playlist saved on the device: an ordered collection of games and scripts with a name and an ID that survives restarts. Edit the deck and every token that points at it follows. A `deck://<id>` source opens it:
+A deck is a playlist saved on the device: an ordered collection of games and scripts with a name and an ID that survives restarts. Edit the deck and every token that points at it follows. A `deck://` source opens it by its ID or its name:
 
 ```zapscript
 **playlist.play:deck://0k3v9x2rq7bm
 ```
 
+```zapscript
+**playlist.play:deck://Party Games
+```
+
+Names ignore case. If two decks share a name, use the ID.
+
 Decks live in Core, with or without an account. Create and edit them in the [Zaparoo App](../app/index.md#decks) or in [Zaparoo Online](../online/index.md#cards-and-decks), and [Library sync](../online/index.md#library-sync) keeps the device and the account in step. Scanning a [Zap Link](../zapscript/zap-links.md) to a shared deck keeps a read-only copy on the device, so the link works offline after that.
 
 Games in a deck carry a `user:deck:<id>` [tag](../library/tags.md#user-tags), so `**launch.random:SNES?tags=user:deck:0k3v9x2rq7bm` picks from the deck.
+
+### Library list
+
+Your library's own lists work as playlist sources too, so a card can play your favorites or a random game from your play later list:
+
+| Source | Games |
+| ------ | ----- |
+| `favorites://` | Your favorites |
+| `liked://`, `disliked://` | Games you liked or disliked |
+| `playlater://` | Games saved to play later |
+| `hidden://` | Games you hid |
+| `recommended://` | Games recommended for you |
+| `top://`, `top://<system>` | Your most played games, from every system or one [system](../library/systems.md) |
+| `similar://<game>` | Games similar to a game |
+| `versions://<game>` | Other versions of a game, such as other regions |
+
+For `similar://` and `versions://`, leave `<game>` empty for the game that is running, or use `last` for the last game played, `<system>/<title>` such as `SNES/Super Metroid`, or a file path.
+
+```zapscript
+**launch.random:playlater://
+```
+
+```zapscript
+**playlist.play:similar://
+```
+
+Lists are built when the card is scanned, so they follow your library as it changes. Hidden games are left out of every list except `hidden://`, and a list with no games fails with "no items in collection". To add the running game to a list or a deck from a card, use [`collection.add`](../zapscript/media.md#collectionadd).
 
 ### Kodi collection
 
@@ -151,6 +185,20 @@ A TV show, album, or artist from your [Kodi](../platforms/linux/launchers.md#kod
 ```
 
 Launching the same value directly, without a playlist command, hands the whole show, album, or artist to Kodi instead.
+
+### Cards on readers
+
+A `readers://` source lists the games on the cards resting on a set of readers, such as the cartridge slots of a cabinet. Put a card in a slot to add its game, and swap cards to change the lineup. Name each reader with [`name`](../core/config/readers.md#readers-connect-name), then list the names, or reader IDs, separated by commas:
+
+```zapscript
+**playlist.play:readers://slot1,slot2,slot3?idle=90s
+```
+
+The items are the contents of each card, in the order the readers are listed. Empty readers, readers that aren't connected, and blank cards are skipped, and a game on two cards is listed once. The source works with every playlist command and with [`launch.random`](../zapscript/launch.md#launchrandom).
+
+While the playlist is open, placing, swapping, or lifting a card updates its items without launching anything. Lifting the card of the game that's running doesn't stop it, and the playlist moves on to the next card still in place. If every reader is empty, the playlist stays open with no items until a card is placed. A playlist opened that way waits with `idle`, and is paused without it.
+
+Set the listed readers to [`scan_mode = 'track'`](../core/config/readers.md#readers-connect-scan-mode) so placing a card doesn't launch it straight away. A reader in hold mode still stops the game its own card started when that card is lifted.
 
 ## Using a playlist
 

@@ -42,7 +42,7 @@ The [ACR122U](./acr122u.md) uses the same driver. It has its own page because of
 
 Plug the reader in with a USB cable. Core finds it on its own.
 
-On Windows and on Linux systems running the PC/SC service (`pcscd`), Core goes through that service. Elsewhere, such as on MiSTer, it talks to the reader over USB directly, so no extra software is needed. On desktop Linux and SteamOS, that needs the udev rule from Core's hardware support; see [Linux](../../platforms/linux/index.md#troubleshooting) or [SteamOS](../../platforms/steamos/index.md#an-nfc-reader-is-not-detected) if the reader does not scan.
+On Windows, macOS, and Linux systems running the PC/SC service (`pcscd`), Core goes through that service. Elsewhere, such as on MiSTer, it talks to the reader over USB directly, so no extra software is needed. On desktop Linux and SteamOS, that needs the udev rule from Core's hardware support; see [Linux](../../platforms/linux/index.md#troubleshooting) or [SteamOS](../../platforms/steamos/index.md#an-nfc-reader-is-not-detected) if the reader does not scan.
 
 If you have more than one smart card reader and need to pick one, add a connection to [`config.toml`](../../core/config/readers.md#readersconnect) with the reader's name as the `path`:
 
@@ -52,7 +52,7 @@ driver = "ccid"
 path = "Reader name"
 ```
 
-The `path` is the reader's PC/SC name on Windows and on Linux with `pcscd`, and a USB port such as `usb:1-1.2:0` elsewhere. Both appear as `path=` on the `ccid: found smart card reader` line in the [log](../../core/tui.md#logs).
+The `path` is the reader's PC/SC name on Windows, macOS, and Linux with `pcscd`, and a USB port such as `usb:1-1.2:0` elsewhere. Both appear as `path=` on the `ccid: found smart card reader` line in the [log](../../core/tui.md#logs).
 
 ## Other readers
 

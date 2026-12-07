@@ -130,7 +130,7 @@ Plex and Jellyfin launchers play on a TV or other player, and the RomM launcher 
 
 ## Zaparoo Runtime and Gaming Mode
 
-When Zaparoo Runtime is available, native emulators, RetroArch, EmuDeck, and RetroDECK run through one permanent **Zaparoo Runtime** non-Steam shortcut in Gaming Mode. The shortcut starts the requested emulator as a Steam-owned child process.
+When Zaparoo Runtime is available, native emulators, RetroArch, EmuDeck, RetroDECK, and custom launchers run through one permanent **Zaparoo Runtime** non-Steam shortcut in Gaming Mode. The shortcut starts the requested emulator as a Steam-owned child process. A custom launcher set to [`lifecycle = "background"`](../../library/custom-launchers.md#lifecycle) is tracked like a blocking one while it runs this way.
 
 Core continues to show and track the requested game, not Zaparoo Runtime. Play history starts after the emulator launches and ends when it exits. Launching another token stops the current Runtime session before starting the replacement.
 

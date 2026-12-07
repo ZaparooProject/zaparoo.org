@@ -125,9 +125,9 @@ allow = ['{f1}', '{f2}', '{enter}', '{esc}']
 | ----- | -------- | ---------------------------- |
 | block | string[] | _platform default (desktop)_ |
 
-A list of keys to always block. On desktop platforms, a built-in block list applies by default; setting `block` to any value, even an empty list, replaces it entirely.
+A list of keys to always block. On desktop platforms, a built-in block list applies by default; setting `block` to any value, even an empty list, replaces it entirely. An entry blocks every name for the same key and any combo that includes it, so `{meta}` also blocks `{lwin}` and `{win+r}`.
 
-The default desktop block list covers TTY switching (`{ctrl+alt+f1}`–`{ctrl+alt+f7}`), `{ctrl+alt+t}`, `{ctrl+alt+delete}`, `{super}`, `{meta}`, `{alt+f4}`, and `{cmd+space}`.
+The default desktop block list covers TTY switching (`{ctrl+alt+f1}`–`{ctrl+alt+f7}`), `{ctrl+alt+t}`, `{ctrl+alt+delete}`, `{alt+sysrq}`, `{super}`, `{meta}`, `{alt+f4}`, `{cmd+space}`, and `{cmd+q}`.
 
 ```toml
 [zapscript.input]

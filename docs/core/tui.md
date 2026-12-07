@@ -80,6 +80,7 @@ TUI-specific settings live in `tui.toml` next to `config.toml`. You can change t
 
 The TUI settings menu includes:
 
+- `language`
 - `theme`
 - `write_format`
 - `mouse`
@@ -87,6 +88,8 @@ The TUI settings menu includes:
 - `on_screen_keyboard`
 
 `crt_mode` and `on_screen_keyboard` default to `true` on MiSTer and `false` elsewhere.
+
+`language` sets the language of the TUI and of the messages Core shows on screen on MiSTer, Batocera, Knulli, ROCKNIX, ArkOS, and AmberELEC: `de`, `es`, `fr`, `nl`, `ja`, `ko`, or `zh-Hans`. Leave it unset for English. The translations are machine-written. On a Linux console, the menu only offers languages the console font can draw.
 
 ## Logs
 

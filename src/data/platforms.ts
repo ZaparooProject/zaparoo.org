@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 export type SupportTier = "stable" | "beta" | "community";
-export type CoreArchitecture = "amd64" | "arm64" | "arm" | "386";
+export type CoreArchitecture = "amd64" | "arm64" | "arm" | "386" | "universal";
 
 export const CAPABILITIES = {
   OPTICAL_DRIVE: "optical_drive",
@@ -42,6 +42,7 @@ export interface PlatformDefinition {
     | "batocera"
     | "replayos"
     | "windows"
+    | "mac"
     | "linux"
     | "steamos"
     | "bazzite"
@@ -248,6 +249,23 @@ export const platforms: readonly PlatformDefinition[] = [
     },
     download: {
       architectures: ["amd64", "arm64", "386"],
+    },
+  },
+  {
+    id: "mac",
+    name: "macOS",
+    icon: "/img/logos/macos.svg",
+    iconStyle: { width: "75px", height: "75px" },
+    docsPath: "/docs/platforms/mac/",
+    projectUrl: "https://www.apple.com/macos/",
+    supportTier: "beta",
+    description: "Menu bar app for Apple silicon and Intel Macs.",
+    wizard: {
+      provides: [CAPABILITIES.USB_PORT, CAPABILITIES.NETWORK],
+      setup: "macOS app",
+    },
+    download: {
+      architectures: ["universal"],
     },
   },
   {

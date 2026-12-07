@@ -1,9 +1,9 @@
 const coreRelease = {
-  version: "2.24.0",
-  releaseDate: "2026-11-26",
-  blogPost: "/blog/zaparoo-frontend-v2.3.0",
+  version: "2.25.0",
+  releaseDate: "2026-12-07",
+  blogPost: "/blog/core-v2.25.0",
   githubUrl:
-    "https://github.com/ZaparooProject/zaparoo-core/releases/tag/v2.24.0",
+    "https://github.com/ZaparooProject/zaparoo-core/releases/tag/v2.25.0",
 } as const;
 
 /** Formats an ISO date (YYYY-MM-DD) as "August 6, 2026" for display. */

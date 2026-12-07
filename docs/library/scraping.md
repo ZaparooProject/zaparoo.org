@@ -7,7 +7,7 @@ keywords: [zaparoo media database, zaparoo scraper, gamedatabase, zaparoo gameli
 
 # Media Database and Scraping
 
-Core's media database is a rebuildable index of games, apps, videos, music, and other launchable media on your device. A media database update finds those items and makes them searchable. Scraping then adds artwork and game information, either downloaded from libretro or imported from local files.
+Core's media database is a rebuildable index of games, apps, videos, music, and other launchable media on your device. A media database update finds those items and makes them searchable. Scraping then adds artwork and game information, either downloaded from online sources such as ScreenScraper or imported from local files.
 
 If you use Zaparoo Frontend on MiSTer, start with [Add Artwork and Metadata](../frontend/scraping.mdx) for a task-oriented setup guide. This page is the detailed Core reference for database updates, scraper behavior, paths, and supported files.
 
@@ -44,13 +44,13 @@ Start a scrape from the [Zaparoo App](../app/index.md) under **Settings**, or fr
 
 You can scrape your whole library, specific [systems](./systems.md), or a single game or folder in clients that offer it. Only one scrape runs at a time, and scraping cannot run while a media database update is in progress. A running scrape can be paused, resumed, or cancelled, and one interrupted by a restart picks up where it left off.
 
-By default a scrape skips media that has already been scraped, so repeat runs are quick. A **force** (full re-scrape) processes everything again, refreshes existing metadata, and cleans up references to artwork files that have since been removed.
+By default a scrape skips media that has already been scraped, so repeat runs are quick. A **force** (full re-scrape) processes everything again, refreshes existing metadata, and cleans up references to artwork files that have since been removed. When a scraper matches a game again, it also removes tags it added before that its source no longer lists. Tags added by Core versions before v2.25.0 are only cleared by [rebuilding the media database](../core/cli.md#database-recovery).
 
-To import descriptions and tags without artwork, turn on **Metadata only (skip art)** when you set up the scrape in the TUI. It is offered for the `gamelist.xml`, `mister-docs`, `pinup-popper`, and `playnite` scrapers. Artwork already stored is kept, and a later normal scrape still adds the artwork that was skipped.
+To import descriptions and tags without artwork, turn on **Metadata only (skip art)** when you set up the scrape in the TUI. It is offered for scrapers that import both. Artwork already stored is kept, and a later normal scrape still adds the artwork that was skipped.
 
 ## Scrapers
 
-The `gamelist.xml` and `media-folder` scrapers are based on the [EmulationStation](https://emulationstation.org/) folder conventions used by distributions like [Batocera](../platforms/batocera/index.md), RetroBat, ES-DE, RetroDECK, and RetroPie, and run on all [platforms](../platforms/index.mdx) wherever the matching files are present. `mister-docs` reads the artwork and manual databases Update All installs on a MiSTer, `mister-arcade` reads the MiSTer arcade catalog, `pinup-popper` reads the PinUP Popper library on Windows, `playnite` reads the Playnite library on Windows, and `romm` reads a RomM server.
+The `gamelist.xml` and `media-folder` scrapers are based on the [EmulationStation](https://emulationstation.org/) folder conventions used by distributions like [Batocera](../platforms/batocera/index.md), RetroBat, ES-DE, RetroDECK, and RetroPie, and run on all [platforms](../platforms/index.mdx) wherever the matching files are present. `screenscraper`, `hasheous`, `retroachievements`, `arcadedb`, `launchbox`, `steamgriddb`, `vps`, and `libretro-thumbnails` download from online sources, and `gamedatabase` and `mame` read data built into Core. `mister-docs` reads the artwork and manual databases Update All installs on a MiSTer, `mister-arcade` reads the MiSTer arcade catalog, `pinup-popper` reads the PinUP Popper library on Windows, `playnite` reads the Playnite library on Windows, `romm` reads a RomM server, and `kodi`, `jellyfin`, and `plex` read the Kodi, Jellyfin, and Plex libraries.
 
 ### libretro-thumbnails
 
@@ -62,6 +62,77 @@ Core matches artwork by filename first, then by title and region. Arcade set arc
 
 Downloads are stored under [`media.image_dir`](../core/config/media.md#image_dir) (which defaults to `images/` in Core's data directory). Normal runs skip games already processed by this source and reuse downloaded files. Use a force re-scrape, called **Replace existing** in Frontend, to process them again and download fresh images. When the thumbnail server cannot be reached, the scraper matches against the images already in that folder.
 
+### screenscraper
+
+The `screenscraper` scraper downloads game information and artwork from [ScreenScraper](https://www.screenscraper.fr), a community database that covers most systems. It adds descriptions, release year, developer, publisher, genre, player count, rating, age rating, and franchise, plus the artwork set in [`[scraper] media`](../core/config/media.md#scraper-media): box art, screenshots, title screens, and logos by default, with videos, manuals, and more available. It runs on every platform, only when you start it.
+
+Core matches each game by a ScreenScraper ID from an earlier scrape or a `gamelist.xml`, then by the file's checksums, name, and size, then by disc serial, then by title. On MiSTer it skips the checksums and matches by name and size. Files over 128 MB are matched without checksums too.
+
+ScreenScraper limits how many lookups each user can make per day. Without an account, Core looks up one game at a time. With a ScreenScraper account, Core uses the speed and daily allowance ScreenScraper gives that account. Add your login to [`auth.toml`](../core/config/service.md#auth-file):
+
+```toml
+["https://api.screenscraper.fr"]
+username = "your-screenscraper-username"
+password = "your-screenscraper-password"
+```
+
+When the day's allowance runs out, the scrape stops and says so. It resets at midnight in France. Games ScreenScraper doesn't know are not looked up again unless you force a re-scrape.
+
+### hasheous
+
+The `hasheous` scraper looks up games on [Hasheous](https://hasheous.org) by their checksums, and reads game information and artwork from [IGDB](https://www.igdb.com) through it. It adds descriptions, release year, developer, publisher, genre, themes, player count, ratings, age rating, and franchise, plus box art, screenshots, fan art, and logos as set in [`[scraper] media`](../core/config/media.md#scraper-media). It needs no account. It runs on every platform, only when you start it.
+
+On MiSTer, which doesn't compute checksums, and for games whose checksums Hasheous doesn't know, it searches IGDB by the exact title instead. A title shared by two different games on the same system is skipped.
+
+### retroachievements
+
+The `retroachievements` scraper downloads game information and artwork from [RetroAchievements](https://retroachievements.org). It adds release year, developer, publisher, and genre, marks hacks, homebrew, prototypes, demos, and unlicensed games, and downloads box art, title screens, and screenshots. When a game has an achievement set that works with your copy, it also stores the number of achievements and points, and tags the game `achievements:retroachievements`, so you can [launch a random game](../zapscript/launch.md#launchrandom) that has achievements:
+
+```zapscript
+**launch.random:snes?tags=achievements:retroachievements
+```
+
+It reads nothing about your own progress. It runs on every platform, only when you start it.
+
+It needs a RetroAchievements account. Add your username and web API key, found in your RetroAchievements account settings, to [`auth.toml`](../core/config/service.md#auth-file):
+
+```toml
+["https://retroachievements.org"]
+username = "your-retroachievements-username"
+password = "your-web-api-key"
+```
+
+Core matches each game by the same file hash RetroAchievements emulators use, then by exact title on the system. On MiSTer it skips hashing and matches by title, except for arcade sets. Some systems, such as Dreamcast, PC Engine CD, GameCube, and Nintendo DS, always match by title. A copy whose hash the achievement set doesn't list gets the game's information and artwork, but no achievement details.
+
+### arcadedb
+
+The `arcadedb` scraper downloads arcade game information and artwork for MAME sets from [ArcadeDB](https://adb.arcadeitalia.net), run by motoschifo, with game histories from [arcade-history.com](https://www.arcade-history.com). It adds the game's history as its description, plus release year, developer, genre, franchise, player count, controls and button count, vertical screen rotation, rating, languages, the parent set of a clone, and MAME's driver status. It needs no account. It runs on every platform, only when you start it.
+
+ZIP and 7z sets match by file name, and MiSTer `.mra` files by the set name inside them. Sets ArcadeDB doesn't know are not looked up again unless you force a re-scrape.
+
+ArcadeDB has screenshots, title screens, marquees, flyers, cabinet photos, and short gameplay videos, but no box art or logos. With the default [`[scraper] media`](../core/config/media.md#scraper-media) list it downloads screenshots and title screens. Add `marquee`, `flyer`, `cabinet`, or `video` to get the rest.
+
+### launchbox
+
+The `launchbox` scraper reads game information and artwork from the [LaunchBox Games Database](https://gamesdb.launchbox-app.com). It adds descriptions, release year, developer, publisher, genre, player count and co-op, age rating, community rating, and release type such as homebrew or early access, plus the artwork set in [`[scraper] media`](../core/config/media.md#scraper-media). LaunchBox has most kinds of artwork, including box art, logos, fan art, banners, flyers, and arcade marquees and cabinets. It needs no account. It runs on every platform, only when you start it.
+
+The database is a single download of about 110 MB, kept in Core's data folder and downloaded again only when it changes. On MiSTer it is deleted after each run to save space, so every run downloads it again.
+
+Games match only by exact title on the same system: the game's name, then one of its alternate names, then the file names LaunchBox lists. A game is skipped when none of these names exactly one LaunchBox game. Arcade games match by MAME set name, from a ZIP or 7z file name or the set inside a MiSTer `.mra`. When a game has artwork for several regions, Core prefers the region in the file name, then your [`media.default_regions`](../core/config/media.md#default_regions).
+
+### steamgriddb
+
+The `steamgriddb` scraper downloads posters, banners, fan art, and logos from [SteamGridDB](https://www.steamgriddb.com). It adds artwork only, no game information. It covers every system and runs on every platform, only when you start it.
+
+It needs a free SteamGridDB account. Create an API key on your SteamGridDB preferences page and add it to [`auth.toml`](../core/config/service.md#auth-file) as a password with no username:
+
+```toml
+["https://www.steamgriddb.com/api/v2"]
+password = "your-api-key"
+```
+
+Steam games match by their Steam app ID. Everything else matches by exact title, and when several games share the title, the game's `year` [tag](./tags.md) must pick one. Unless you set its own [`media`](../core/config/media.md#scraper-screenscraper-media) list, it downloads posters, banners, fan art, and logos rather than the general default. It skips images flagged as adult, humor, or epilepsy risks, and picks the highest-scoring image of each kind.
+
 ### gamedatabase
 
 The `gamedatabase` scraper fills in game information from a copy of [GameDataBase](https://github.com/PigSaint/GameDataBase), by [PigSaint](https://github.com/PigSaint), that ships inside Core. It needs no download and runs on every platform.
@@ -71,6 +142,10 @@ It adds genre, player count, controls, save type, add-on hardware, franchise, re
 Console games are matched by title, and arcade games by MAME set name. When a title had several regional releases, Core prefers the region in the game's filename, then your [`media.default_regions`](../core/config/media.md#default_regions). A title that matches more than one different game is skipped. It covers Nintendo systems from the NES to the Nintendo 64 and Game Boy Advance, Sega systems from the SG-1000 to the Saturn, the PC Engine and PC-FX, Neo Geo Pocket, LaserActive, and arcade.
 
 It runs on its own after a media database update and only fills in what a game is missing. Run it with force to write its values over what is stored, including values from other sources.
+
+### mame
+
+The `mame` scraper fills in arcade game details from MAME's own machine list, built into Core. It runs on every platform, on its own after a media database update that indexed arcade games. It adds the parent set of a clone, MAME's driver status (`good`, `imperfect`, or `preliminary`) as the `mamestatus` [tag](./tags.md), player count, controls, button count, and vertical screen rotation. ZIP and 7z sets match by file name, and MiSTer `.mra` files by the set name inside them. Sets MAME doesn't list are skipped.
 
 ### gamelist.xml
 
@@ -189,6 +264,14 @@ It runs on its own after a media database update that indexed arcade games and o
 
 The `pinup-popper` scraper is Windows only and appears when the [PinUP Popper launcher](../platforms/windows/launchers.md#pinup-popper) finds a Popper installation. It imports each table's year, manufacturer, player count, notes, genre, and wheel, playfield, backglass, and flyer images from Popper's own library. It runs on its own after a media database update for tables that have no metadata yet; run a force scrape to refresh tables that were already imported.
 
+### vps
+
+The `vps` scraper fills in pinball tables from the [Virtual Pinball Spreadsheet](https://virtualpinballspreadsheet.github.io) database. It adds release year, player count, manufacturer, designers, machine type such as electromechanical or solid state, board, and themes, and marks tables made for virtual pinball as homebrew. It downloads backglass and playfield images, stored as marquees and screenshots. It needs no account. It covers the `Pinball` [system](./systems.md) and runs on every platform, only when you start it.
+
+The database is a single download, kept in Core's data folder and downloaded again only when it changes. If the server can't be reached, Core uses the stored copy.
+
+Tables match by the name, manufacturer, and year in the file name, such as `Attack from Mars (Bally 1995) VPW 2.0.vpx`, or in a PinUP Popper game's name. A table without them matches by title together with its `year` and `developer` tags. A title alone never matches, because many tables share a name.
+
 ### playnite
 
 The `playnite` scraper is Windows only and appears when the [Playnite launcher](../platforms/windows/launchers.md#playnite) finds Playnite or its Zaparoo extension is connected. It imports each game's release year, developers, publishers, genres, description, and cover and background images from Playnite's own library. Playnite must be running. It runs on its own after a media database update for games that have no metadata yet; run a force scrape to refresh games that were already imported.
@@ -196,6 +279,14 @@ The `playnite` scraper is Windows only and appears when the [Playnite launcher](
 ### romm
 
 The `romm` scraper imports metadata and cover and screenshot images from a linked [RomM server](./media-servers.md#romm): release year, developers, publishers, genres, player count, rating, regions, languages, and description. It covers games indexed from the server, and your own copies of games the server also holds, matched by file name. It runs on every platform, on its own after a media database update, while a RomM server is set up.
+
+### kodi, jellyfin, and plex
+
+The `kodi`, `jellyfin`, and `plex` scrapers fill in movies, shows, episodes, songs, albums, and artists indexed from a [Plex or Jellyfin server](./media-servers.md) or from Kodi's library. They add descriptions, taglines, running time, release year, genres, age rating, audience and critic ratings, directors, writers, cast, studios, countries, and artists and albums for music. Video files also get their resolution, HDR format, audio channels, and audio and subtitle languages. Each item matches exactly, by the server's own ID.
+
+They run on their own after a media database update that read the server's library, and can be run by hand. They use the server and login set up for their launchers. A server that can't be reached is skipped with a note in the log.
+
+They download artwork too. Unless you set [`[scraper] media`](../core/config/media.md#scraper-media) or a list of their own, they get posters, fan art, logos, thumbnails, and box art, which covers movie and show posters, episode stills, and album covers.
 
 ## What scraping produces
 

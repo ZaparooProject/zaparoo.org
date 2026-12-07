@@ -238,7 +238,7 @@ Core v2.17.1 fixes problems found after v2.17.0. Install it the usual way for yo
 - RetroDECK and EmuDeck games with an uppercase letter anywhere in their path could not launch on Linux, Bazzite, ChimeraOS, and SteamOS. Launcher checks were handed a lowercased path, which never matched on a case-sensitive filesystem. See [RetroDECK](/docs/platforms/linux/launchers/#retrodeck) and [EmuDeck](/docs/platforms/linux/launchers/#emudeck).
 - The same bug stopped [AmigaVision](/docs/platforms/mister/launchers/#amigavision-amiga) launching on MiSTer when the Amiga folder lives on an ext4 drive rather than the SD card, and turned its listing files into launch targets that could only fail.
 - [`launch.title`](/docs/zapscript/launch/#launchtitle) and `@System/Title` could boot the first `.bin` track of a disc folder instead of its `.cue` or playlist. Wrong entries already cached are cleared on upgrade.
-- [`**control`](/docs/zapscript/utilities/#control) failed against native audio with `launcher not found: native-audio`, `**control:stop` left the track reported as playing, and after `launchers.refresh` or a MiSTer RBF rescan even `media.control` could not stop it.
+- [`**control`](/docs/zapscript/media/#control) failed against native audio with `launcher not found: native-audio`, `**control:stop` left the track reported as playing, and after `launchers.refresh` or a MiSTer RBF rescan even `media.control` could not stop it.
 
 ### MiSTer
 

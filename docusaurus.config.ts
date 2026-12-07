@@ -99,7 +99,7 @@ const config: Config = {
             );
           },
           remarkPlugins: [require("./plugins/reader-support-table")],
-          lastVersion: "2.24.0",
+          lastVersion: "2.25.0",
           includeCurrentVersion: true,
           versions: {
             current: {
@@ -109,7 +109,7 @@ const config: Config = {
               badge: true,
               noIndex: true,
             },
-            "2.24.0": {
+            "2.25.0": {
               label: "Stable",
               path: "/",
               banner: "none",
@@ -562,6 +562,27 @@ const config: Config = {
               /\]\(\.\/encryption\/?\)/g,
               "](./encryption.md)",
             );
+            // Upstream prose has bare {placeholders}, which MDX reads as
+            // expressions. Escape braces outside code blocks and code spans.
+            let inFence = false;
+            modified = modified
+              .split("\n")
+              .map((line) => {
+                if (/^\s*```/.test(line)) {
+                  inFence = !inFence;
+                  return line;
+                }
+                if (inFence) return line;
+                return line
+                  .split(/(`[^`]*`)/)
+                  .map((part) =>
+                    part.startsWith("`")
+                      ? part
+                      : part.replace(/(?<!\\)([{}])/g, "\\$1"),
+                  )
+                  .join("");
+              })
+              .join("\n");
           }
           return modified === content ? undefined : { content: modified };
         },
@@ -895,7 +916,7 @@ const config: Config = {
       {
         generateLLMsTxt: false,
         generateLLMsFullTxt: true,
-        docsDir: "versioned_docs/version-2.24.0",
+        docsDir: "versioned_docs/version-2.25.0",
         includeBlog: false,
         excludeImports: true,
         removeDuplicateHeadings: true,

@@ -34,6 +34,21 @@ ready_sound = "custom_ready.ogg"
 
 `scan_feedback` enables or disables playing a sound from the host device when a scan is successful or results in an error.
 
+### device
+
+| Key    | Type   | Default            |
+| ------ | ------ | ------------------ |
+| device | string | (system default)   |
+
+`device` picks the sound output for scan feedback sounds and [native audio playback](../../play/audio.md). Leave it unset to use the system default. Set it to `auto` to use the first USB sound card on Linux, or to part of a device's name, such as `h340`, to use the first device whose name contains it. Names are not case-sensitive.
+
+Core reads the setting each time it opens the sound output, so a speaker plugged in later is used for the next sound without a restart. If no device matches, or the device fails to open, Core plays through the system default and logs the names of the available devices.
+
+```toml
+[audio]
+device = "auto"
+```
+
 ### volume
 
 | Key    | Type              | Default |
@@ -294,7 +309,7 @@ Languages are checked in order. Common language codes: `en`, `es`, `fr`, `de`, `
 | --------- | ------ | -------- |
 | image_dir | string | `images` in Core's data folder |
 
-`image_dir` is the folder for images downloaded by the `libretro-thumbnails` [scraper](../../library/scraping.md#libretro-thumbnails) and for Core's generated thumbnail cache. Use an absolute path, since a relative one resolves against the folder holding the Core executable.
+`image_dir` is the folder for artwork downloaded by [scrapers](../../library/scraping.md) and for Core's generated thumbnail cache. Use an absolute path, since a relative one resolves against the folder holding the Core executable.
 
 ```toml
 [media]
@@ -319,11 +334,73 @@ thumb_cache_max_mb = 2048
 ## Scraper
 
 ```toml
+[scraper]
+media = ["boxart", "screenshot", "titleshot", "wheel"]
+max_image_size = 1280
+
 [scraper.gamelist_xml]
 custom_path = "/path/to/gamelists"
+
+[scraper.screenscraper]
+media = ["boxart", "screenshot", "video"]
+
+[scraper.hasheous]
+base_url = "https://hasheous.example.com"
 ```
 
-The `scraper` section configures metadata sources used by Core's [local scrapers](../../library/scraping.md).
+The `scraper` section configures Core's [scrapers](../../library/scraping.md).
+
+### media {#scraper-media}
+
+| Key   | Type            | Default |
+| ----- | --------------- | ------- |
+| media | list of strings | `["boxart", "screenshot", "titleshot", "wheel"]` |
+
+`media` lists the kinds of artwork and files the downloading scrapers fetch: [`screenscraper`](../../library/scraping.md#screenscraper), [`hasheous`](../../library/scraping.md#hasheous), [`retroachievements`](../../library/scraping.md#retroachievements), [`arcadedb`](../../library/scraping.md#arcadedb), [`launchbox`](../../library/scraping.md#launchbox), [`steamgriddb`](../../library/scraping.md#steamgriddb), [`vps`](../../library/scraping.md#vps), and the [`kodi`, `jellyfin`, and `plex`](../../library/scraping.md#kodi-jellyfin-and-plex) library scrapers. An empty list downloads nothing, so those scrapers only add information.
+
+| Value | What it downloads |
+| ----- | ----------------- |
+| `boxart` | Front box art |
+| `boxart3d` | 3D box art |
+| `boxartback` | Back of the box |
+| `boxartside` | Side of the box |
+| `screenshot` | In-game screenshot |
+| `titleshot` | Title screen |
+| `wheel` | Logo |
+| `marquee` | Arcade marquee |
+| `fanart` | Fan art or background |
+| `map` | Game map |
+| `physical` | Cartridge or disc |
+| `bezel` | Bezel overlay |
+| `mix` | Combined image of box, screen, and logo |
+| `video` | Video clip |
+| `manual` | PDF manual |
+| `flyer` | Advertising flyer |
+| `cabinet` | Arcade cabinet photo |
+| `poster` | Movie or show poster |
+| `banner` | Wide banner |
+| `clearart` | Transparent character or title art |
+| `thumbnail` | Episode still or artist photo |
+
+Each source only has some of these, as listed on the [scraping page](../../library/scraping.md#scrapers). Videos and manuals are large, so they are left out by default. When `media` is not set, some scrapers use their own default instead: `kodi`, `jellyfin`, and `plex` get `poster`, `fanart`, `wheel`, `thumbnail`, and `boxart`, `steamgriddb` gets `poster`, `banner`, `fanart`, and `wheel`, and `vps` gets `marquee` and `screenshot`.
+
+```toml
+[scraper]
+media = ["boxart", "screenshot", "titleshot", "wheel", "manual"]
+```
+
+### max_image_size
+
+| Key            | Type | Default |
+| -------------- | ---- | ------- |
+| max_image_size | int  | `1280`  |
+
+`max_image_size` caps the longest side, in pixels, of images downloaded by the scrapers listed under [`media`](#scraper-media). Larger images are scaled down. It takes `64` to `4096`; a value outside that range uses the default.
+
+```toml
+[scraper]
+max_image_size = 800
+```
 
 ### custom_path {#scraper-gamelist-xml-custom-path}
 
@@ -336,3 +413,29 @@ The `scraper` section configures metadata sources used by Core's [local scrapers
 Use the exact [system ID](../../library/systems.md) for each subdirectory. Game paths in a custom gamelist resolve against the system's first ROM root, while artwork and other asset paths resolve against that system's custom bundle directory.
 
 See [custom gamelist bundles](../../library/scraping.md#custom-gamelist-bundles) for the directory layout, source precedence, and artwork fallback behavior.
+
+### media {#scraper-screenscraper-media}
+
+| Key   | Type            | Default |
+| ----- | --------------- | ------- |
+| media | list of strings | [`[scraper] media`](#scraper-media) |
+
+Under `[scraper.screenscraper]`, `[scraper.hasheous]`, `[scraper.retroachievements]`, `[scraper.arcadedb]`, `[scraper.launchbox]`, `[scraper.steamgriddb]`, `[scraper.vps]`, `[scraper.kodi]`, `[scraper.jellyfin]`, or `[scraper.plex]`, `media` replaces the [`[scraper] media`](#scraper-media) list for that scraper only.
+
+```toml
+[scraper.screenscraper]
+media = ["boxart", "screenshot", "video"]
+```
+
+### base_url {#scraper-base-url}
+
+| Key      | Type   | Default |
+| -------- | ------ | ------- |
+| base_url | string | The public server |
+
+Under `[scraper.screenscraper]`, `[scraper.hasheous]`, `[scraper.retroachievements]`, `[scraper.arcadedb]`, `[scraper.launchbox]`, `[scraper.steamgriddb]`, or `[scraper.vps]`, `base_url` sends that scraper's requests to another server, such as a self-hosted Hasheous instance. `[scraper.retroachievements]`, `[scraper.launchbox]`, `[scraper.steamgriddb]`, and `[scraper.vps]` also take `images_url` for their image downloads. `retroachievements` and `steamgriddb` look up their login in [`auth.toml`](./service.md#auth-file) under the `base_url` address. Both must be `http` or `https` addresses.
+
+```toml
+[scraper.hasheous]
+base_url = "https://hasheous.example.com"
+```
