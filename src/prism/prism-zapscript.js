@@ -13,6 +13,10 @@ const SEGMENT_START = /((?:^|\|\|)[ \t]*)/.source;
 // JSON object content without nested braces: plain characters or strings.
 const JSON_BODY = /[^{}"]|"(?:[^"\\]|\\.)*"/.source;
 
+// One token memory value: a quoted string, a list, or a bare word.
+const MEMORY_VALUE = /"(?:[^"^\r\n]|\^.)*"|'(?:[^'^\r\n]|\^.)*'|\[(?:"(?:[^"^\r\n]|\^.)*"|'(?:[^'^\r\n]|\^.)*'|[^\]"'\r\n])*\]|[^\s|$]*/.source;
+const MEMORY_PAIR = `\\$[a-z]\\w*=(?:${MEMORY_VALUE})`;
+
 export default function defineZapScript(Prism) {
   const escape = { pattern: /\^./ };
 
@@ -31,8 +35,26 @@ export default function defineZapScript(Prism) {
           lookbehind: true,
         },
         'expression-variable': /\b[a-z_]\w*\b/i,
-        operator: /==|!=|<=|>=|&&|\|\||[!<>+\-*/%]|\b(?:and|or|not|in|matches|contains|startsWith|endsWith)\b/,
+        operator: /\?\?|==|!=|<=|>=|&&|\|\||[!<>+\-*/%?:]|\b(?:and|or|not|in|matches|contains|startsWith|endsWith)\b/,
         punctuation: /[.,()[\]]/,
+      },
+    },
+
+    // Token memory, the last segment of a script: $plays=0 $owner="Callan B"
+    memory: {
+      pattern: new RegExp(`${SEGMENT_START}${MEMORY_PAIR}(?:[ \\t]*${MEMORY_PAIR})*`, 'mi'),
+      lookbehind: true,
+      greedy: true,
+      inside: {
+        string: {
+          pattern: /"(?:[^"^]|\^.)*"|'(?:[^'^]|\^.)*'/,
+          greedy: true,
+          inside: { escape },
+        },
+        'memory-key': /\$[a-z]\w*/i,
+        boolean: /\b(?:true|false)\b/,
+        number: /-?\b\d+(?:\.\d+)?\b/,
+        'arg-punctuation': /[=,[\]]/,
       },
     },
 
@@ -89,7 +111,7 @@ export default function defineZapScript(Prism) {
 
     // URLs, including custom schemes such as steam:// and moonlight://
     url: {
-      pattern: /\b[a-z][a-z0-9+.-]*:\/\/[^\s?|,^]+/i,
+      pattern: /\b[a-z][a-z0-9+.-]*:\/\/[^\s?|,^[]+/i,
       greedy: true,
     },
 
@@ -125,9 +147,9 @@ export default function defineZapScript(Prism) {
       },
     },
 
-    // Advanced arguments: ?key=value&key=value
+    // Advanced arguments: ?key=value&key=value, or a bare flag like ?credits
     'advanced-arg': {
-      pattern: /[?&][a-z_]\w*=(?:[^&|^\r\n]|\^.)*/i,
+      pattern: /[?&][a-z_]\w*(?:=(?:[^&|^\r\n]|\^.)*)?/i,
       inside: {
         'arg-name': {
           pattern: /(^[?&])[^=]+/,

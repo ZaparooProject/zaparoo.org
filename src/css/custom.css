@@ -761,7 +761,8 @@ main header > a[href="/blog/tags/"] {
 }
 
 .language-zapscript .token.title-prefix,
-.language-zapscript .token.trait-name {
+.language-zapscript .token.trait-name,
+.language-zapscript .token.memory-key {
     color: #8b3a00;
     font-weight: bold;
 }
@@ -835,6 +836,7 @@ main header > a[href="/blog/tags/"] {
 
 [data-theme="dark"] .language-zapscript .token.title-prefix,
 [data-theme="dark"] .language-zapscript .token.trait-name,
+[data-theme="dark"] .language-zapscript .token.memory-key,
 [data-theme="dark"] .language-zapscript .token.escape,
 [data-theme="dark"] .language-zapscript .token.expression-delimiter {
     color: #ffb86c;
