@@ -1,0 +1,101 @@
+---
+slug: app-v2.2.0
+title: "Zaparoo App v2.2.0: Bluetooth and Local Media"
+description: "Zaparoo App v2.2.0 connects to Zaparoo Core over Bluetooth with no shared Wi-Fi, plays audio, video and image tokens on the phone itself, and brings the reader changes from the v2.1.0 update: scan errors on the button, a full-screen camera, and shake from any screen."
+tags: [software, app]
+authors: [wizzo]
+---
+
+Zaparoo App v2.2.0 is out on the App Store and Google Play. The App can now reach your Zaparoo device over Bluetooth when they're not on the same Wi-Fi, and it can play audio, video, and image tokens on the phone itself.
+
+A couple of smaller updates went out since the [v2.0.2 post](/blog/app-v2.0.2) without a post of their own, so this one rounds those up too, including a lot of changes to how scanning with the phone feels.
+
+{/* truncate */}
+
+**The highlights:**
+
+- **[Bluetooth](#connect-over-bluetooth)**: connect to Core with no shared Wi-Fi network
+- **[Local media](#play-media-on-your-phone)**: play your own audio, video, and image files in the App
+- **[Scanning with the phone](#scanning-with-the-phone)**: errors on the scan button, a full-screen camera, and shake from any screen
+- **[Library and decks](#library-and-decks)**: pick a disc, see who made a saved deck, and hold down remote buttons
+
+## Download
+
+<div className="margin-bottom--md">
+  <Button
+    icon={<FAIcon icon="fa-brands fa-apple" />}
+    label="App Store"
+    link="https://apps.apple.com/us/app/zaparoo/id6480331015"
+    variant="primary"
+  />{" "}
+  <Button
+    icon={<FAIcon icon="fa-brands fa-google-play" />}
+    label="Google Play"
+    link="https://play.google.com/store/apps/details?id=dev.wizzo.tapto"
+    variant="primary"
+  />{" "}
+  <Button
+    icon={<FAIcon icon="fa-brands fa-github" />}
+    label="GitHub"
+    link="https://github.com/ZaparooProject/zaparoo-app/"
+    variant="primary"
+  />
+</div>
+
+## Connect over Bluetooth
+
+Until now the App and your Zaparoo device had to be on the same network. [Core v2.23.0](/blog/core-v2.23.0) started advertising itself over Bluetooth, and v2.2.0 is the App side of that.
+
+Open **Settings > Change device** and nearby devices show up in the same list as the ones on your network. Select one, tap **Pair** if your phone asks, and enter the PIN from Core the same way you would on Wi-Fi. After that you don't have to think about it. The App uses Wi-Fi whenever it can reach the device and drops to Bluetooth when it can't, and the device's details show which one it's on.
+
+It needs Core v2.23.0 or newer on a Linux-based platform or Windows, with a Bluetooth adapter. I've tested it with a MiSTer, a Batocera Pi 5, and a Windows 11 PC. The [Bluetooth setup steps](/docs/app/#bluetooth) cover the rest.
+
+## Play media on your phone
+
+The App can now play audio, video, and image files stored on the phone, instead of sending them to Core. That means a card can play a song, an audiobook chapter, or a bedtime story right on the phone or tablet, with no Zaparoo device needed. If you've used Yoto, it's the same idea: tap a card on the phone and the story plays, with your own audio files on cards you write in the App.
+
+To set it up, add folders under **Settings > Local media**. On iPhone and iPad the App also has its own **Zaparoo** folder in the Files app. Find a file in the Library, write it to a card, and tapping the card on the phone plays it. Tapping cards on the phone needs [Pro](/docs/app/#zaparoo-app-pro).
+
+- **Your files are in the Library.** They show under **Audio**, **Video**, and **Image**, marked **On this device**, with a **Play** button. Writing one to a tag works like any other title, and the Library lists them even with no Core connected.
+- **Choose where media plays.** **Play media on** defaults to **Connected device**, which sends media to Core as before, but when no Core is connected the App plays the files it has. Set it to **This app** to play media on the phone whenever the App has the file.
+- **Choose per token.** Add `#app` or `#device` to a token to send that one token to the App or to Core, whatever the setting says.
+
+Audio keeps playing in the background, with controls on the lock screen. The [local media docs](/docs/app/#local-media) explain which tokens can play in the App.
+
+This is a first version, and I'd like it to grow into something that works well for a family: easy for a parent to set up, and simple enough for a kid to use on their own. If you try it that way, tell me what got in the way and what you'd want next.
+
+## Scanning with the phone
+
+Most of this came in v2.1.0. The aim was to make the phone feel more like a real reader: fewer pop-ups, more feedback where you're already looking.
+
+- **Errors show on the scan button.** A failed read or launch turns **Tap a tag** into **Retry** with the reason inside it. No more pop-ups to miss.
+- **Map it.** A tag or code Core has nothing set up for says **Not set up yet**, and **Map it** opens a new [mapping](/docs/library/mappings/) for it on the spot.
+- **A new camera.** **Scan a code** opens a full-screen camera that shows what it found. Turn on **Continuous camera** under **Settings > Readers** to launch one code after another until you press **Done**.
+- **Shake from any screen.** Shake to launch works wherever you are in the App and shows a sheet with what it's launching. With **Random media** and no system picked, it picks from all of them.
+- **Two buzzes.** The phone buzzes when a tag is read and again when the game starts. On iPhone, the scan sheet stays open until the game launches.
+- **A guide for new Pro owners**, including where to hold a tag on your phone.
+- **Tap a tag is always the top button** on the Zap page, and a **Last scanned** widget can be added to show a tag's ID.
+
+v2.1.0 also started sending anonymous counts of how often the Pro screen is opened and how often that leads to a purchase. They contain nothing about you, your account, or your device, and you can turn them off under **Settings > Advanced > Share anonymous usage counts**. The [privacy policy](/privacy/#anonymous-usage-counts) has the details.
+
+## Library and decks
+
+- **Pick a disc.** A game on more than one disc has a **Discs** section in its details for choosing which disc to play. Needs Core v2.20.0 or newer, and on Core v2.22.0 or newer the game shows its folder's artwork.
+- **Saved decks** you saved from someone else on [Zaparoo Online](/docs/online/) are marked as saved, with who made them and a **View original** button. Needs Core v2.22.0 or newer.
+- **Hold remote buttons.** Buttons on the **Controls** remote can be held down, several at once. Needs Core v2.17.0 or newer.
+- **Backup status.** Zaparoo Online settings show whether your cloud backups are protected and the last backup that failed or was skipped, when your device reports it.
+
+## Fixes
+
+- The ZapScript builder no longer writes cards that fail to launch when a launcher is typed after the game's path. Opening a broken card in the builder repairs it.
+- Random launch steps with more than one system now work.
+- The ZapScript builder keeps a game's tags when its name has a question mark, and no longer drops non-English developer and publisher tags.
+- Extra time steps in the builder ask for the authorizing profile and warn when they aren't the only step.
+- Fixed a crash in the Library after reconnecting, an error when deleting inbox messages, and deck items that failed without saying so.
+- The Now Playing card no longer collapses while Core updates its media database, playlist controls go away when a playlist ends, and **Back to top** works in long lists.
+
+---
+
+As always, feedback and bug reports are welcome on [Discord](https://zaparoo.org/discord) or [GitHub](https://github.com/ZaparooProject/zaparoo-app/).
+
+<SponsorCallout variant="combined" />

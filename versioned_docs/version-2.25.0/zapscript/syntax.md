@@ -166,6 +166,8 @@ Core currently understands two traits, which override the [scan mode](../core/co
 
 A playlist keeps the mode of the token that started it for every track. A trait Core does not recognize is ignored, so a misspelled `#taap` is silently not an override.
 
+The [Zaparoo App](../app/index.md#local-media) reads two more traits, `#app` and `#device`, which choose whether a media token plays in the app or on Core.
+
 ## When condition
 
 All commands support an advanced argument called `when` which allows for basic conditional control of running a command. See the [Expressions](#expressions) section for how to use this.
