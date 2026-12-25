@@ -94,6 +94,28 @@ file_exts = [".sfc", ".smc"]
 
 Both `system` and `media_dirs` are required for an entry like this. Clients that browse folders, such as [Zaparoo Frontend](../frontend/index.mdx), can open these folders even when they sit outside the normal scan roots.
 
+## Use a different core
+
+To use a core or emulator core that your platform's launcher doesn't load by default, copy that launcher and change only the file it loads. `base` is the ID of the launcher to copy, and `load_path` is your file:
+
+```toml
+[[launchers.custom]]
+id = "N64Turbo"
+base = "Nintendo64"
+load_path = "_Other/N64_Turbo"
+```
+
+The new launcher takes its system and launch behavior from `base`. Pick it per game from Frontend's **Change launcher** menu, per token with `?launcher=N64Turbo`, or for a whole system with [`systems.default`](../core/config/launchers.md#systemsdefault) or [`launchers.preference`](../core/config/launchers.md#preference). It is never chosen on its own, and it does not index any files.
+
+An entry with `base` can only set `id`, `base`, `load_path`, and `groups`. What `load_path` means depends on the platform:
+
+| Platform | `load_path` |
+| --- | --- |
+| [MiSTer](../platforms/mister/launchers.md#use-your-own-core-for-some-games) | Core path under `/media/fat`, without `.rbf` or a date suffix |
+| Platforms with built-in RetroArch launchers | Core file name in the RetroArch cores folder, such as `snes9x_libretro.so` |
+
+Launchers that don't load a core, such as standalone emulators, can't be used as a `base`. Core logs a warning and skips the entry.
+
 ## Advanced options
 
 ### kind and backend

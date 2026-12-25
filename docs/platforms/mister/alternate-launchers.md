@@ -182,6 +182,10 @@ Robert Piep's experimental overclock cores.
 | `80MHzNintendo64` | Nintendo 64 |
 | `2XPSX` | PlayStation |
 
+`94MHzNintendo64` runs Nintendo 64 games on the unofficial 94MHz turbo core. Update All does not install it: put the core file, such as `N64_94MHz_20260112.rbf`, in `/media/fat/_Other`.
+
+To use another core build that isn't listed, [add a launcher for it](./launchers.md#use-your-own-core-for-some-games).
+
 ## DualRAM
 
 Dual-SDRAM cores from [TheJesusFish/Dual-Ram-Console-Cores](https://github.com/TheJesusFish/Dual-Ram-Console-Cores).
