@@ -484,6 +484,6 @@ load_path = "_Custom/NeoGeo_OC"
 
 `base` is any launcher on this page or [Alternate Launchers](./alternate-launchers.md) that loads a game into a core. The Arcade, Amiga, ScummVM, and video player launchers can't be used. Basing it on a variant such as `LLAPINeoGeo` keeps that variant's settings.
 
-`load_path` is the core's path under `/media/fat`, without `.rbf` and without any date suffix. Put the core directly in a top-level folder whose name starts with `_`, such as `_Custom`; Core does not search subfolders of it.
+`load_path` is the core's path under `/media/fat`, without `.rbf` and without any date suffix. Put the core directly in a top-level folder whose name starts with `_`, such as `_Custom`; Core does not search subfolders of it. Games launched from an `.mgl` or `.mra` file still load the core that file names.
 
 [Reload Core](../../core/cli.md#reload-core) after adding the file. The launcher then appears in Frontend's **Change launcher** menu for that system's games, and you can pick it per game or with `?launcher=NeoGeoOC` in ZapScript.
