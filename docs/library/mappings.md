@@ -64,10 +64,10 @@ The `match_pattern` value controls how the selected token field is matched.
 | Pattern format | Behavior | Example |
 | --- | --- | --- |
 | Plain text | Exact match. For `id` matches, Core normalizes both values by trimming outer whitespace, converting to lowercase, and removing colons. | `044ed8daed7281` |
-| Contains `*` | Partial match. Core removes the `*` characters and checks whether the remaining text appears anywhere in the field. | `978*` matches any ID containing `978`. |
+| Contains `*` | Wildcard match. `*` stands for any text, or none. | `978*` matches an ID that starts with `978`, `*978` one that ends with it, and `*978*` one that contains it. |
 | Wrapped in `/` | Regular expression. Core removes the surrounding slashes before compiling the expression. | `/^GAME-\d{4}$/` |
 
-For `value` and `data` matches, exact and partial matching use the text exactly as stored. Regex patterns are not normalized.
+For `value` and `data` matches, exact and wildcard matching use the text exactly as stored. Regex patterns are not normalized.
 
 ## Examples
 
@@ -91,7 +91,7 @@ match_pattern = '978*'
 zapscript = '**launch.random:all'
 ```
 
-Because `*` creates a partial match, this matches any barcode ID containing `978`.
+This matches any barcode that starts with `978`, a prefix used on books.
 
 ### Match stored token text
 

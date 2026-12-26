@@ -93,6 +93,7 @@ Each reader's page has setup steps and troubleshooting. See [readers](../../read
 | LaunchBox / Big Box | 100+ | Both interfaces use the same required plugin |
 | RetroBat | 80+ | Auto-detected, requires running with web API enabled |
 | Playnite | 80+ | Auto-detected, requires the Zaparoo extension |
+| Gentleman | Any set up in Gentleman | Requires its API to be enabled |
 | RetroArch | 90+ | Auto-detected, uses installed cores |
 | Standalone emulators | 60+ emulators | Auto-detected, scans `index_root` folders |
 | Flashpoint | PC | Manual token creation |

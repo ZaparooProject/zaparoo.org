@@ -21,7 +21,7 @@ Linking saves the server's token to the [auth file](../core/config/service.md#au
 
 ## Plex
 
-The Plex launchers run on Windows, Linux, SteamOS, Bazzite, ChimeraOS, LibreELEC, Batocera, Knulli, ROCKNIX, and AmberELEC. Media plays on a Plex player, not on the Core device itself.
+The Plex launchers run on every Core platform. Media plays on a Plex player, not on the Core device itself.
 
 To link, leave **Server address** blank to use the only server on your Plex account, or enter one. Select **Link Plex**, then enter the code it shows at [plex.tv/link](https://plex.tv/link).
 
@@ -38,7 +38,7 @@ Core looks for players the server and your Plex account know, and Cast devices o
 
 ## Jellyfin
 
-The Jellyfin launchers run on the same platforms as Plex. Media plays on a Jellyfin app, not on the Core device itself.
+The Jellyfin launchers run on every Core platform too. Media plays on a Jellyfin app, not on the Core device itself.
 
 To link:
 
@@ -93,6 +93,8 @@ launcher = "RomM"
 server_url = "http://192.168.1.10:8080"
 ```
 
-The first time a RomM game launches, Core downloads it into that system's game folder, then launches it with the system's normal launcher. Later launches use the downloaded file. Games made of several files are extracted into a folder named after the game. Core checks for free space before downloading.
+The first time a RomM game launches, Core downloads it into that system's game folder, then launches it with the system's normal launcher. Later launches use the downloaded file. Games made of several files are extracted into a folder named after the game, and so are zipped games on platforms that can't open them zipped. Core checks for free space before downloading.
+
+Scanning another token, or lifting the card in [hold mode](../core/config/readers.md#scan-mode), stops a download. Launch the game again and it carries on from where it stopped, as long as the file on the server hasn't changed. Unfinished downloads are deleted after 7 days.
 
 While a RomM server is set, the [`romm` scraper](./scraping.md#romm) runs after each media database update and fills in details and artwork from RomM.

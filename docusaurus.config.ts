@@ -99,7 +99,7 @@ const config: Config = {
             );
           },
           remarkPlugins: [require("./plugins/reader-support-table")],
-          lastVersion: "2.25.0",
+          lastVersion: "2.26.0",
           includeCurrentVersion: true,
           versions: {
             current: {
@@ -109,7 +109,7 @@ const config: Config = {
               badge: true,
               noIndex: true,
             },
-            "2.25.0": {
+            "2.26.0": {
               label: "Stable",
               path: "/",
               banner: "none",
@@ -916,7 +916,7 @@ const config: Config = {
       {
         generateLLMsTxt: false,
         generateLLMsFullTxt: true,
-        docsDir: "versioned_docs/version-2.25.0",
+        docsDir: "versioned_docs/version-2.26.0",
         includeBlog: false,
         excludeImports: true,
         removeDuplicateHeadings: true,

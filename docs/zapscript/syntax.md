@@ -253,6 +253,10 @@ Expressions have access to a set of environment variables:
   - `launcher_id`: ID of the launcher launching the media.
   - `system_id`: ID of the media's system.
   - `path`: path to the media file.
+- `client`: object with information about the client that connected or disconnected. Only available in the [client hooks](../automation/hooks.md#client-hooks).
+  - `name`: name the client gave itself.
+  - `version`: version the client gave itself.
+  - `local`: `true` if the client is on the same device as Core.
 - `hook`: object with information about the current [hook](../automation/hooks.md), when a script is running from a hook.
   - `name`: name of the current hook, such as `on_scan`, `on_boot`, or `on_ready`.
   - `first_boot_start`: `true` if this Core start is the first service start for the current OS boot.

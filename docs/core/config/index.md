@@ -329,6 +329,10 @@ sync = false
 enabled = true
 daily = "2h"
 session = "45m"
+launches = 5
+bank = true
+bank_deposit = "30m"
+bank_max = "5h"
 session_reset = "20m"
 warnings = ["10m", "5m", "2m", "1m"]
 

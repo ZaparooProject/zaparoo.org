@@ -84,6 +84,22 @@ If Core cannot detect boot state, `on_boot` is skipped and a warning is logged.
 on_ready = "**execute:/media/fat/zaparoo/scripts/on-ready.sh"
 ```
 
+### on_client_connect
+
+| Key               | Type   | Default |
+| ----------------- | ------ | ------- |
+| on_client_connect | string |         |
+
+`on_client_connect` is a [hook](../../automation/hooks.md#client-hooks) that runs when a client, such as the Zaparoo App, connects to Core.
+
+### on_client_disconnect
+
+| Key                  | Type   | Default |
+| -------------------- | ------ | ------- |
+| on_client_disconnect | string |         |
+
+`on_client_disconnect` is a [hook](../../automation/hooks.md#client-hooks) that runs when a connected client goes away.
+
 ### api_listen
 
 | Key        | Type   | Default     |

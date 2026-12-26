@@ -54,11 +54,11 @@ The profile command must come before the launch command. See the [`profile` ZapS
 
 ## Profile playtime limits
 
-Each profile can override the global enabled state, daily limit, and session limit. In the profile editor:
+Each profile can override the global enabled state, daily limit, and session limit. The terminal UI's profile editor also has the [launch limit](./play-controls.md#launch-limit) and [time bank](./play-controls.md#time-bank). In the profile editor:
 
 - **Inherit** uses the corresponding global [playtime setting](./play-controls.md#playtime-limits).
 - **Enabled** or **Disabled** overrides whether limits apply to that profile.
-- An empty daily or session limit inherits the global value.
+- An empty limit or bank setting inherits the global value.
 - `0` explicitly gives the profile no limit for that field.
 
 Warning intervals and the session reset period remain global settings.

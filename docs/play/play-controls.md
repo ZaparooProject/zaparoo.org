@@ -17,7 +17,7 @@ Open the [Zaparoo App](../app/index.md) or [Web UI](../app/web.md), then go to *
 From there you can configure:
 
 - **Launch guard**: stage disruptive scans instead of launching them immediately.
-- **Playtime limits**: set daily and per-session play limits.
+- **Playtime limits**: set daily and per-session play limits. The [launch limit](#launch-limit) and [time bank](#time-bank) are set in the config file or, for one person, in their [profile](./profiles.md#profile-playtime-limits).
 
 Changes made through the App apply without restarting Core.
 
@@ -49,7 +49,7 @@ Setting `require_confirm = true` disables re-tap confirmation. The staged token 
 
 ## Playtime limits
 
-Playtime limits track how long games are played and can enforce a daily limit, a per-session limit, or both. Core sends warnings before time runs out, stops active media when a limit is reached, and blocks new launches until the limit resets. [Device profiles](./profiles.md#profile-playtime-limits) can give each person separate limit overrides and usage totals.
+Playtime limits track how long games are played. You can set a daily limit, a per-session limit, a [launch limit](#launch-limit), and a [time bank](#time-bank), alone or together. Core sends warnings before time runs out, stops active media when a limit is reached, and blocks new launches until the limit resets. [Device profiles](./profiles.md#profile-playtime-limits) can give each person separate limit overrides and usage totals.
 
 ### Sessions
 
@@ -86,21 +86,59 @@ Daily limits reset at midnight in the local timezone. The total includes all ses
 
 If less than 1 minute remains, the launch is blocked entirely.
 
-### Extend a session
+### Launch limit
 
-An administrator can give extra time to the session currently being limited without stopping the game or changing any limit. Write a card with the [`playtime.extend`](../zapscript/profiles.md#playtimeextend) command, authorized by an administrator profile's switch ID:
+A launch limit sets how many games can be started each day, however long each one lasts. Once they're used up, new launches are blocked until midnight.
+
+```toml
+[playtime.limits]
+enabled = true
+launches = 3
+```
+
+Restarting the same game straight after itself doesn't use another launch, and neither does a launch that fails or background music.
+
+### Time bank
+
+A time bank is a balance of play time that carries over between days. Playing takes time off it, and what isn't used today is still there tomorrow. When it runs out, the game stops, and new launches are blocked until more time is added.
+
+Time goes in through a daily deposit, [extension cards](#extend-a-session), or both. This bank gets 30 minutes a day and holds up to 5 hours:
+
+```toml
+[playtime.limits]
+enabled = true
+bank = true
+bank_deposit = "30m"
+bank_max = "5h"
+```
+
+Leave out `bank_deposit` and the bank starts empty and only fills from cards, so play time can be handed out as a reward.
+
+Each [profile](./profiles.md#profile-playtime-limits) has its own bank. The shared profile's bank covers all play on the device.
+
+### Extend playtime {#extend-a-session}
+
+An administrator can give someone extra time without stopping the game or changing any limit. Write a card with the [`playtime.extend`](../zapscript/profiles.md#playtimeextend) command, authorized by an administrator profile's switch ID:
 
 ```zapscript
 **playtime.extend:15m?profile=<admin-switch-id>
 ```
 
-`today` in place of a duration waives the session limit until the next local midnight:
+The time is added to every limit that is set: the current session, today's daily limit, and the time bank. Time in the bank stays there until it's played.
+
+Add `launches` to give extra launches for today, with or without extra time:
+
+```zapscript
+**playtime.extend?launches=2&profile=<admin-switch-id>
+```
+
+`today` in place of a duration lifts the session limit, launch limit, and time bank until the next local midnight. The daily limit still applies:
 
 ```zapscript
 **playtime.extend:today?profile=<admin-switch-id>
 ```
 
-The card grants time to whoever is being limited when it is scanned, never to a chosen person, and the daily limit stays the hard ceiling either way. Core only accepts the command from a physical reader, on a token that carries nothing else, and only when the switch ID belongs to an [administrator profile](./profiles.md). A single grant is between 1 minute and 24 hours, and a session can accumulate up to 24 hours. Grants survive a Core restart and are cleared when the session resets.
+The card grants time to whoever is being limited when it is scanned, never to a chosen person. A card that would change nothing fails, such as one that adds launches when no launch limit is set. Core only accepts the command from a physical reader, on a token that carries nothing else, and only when the switch ID belongs to an [administrator profile](./profiles.md). A single grant is between 1 minute and 24 hours, and a session can accumulate up to 24 hours. Grants survive a Core restart. Extra session time is cleared when the session resets, and extra daily time and launches at midnight.
 
 Admin clients can make the same grant through the [`playtime.extend`](../core/api/methods.md#playtimeextend) API method.
 
@@ -135,7 +173,7 @@ The [launch guard](../core/config/readers.md#launch-guard-config) and [playtime]
 
 - [`confirm`](../core/api/methods.md#confirm) launches the currently staged token and bypasses launch guard delay.
 - [`settings.playtime.limits.update`](../core/api/methods.md#settingsplaytimelimitsupdate) changes playtime limits at runtime.
-- [`playtime.extend`](../core/api/methods.md#playtimeextend) grants extra time to the current session, and [`playtime.extended`](../core/api/notifications.md#playtimeextended) reports a grant.
+- [`playtime.extend`](../core/api/methods.md#playtimeextend) grants extra time or launches, and [`playtime.extended`](../core/api/notifications.md#playtimeextended) reports a grant.
 - [`tokens.staged`](../core/api/notifications.md#tokensstaged) reports a staged token.
 - [`tokens.staged.ready`](../core/api/notifications.md#tokensstagedready) reports that re-tap confirmation is ready.
 

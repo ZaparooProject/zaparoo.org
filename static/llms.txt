@@ -110,7 +110,7 @@ Important notes:
 - [Playlists and Decks](https://zaparoo.org/docs/play/playlists/): Play folders, playlist files, and decks from one token, with pickers, advance-on-rescan, automatic advance when media ends, timed and idle rotation, and per-profile playlist memory.
 - [Arcade Cards](https://zaparoo.org/docs/play/arcade-cards/): Keep emulated arcade player cards, such as Initial D and Mario Kart Arcade GP save cards, on Zaparoo NFC cards.
 - [Audio](https://zaparoo.org/docs/play/audio/): Play music files, chiptunes, MIDI, and internet radio through Core's native audio launcher, including a background slot for music.
-- [Play Controls](https://zaparoo.org/docs/play/play-controls/): Launch guard confirmation and daily or session playtime limits.
+- [Play Controls](https://zaparoo.org/docs/play/play-controls/): Launch guard confirmation, daily and session playtime limits, daily launch limits, and a time bank.
 - [Device Profiles](https://zaparoo.org/docs/play/profiles/): Give each person separate playtime limits, kiosk mode, and profile cards, with separate saves and save states on MiSTer.
 
 ## Library and Launching
@@ -120,14 +120,14 @@ Important notes:
 - [Mappings](https://zaparoo.org/docs/library/mappings/): Map token IDs to specific games or scripts.
 - [Tags](https://zaparoo.org/docs/library/tags/): Media metadata tags from filenames and scrapers, the fixed tag vocabulary, and user tags like favorites and play later.
 - [Launchers](https://zaparoo.org/docs/library/launchers/): How Core resolves and launches games from token scans, including launcher defaults and launcher controls.
-- [Custom Launchers](https://zaparoo.org/docs/library/custom-launchers/): Write TOML custom launchers for unsupported emulators, apps, and scripts.
+- [Custom Launchers](https://zaparoo.org/docs/library/custom-launchers/): Write TOML custom launchers for unsupported emulators, apps, and scripts, or copy a built-in MiSTer or RetroArch launcher to load a different core.
 - [Media Servers](https://zaparoo.org/docs/library/media-servers/): Link Core to Plex, Jellyfin, or RomM so cards play movies, shows, and music on a TV app, or download and launch games from RomM.
 - [Systems](https://zaparoo.org/docs/library/systems/): Supported game systems and how Core identifies them.
 
 ## Automation
 
 - [Automation Overview](https://zaparoo.org/docs/automation/): Connect Zaparoo Core to scripts, Home Assistant, MQTT, and LED marquees.
-- [Hooks](https://zaparoo.org/docs/automation/hooks/): Run ZapScript from scan, launch, exit, and service startup Core hook points.
+- [Hooks](https://zaparoo.org/docs/automation/hooks/): Run ZapScript from scan, launch, exit, service startup, and client connection Core hook points.
 - [Publishers](https://zaparoo.org/docs/automation/publishers/): Send scan and media events to MQTT brokers and PixelCade LED displays.
 
 ## ZapScript

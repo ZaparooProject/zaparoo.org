@@ -209,6 +209,20 @@ launcher = "Playnite"
 install_dir = "D:\\Playnite"  # Optional custom install directory
 ```
 
+## Gentleman
+
+Launches games and apps from [Gentleman](https://github.com/Anime0t4ku/Gentleman), and closes them through it too.
+
+Enable the API in Gentleman's settings, and keep Gentleman running when you launch a game or [update the media database](../../library/scraping.md#updating-the-media-database). Games are filed under the system set on their Gentleman launcher, and applications go under `PC`.
+
+Core looks for Gentleman at `http://127.0.0.1:8755`. If it uses another address, set `server_url`. With it set, games already indexed are kept when Gentleman isn't running during an update.
+
+```toml title="config.toml"
+[[launchers.default]]
+launcher = "Gentleman"
+server_url = "http://127.0.0.1:9000"
+```
+
 ## RetroArch
 
 Core registers RetroArch launchers for supported systems when it finds RetroArch, using the same search as [standalone emulators](#standalone-emulators), or the Steam version of RetroArch. Use RetroArch to install the cores for the systems you want to launch. A launcher whose core file is missing from RetroArch's `cores` folder is reported as unavailable.

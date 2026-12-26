@@ -147,6 +147,50 @@ session = "1h"    # 1 hour per session
 
 Omit or leave empty to disable session limits.
 
+#### launches
+
+| Key      | Type    | Default |
+| -------- | ------- | ------- |
+| launches | integer | `0`     |
+
+`launches` sets how many games can be started each day. `0` is no limit. See [launch limit](../../play/play-controls.md#launch-limit) for what counts.
+
+```toml
+[playtime.limits]
+launches = 3   # 3 games per day
+```
+
+#### bank
+
+| Key  | Type    | Default |
+| ---- | ------- | ------- |
+| bank | boolean | false   |
+
+`bank` turns on the [time bank](../../play/play-controls.md#time-bank), a balance of play time that carries over between days.
+
+```toml
+[playtime.limits]
+bank = true
+bank_deposit = "30m"
+bank_max = "5h"
+```
+
+#### bank_deposit
+
+| Key          | Type     | Default |
+| ------------ | -------- | ------- |
+| bank_deposit | duration | none    |
+
+`bank_deposit` is the time added to the bank each day. Days when Core was off are added the next time it runs. Omit it to fill the bank only with [extension cards](../../play/play-controls.md#extend-a-session).
+
+#### bank_max
+
+| Key      | Type     | Default |
+| -------- | -------- | ------- |
+| bank_max | duration | none    |
+
+`bank_max` is the most the bank can hold. With no maximum, at most 7 days of missed deposits are added at once.
+
 #### session_reset
 
 | Key           | Type     | Default |

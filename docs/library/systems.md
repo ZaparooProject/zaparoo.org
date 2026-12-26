@@ -23,6 +23,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `AdvancedPICOBeena` | Advanced PICO Beena | `Advanced PICO Beena`, `Beena` | |
 | `AdventureVision` | Entex Adventure Vision | `AVision` | |
 | `AmstradGX4000` | Amstrad GX4000 | `Amstrad GX4000`, `GX4000` | |
+| `APF` | APF MP1000 / Imagination Machine | `APF MP1000`, `APF MP-1000`, `APF M-1000`, `APF Imagination Machine`, `APFM1000` | |
 | `ApplePippin` | Apple Pippin | `Apple Pippin`, `Pippin` | |
 | `Arcadia` | Emerson Arcadia 2001 | | |
 | `Astrocade` | Bally Astrocade | | |
@@ -41,6 +42,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `FDS` | Famicom Disk System | `FamicomDiskSystem` | |
 | `GameCube` | Nintendo GameCube | | |
 | `GameTank` | GameTank | | |
+| `GameWave` | Game Wave Family Entertainment System | `Game Wave Family Entertainment System` | |
 | `Genesis` | Sega Genesis/Mega Drive | `MegaDrive` | |
 | `GenesisMSU` | Genesis/Mega Drive MSU-MD | `MegaDriveMSU`, `MSU-MD` | `Genesis` |
 | `GearVR` | Gear VR | `Gear VR`, `Samsung Gear VR` | |
@@ -168,6 +170,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 
 | System ID | Name | Aliases | Fallbacks |
 |-----------|------|---------|-----------|
+| `AamberPegasus` | Aamber Pegasus | | |
 | `AcornAtom` | Acorn Atom | | |
 | `AcornElectron` | Acorn Electron | | |
 | `AliceMC10` | Alice MC-10 | | |
@@ -209,10 +212,12 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `EG2000` | EACA EG2000 Colour Genie | | |
 | `ElektorTVGamesComputer` | Elektor TV Games Computer | `Elektor TV Games Computer`, `TV Games Computer`, `TVGC` | |
 | `Enterprise` | Enterprise 64/128 | | |
+| `ExidySorcerer` | Exidy Sorcerer | `Sorcerer` | |
 | `EXL100` | Exelvision EXL 100 | | |
 | `FM7` | Fujitsu FM-7 | | |
 | `FMTowns` | FM Towns | | |
 | `Galaksija` | Galaksija | | |
+| `Hector` | Micronique Hector | `Micronique Hector`, `Hector HRX`, `Hector 2HR`, `Hector 2HR+`, `Victor Lambda` | |
 | `Homelab` | Homelab | | |
 | `Interact` | Interact Home Computer | | |
 | `IQ151` | ZPA IQ 151 | | |
@@ -224,6 +229,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `Lynx48` | Camputers Lynx | | |
 | `MacOS` | macOS | | |
 | `MacPlus` | Macintosh Plus | | |
+| `MemotechMTX` | Memotech MTX | `Memotech MTX512`, `MTX512`, `MTX500`, `Memotech RS128` | |
 | `MicroBee` | Microbee | | |
 | `MSX` | MSX | | `MSX1`, `MSX2` |
 | `MSX1` | MSX1 | | `MSX` |
@@ -231,6 +237,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `MSX2Plus` | MSX2+ | | `MSX2`, `MSX` |
 | `MultiComp` | MultiComp | | |
 | `MZ2200` | Sharp MZ-2200 | `Sharp MZ-2200`, `MZ-2200` | |
+| `MZ2500` | Sharp MZ-2500 | `Sharp MZ-2500`, `MZ-2500`, `Super MZ`, `MZ-2520` | |
 | `ND120` | Norsk Data ND-120 | | |
 | `NeXT` | NeXT Computer | | |
 | `Orao` | Orao | | |
@@ -319,6 +326,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `SegaSystem18` | Sega System 18 | | `Arcade` |
 | `Singe` | Singe (Laserdisc) | | |
 | `TaitoF2` | Taito F2 System | | `Arcade` |
+| `TaitoTypeX` | Taito Type X | `Type X`, `Taito Type X2`, `Taito Type X3`, `Taito Type X Zero` | |
 | `Triforce` | Triforce | | |
 
 ## Other systems
@@ -347,6 +355,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `iOS` | iOS | | |
 | `J2ME` | Java ME | | |
 | `Movie` | Movie Files | | `Video` |
+| `MUGEN` | M.U.G.E.N | `M.U.G.E.N` | |
 | `MusicAlbum` | Music Albums | | `Audio` |
 | `MusicArtist` | Music Artists | | `Audio` |
 | `MusicTrack` | Music Tracks | `Music` | `Audio` |
@@ -367,6 +376,7 @@ Not every system here can be launched. Some, such as mobile phones or VR headset
 | `TVShow` | TV Shows | | `Video` |
 | `Video` | Video Files | | |
 | `visionOS` | visionOS | `Apple visionOS` | |
+| `WASM4` | WASM-4 | `WASM-4` | |
 | `WebBrowser` | Web browser | `Web browser`, `Browser` | |
 | `WindowsMixedReality` | Windows Mixed Reality | `Windows Mixed Reality`, `Windows MR`, `WMR` | |
 | `WindowsMobile` | Windows Mobile | `Windows Mobile`, `WinMo` | |

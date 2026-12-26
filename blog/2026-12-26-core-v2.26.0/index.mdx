@@ -1,0 +1,195 @@
+---
+slug: core-v2.26.0
+title: "Zaparoo Core v2.26.0 released"
+description: "Zaparoo Core v2.26.0 launches cards faster on MiSTer, adds a time bank and a daily launch limit, runs games on your own MiSTer and RetroArch cores, and resumes interrupted game downloads."
+tags: [software, core]
+authors: [wizzo]
+---
+
+Zaparoo Core v2.26.0 starts games faster on MiSTer. The wait between tapping a card and the game loading is much shorter, and searching, opening folders, and updating the media database take less time too.
+
+Playtime limits get two new options. A launch limit allows a set number of games a day, and a time bank saves up play time that isn't used. It also takes a lot less work to run a game on a core Zaparoo doesn't know about, and a game download that gets interrupted picks up where it left off.
+
+Thanks to [Aya Kraise](https://github.com/ayaOwO) for fixing the names of non-Steam games in Now Playing on Linux.
+
+{/* truncate */}
+
+**The highlights:**
+
+- **[Faster on MiSTer](#faster-on-mister)**: cards, search, and media database updates
+- **[Launch limits and a time bank](#launch-limits-and-a-time-bank)**: limit games per day, or save up play time
+- **[Use your own cores](#use-your-own-cores)**: run a game on another MiSTer or RetroArch core with a few lines of config
+- **[Downloads that resume](#downloads-that-resume)**: for games from RomM and web links
+- **[Plex and Jellyfin on every platform](#plex-and-jellyfin-on-every-platform)**: including MiSTer
+- **[MSX on MiSTer](#msx-on-mister)**: support for the new combined MSX core, with tapes that load themselves
+- **[Gentleman on Windows](#gentleman-on-windows)**: launch games from the Gentleman frontend
+- **[Scraping](#scraping)**: better RetroAchievements matching and more details for movies and music
+- **[More](#more)**: client hooks, installing on macOS from Terminal, and ten new systems
+
+## Download
+
+<div className="margin-bottom--md">
+  <Button
+    icon={<FAIcon icon="download" />}
+    label="Core v2.26.0"
+    link="https://zaparoo.org/downloads#zaparoo-core"
+    variant="primary"
+  />{" "}
+  <Button
+    icon={<FAIcon icon="fa-brands fa-github" />}
+    label="GitHub"
+    link="https://github.com/ZaparooProject/zaparoo-core/releases/tag/v2.26.0"
+    variant="primary"
+  />
+</div>
+
+Core will let you know about this release in the Inbox. On MiSTer, Update All installs it, and on Batocera the package manager does. Everywhere else it installs itself if you have turned on [automatic installs](/docs/core/updates/#automatic-installs), or you can download it above.
+
+## Before you update
+
+**Check mapping files that use `*`.** In a [mapping file](/docs/library/mappings/#match-patterns), `04*` used to match `04` anywhere in a token's ID. It now matches only IDs that start with `04`, and `*04` only those that end with it. If you relied on the old behavior, write `*04*`. Mappings made in the App aren't affected.
+
+## Faster on MiSTer
+
+**Applies to:** MiSTer. Some of this helps other platforms too, but it's most noticeable on MiSTer.
+
+- **Cards start games sooner.** This makes the biggest difference with a large library.
+- **Search keeps up with your typing**, and folders open faster.
+- **Media database updates finish sooner** when little has changed, and so do the scrapers that run after them.
+- **Core starts faster**, so readers are ready sooner after a restart.
+- **Core stays out of the way of other programs**, such as scripts and ScummVM, and does less while idle.
+- **Core writes to the SD card less** while a game is running. It still keeps your play time if the power goes out.
+
+## Launch limits and a time bank
+
+**Applies to:** All Core platforms.
+
+[Playtime limits](/docs/play/play-controls/#playtime-limits) could already cap a day or a session. There are now two more ways to set them up, and you can combine them all:
+
+- A [launch limit](/docs/play/play-controls/#launch-limit) sets how many games can be started each day. Restarting the same game straight away doesn't count as another.
+- A [time bank](/docs/play/play-controls/#time-bank) is a balance of play time that carries over between days. Skip a day and that time is still there tomorrow.
+
+This adds 30 minutes to the bank each day, up to 5 hours:
+
+```toml
+[playtime.limits]
+enabled = true
+bank = true
+bank_deposit = "30m"
+bank_max = "5h"
+```
+
+Leave out the daily deposit and the bank fills only from [extension cards](/docs/play/play-controls/#extend-a-session), so you can hand out play time as a reward. Those cards now add time to every limit that's set, including the daily one, and can give extra launches:
+
+```zapscript
+**playtime.extend?launches=2&profile=<admin-switch-id>
+```
+
+Each [profile](/docs/play/profiles/#profile-playtime-limits) can have its own launch limit and bank. For now, you set these in the config file or in the terminal UI's profile editor. The Zaparoo App can't change them yet.
+
+## Use your own cores
+
+**Applies to:** MiSTer, and platforms with built-in RetroArch launchers.
+
+Running a game on a core Zaparoo doesn't list, like an overclocked build, used to take a shell script and an MGL file. A custom launcher can now [copy a built-in one](/docs/library/custom-launchers/#use-a-different-core) and change only the core it loads:
+
+```toml
+[[launchers.custom]]
+id = "NeoGeoOC"
+base = "NeoGeo"
+load_path = "_Custom/NeoGeo_OC"
+```
+
+It then shows up in Zaparoo Frontend's **Change launcher** menu for that system's games, or you can add `?launcher=NeoGeoOC` to a card. The [MiSTer launchers page](/docs/platforms/mister/launchers/#use-your-own-core-for-some-games) has the details.
+
+The unofficial 94MHz Nintendo 64 core has a launcher built in, [`94MHzNintendo64`](/docs/platforms/mister/alternate-launchers/). Update All doesn't install that core, so you need to add it yourself.
+
+## Downloads that resume
+
+**Applies to:** Platforms that launch games from [RomM](/docs/library/media-servers/#romm) or a web or network link.
+
+A dropped connection no longer means starting a big download again. Core retries by itself, and if you stop a download by scanning another card, launching the game again carries on from the same place. It also checks there's enough free space first, and large games save to a MiSTer's SD card faster.
+
+Core's loading message on MiSTer shows how far along the download is. Zaparoo Frontend shows its own loading screen, and will add the progress in its next release.
+
+RomM libraries stored as ZIP files also work on MiSTer and other platforms that can't open them directly. Before, a scan of one added no games.
+
+## Plex and Jellyfin on every platform
+
+**Applies to:** All Core platforms.
+
+[Plex and Jellyfin](/docs/library/media-servers/) cards play on a TV or another player, so the device running Core doesn't need to play video itself. They now work from MiSTer, Android, Recalbox, RetroPie, Lakka, RePlayOS, and the muOS, ArkOS, and Armada handhelds too. Link your server under **Settings** > **Media servers** in the [terminal UI](/docs/core/tui/), and a card tapped on your MiSTer can start a movie in the living room.
+
+## MSX on MiSTer
+
+**Applies to:** MiSTer with the combined MSX core.
+
+MiSTer's MSX1 core has been merged into the MSX core. Zaparoo now [supports the combined core](/docs/platforms/mister/launchers/#computer-cores), so disks, cartridges, tapes, and hard drive images in `games/MSX` are all indexed. For a `.cas` tape, Core types the right load command and starts the game.
+
+Hard drive images now launch as a whole. Games inside one are no longer listed separately.
+
+## Gentleman on Windows
+
+**Applies to:** Windows.
+
+[Gentleman](https://github.com/Anime0t4ku/Gentleman) is a frontend from Anime0t4ku. Turn on the API in its settings, and Core [indexes and launches](/docs/platforms/windows/launchers/#gentleman) the games and apps you've set up in it.
+
+## Scraping
+
+**Applies to:** All Core platforms.
+
+- **[RetroAchievements](/docs/library/scraping/#retroachievements) matches your exact copy of more games**, for PC Engine CD, PC-FX, 3DO, Dreamcast, FM Towns, Jaguar CD, PlayStation 3, Wii, MS-DOS, Zeebo, and 3DS. These used to match by title alone. MiSTer still matches by title.
+- **[Kodi, Jellyfin, and Plex](/docs/library/scraping/#kodi-jellyfin-and-plex) items get more details**, including collections, composers, producers, original titles, and trailers.
+- **More arcade series are recognized**, such as beatmania, Dance Dance Revolution, and Time Crisis.
+- **[Three new kinds of artwork](/docs/core/config/media/#scraper-media)**: `square`, `icon`, and `landscape`. They aren't downloaded unless you add them to your list.
+
+Scrape again to add the new details to games you already have.
+
+## More
+
+- **Client hooks.** [`on_client_connect` and `on_client_disconnect`](/docs/automation/hooks/#client-hooks) run a script when an app connects to Core or goes away.
+- **Install on macOS from Terminal.** The [install script](/docs/platforms/mac/#install) now works on macOS.
+- **Busy cursor on Windows.** The mouse pointer shows that a game is on its way when a launch takes a moment.
+- **New systems:** APF MP1000, Game Wave, Aamber Pegasus, Exidy Sorcerer, Hector, Memotech MTX, Sharp MZ-2500, Taito Type X, M.U.G.E.N, and WASM-4. Games in ES-DE's `apfm1000`, `mugen`, and `wasm4` folders move to the new systems at the next media database update. See [systems](/docs/library/systems/).
+
+## Fixes
+
+- **Playtime extension cards with `?credits` no longer take a credit without adding time.**
+- **Background music no longer interferes with playtime limits.** A track ending during a game could leave the game running with no limit.
+- **Playlists respect playtime limits** when they start the next game.
+- **Moving the clock forward a day while Core is running no longer resets the daily limit.**
+- **The App connects over Bluetooth more reliably.** It no longer gives up if you take a few seconds to accept pairing on Android, and it reconnects after Core restarts.
+- **Installed GOG games in Heroic are found again.** Update the media database to add them.
+- **On Linux, non-Steam games added to Steam show their name in Now Playing** instead of "Steam Game" and a number. Thanks to [Aya Kraise](https://github.com/ayaOwO) for this one.
+- **On ChimeraOS, GOG games are indexed under their proper names.**
+- **On MiSTer, stopping a game right after launching it works** when the game before it used the same core. The stop could be lost and leave the game running.
+- **Profiles with a cleared daily or session limit use the global limit again**, instead of having no limit.
+- **On MiSTer, switching profiles swaps saves again** on cards where the folder is named `Saves` rather than `saves`.
+- **On MiSTer, scripts start from a card** even when the running core was loaded from the MiSTer menu.
+- **Custom launchers work with file names that contain apostrophes or spaces.**
+- **On Windows, web links containing `&` and similar characters open correctly.**
+- **RomM can be linked from the terminal UI.** The link it shows now includes the pairing code, and saved server addresses no longer show as "Not set".
+- **Artwork you set yourself is kept** on games that are links to another file.
+- **Resetting a game's details or artwork can no longer block scraping.** This happened with games in Arcade Organizer folders when `scan_duplicates` was on.
+- **Playlist pickers show game names** instead of ZapScript for items without a name.
+- **tty2oled displays connect and update faster.**
+- **Switch Pro controllers, and 8BitDo pads in Switch mode, report their battery level on Linux.**
+
+## API changes
+
+- `playtime.extend` accepts a `launches` mode, and the new `playtime.bank.set` sets a profile's time bank balance.
+- The new `ui.updated` notification reports download progress, and UI events have an optional `progress` object.
+- `media.tags` can count the tags of only the media matching a filter, and `media.search` can find media with no tag of a given type.
+- `tokens.history` entries include the `source`, `readerId`, `failureCategory`, and `failureMessage`.
+- `media.stopped` has an `idle` reason for kiosk idle resets, and `kiosk` reports the `lastIdleReset`.
+- The last `media.indexing` notification of a failed run includes the `error`.
+- `settings` and `settings.update` have `serviceOnClientConnect` and `serviceOnClientDisconnect`.
+- `launchers.custom` results include `base`.
+
+See the [API reference](/docs/core/api/methods/) for details.
+
+---
+
+As always, feedback and bug reports are welcome on our [Discord](https://zaparoo.org/discord) or [GitHub](https://github.com/ZaparooProject/zaparoo-core/).
+
+<SponsorCallout variant="combined" />

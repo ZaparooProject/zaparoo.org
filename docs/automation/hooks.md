@@ -1,6 +1,6 @@
 ---
 sidebar_position: 12
-description: "Use Zaparoo hooks to run ZapScript when tokens are scanned, media starts, media exits, or Core becomes ready."
+description: "Use Zaparoo hooks to run ZapScript when tokens are scanned, media starts, media exits, Core becomes ready, or a client connects."
 keywords: [zaparoo hooks, zapscript hooks, zaparoo on_scan, zaparoo on_ready, zaparoo automation]
 ---
 
@@ -21,6 +21,8 @@ For example, `on_media_start` can flash a lamp or update an LED marquee whenever
 | `on_media_start` | `[launchers]` | After active media is set | No, errors are logged | `hook`, `active_media` |
 | `on_boot` | `[service]` | First Core start after the device boots | No, errors are logged | `hook` |
 | `on_ready` | `[service]` | Every time Core starts and is ready | No, errors are logged | `hook` |
+| `on_client_connect` | `[service]` | An app or other client connects to Core | No, errors are logged | `hook`, `client` |
+| `on_client_disconnect` | `[service]` | A connected client goes away | No, errors are logged | `hook`, `client` |
 
 ## Reader hooks
 
@@ -96,6 +98,22 @@ on_ready = "**execute:/media/fat/zaparoo/scripts/on-ready.sh"
 
 `on_ready` runs every time Core starts and is ready.
 
+## Client hooks
+
+`on_client_connect` and `on_client_disconnect` run when a client, such as the Zaparoo App, opens or closes a WebSocket or Bluetooth connection to Core. They live under `[service]`.
+
+```toml
+[service]
+on_client_connect = "**http.post:https://example.com/log,text/plain,[[client.name]] connected"
+```
+
+They run for every client. To act on only one, check these fields in a [`when`](../zapscript/syntax.md#when-condition) argument:
+
+- `client.name` and `client.version`: what the client calls itself. Either can be empty, and any client can claim any name.
+- `client.local`: `true` when the client runs on the same device as Core.
+
+A client elsewhere on the network must be [paired](../core/config/service.md#encryption) or use an API key to run these hooks. One-off HTTP requests don't run them, and neither does Core shutting down.
+
 ## Expression environment
 
 Hook scripts can use the normal [ZapScript expression environment](../zapscript/syntax.md#expression-environment). Hook-related fields include:
@@ -104,6 +122,7 @@ Hook scripts can use the normal [ZapScript expression environment](../zapscript/
 - `hook.first_boot_start`: `true` when this Core start is the first start for the current OS boot.
 - `scanned`: available in `on_scan`.
 - `launching`: available in `before_media_start`.
+- `client`: available in `on_client_connect` and `on_client_disconnect`.
 
 The normal environment also includes `media_ready`, which is `true` when active media is considered ready.
 

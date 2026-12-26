@@ -381,6 +381,9 @@ The `scraper` section configures Core's [scrapers](../../library/scraping.md).
 | `banner` | Wide banner |
 | `clearart` | Transparent character or title art |
 | `thumbnail` | Episode still or artist photo |
+| `square` | Square cover art |
+| `icon` | Game icon |
+| `landscape` | Wide art with the title on it |
 
 Each source only has some of these, as listed on the [scraping page](../../library/scraping.md#scrapers). Videos and manuals are large, so they are left out by default. When `media` is not set, some scrapers use their own default instead: `kodi`, `jellyfin`, and `plex` get `poster`, `fanart`, `wheel`, `thumbnail`, and `boxart`, `steamgriddb` gets `poster`, `banner`, `fanart`, and `wheel`, and `vps` gets `marquee` and `screenshot`.
 

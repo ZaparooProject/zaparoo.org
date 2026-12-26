@@ -67,7 +67,7 @@ Return to the shared profile:
 
 ## playtime.extend
 
-Grants extra time to the [playtime session](../play/play-controls.md#extend-a-session) currently being limited, authorized by an administrator profile's switch ID. The game keeps running and no configured limit changes.
+Grants [extra playtime or launches](../play/play-controls.md#extend-a-session) to whoever is currently being limited, authorized by an administrator profile's switch ID. The game keeps running and no configured limit changes.
 
 ### Syntax
 
@@ -77,27 +77,34 @@ Grants extra time to the [playtime session](../play/play-controls.md#extend-a-se
 
 ### Arguments
 
-**`amount`** (required)
-A duration to add to the session, such as `15m` or `1h30m`, or `today` to waive the session limit until the next local midnight. The daily limit is never affected.
+**`amount`** (required unless `launches` is set)
+A duration such as `15m` or `1h30m`, added to every time limit that is set: the current session, today's daily limit, and the [time bank](../play/play-controls.md#time-bank). Use `today` to lift the session limit, launch limit, and time bank until the next local midnight instead. The daily limit still applies with `today`.
 
 ### Advanced arguments
 
 | Argument  | Type   | Default | Description                                                                                                   |
 | --------- | ------ | ------- | ------------------------------------------------------------------------------------------------------------- |
 | `profile` | string | -       | Required. The switch ID of an administrator [profile](../play/profiles.md), which permits the grant. It never chooses who receives the time. |
+| `launches` | integer | -     | Launches to add to today's [launch limit](../play/play-controls.md#launch-limit), from 1 to 100. Can't be combined with `today`. |
 
 ### Examples
 
-Add 15 minutes to the current session:
+Add 15 minutes:
 
 ```zapscript
 **playtime.extend:15m?profile=corn-arm-truck
 ```
 
-Waive the session limit for the rest of the day:
+Add 2 launches for today:
+
+```zapscript
+**playtime.extend?launches=2&profile=corn-arm-truck
+```
+
+Lift the session limit, launch limit, and time bank for the rest of the day:
 
 ```zapscript
 **playtime.extend:today?profile=corn-arm-truck
 ```
 
-The time goes to whoever is being limited when the card is scanned. Core only accepts the command from a physical reader and only as the sole command on the token. A single grant is between 1 minute and 24 hours, and a session can accumulate up to 24 hours. Like a profile card, the switch ID is a key; keep the card private.
+The time goes to whoever is being limited when the card is scanned. Core only accepts the command from a physical reader and only as the sole command on the token. A single grant is between 1 minute and 24 hours, and a session can accumulate up to 24 hours. Add [`?credits`](./memory.md#credits) to make a card that runs out. Like a profile card, the switch ID is a key; keep the card private.

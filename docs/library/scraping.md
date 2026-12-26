@@ -102,7 +102,7 @@ username = "your-retroachievements-username"
 password = "your-web-api-key"
 ```
 
-Core matches each game by the same file hash RetroAchievements emulators use, then by exact title on the system. On MiSTer it skips hashing and matches by title, except for arcade sets. Some systems, such as Dreamcast, PC Engine CD, GameCube, and Nintendo DS, always match by title. A copy whose hash the achievement set doesn't list gets the game's information and artwork, but no achievement details.
+Core matches each game by the same file hash RetroAchievements emulators use, then by exact title on the system. On MiSTer it skips hashing and matches by title, except for arcade sets. Some files always match by title: encrypted 3DS games, Dreamcast and Jaguar CD games in `.chd` format, and compressed Wii images such as `.rvz` and `.wbfs`. A copy whose hash the achievement set doesn't list gets the game's information and artwork, but no achievement details.
 
 ### arcadedb
 
