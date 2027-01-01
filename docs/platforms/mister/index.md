@@ -113,7 +113,7 @@ Some MiSTer Main forks are available with Zaparoo integration or features that w
 
 ### Zaparoo
 
-Zaparoo's own build of MiSTer Main ships with [Zaparoo Frontend](../../frontend/index.mdx) and works without it too. It reports the running game to Core, starts Core before the menu, and adds kiosk mode, auto-save, and commands a card can send. See [Zaparoo MiSTer Main](./main.md).
+Zaparoo's own build of MiSTer Main ships with [Zaparoo Frontend](../../frontend/index.mdx) and works without it too. It reports the running game to Core, starts Core before the menu, and adds a MiSTer menu lock, auto-save, and commands a card can send. See [Zaparoo MiSTer Main](./main.md).
 
 ### spark2k06
 

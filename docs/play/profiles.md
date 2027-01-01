@@ -156,9 +156,7 @@ Kiosk mode locks the device so the people using it can play only what you allow,
 Pick a preset:
 
 - **Turn on: Family** is for kids at home. Settings, card writing, and profile management need an administrator PIN. Each profile launches only what you allow for it. Switching between member profiles and the playtime extension card keep working.
-- **Turn on: Public** is for an unattended device. It can't be unlocked with a PIN on the device, only from an app paired as administrator, so [pair one](#client-roles-and-encryption) first. Every profile can launch everything, profile switching and the extension card are off, and a game left with no input for 10 minutes is stopped on devices where Core can see input.
-
-The Zaparoo App does not support kiosk mode yet. To unlock a Public device from the device itself, use [`-profile-reset-pin`](#recover-profile-access).
+- **Turn on: Public** is for an unattended device. It can't be unlocked with a PIN on the device, only from an app paired as administrator, so [pair one](#client-roles-and-encryption) first. Every profile can launch everything, profile switching and the extension card are off, and a game left with no input for 10 minutes is stopped, except on macOS, SteamOS, Bazzite, ChimeraOS, and Android.
 
 ### While locked
 
@@ -169,7 +167,18 @@ The Zaparoo App does not support kiosk mode yet. To unlock a Public device from 
 - Apps on other devices must be paired, as if encryption were required. Unpaired apps are disconnected when kiosk mode turns on. An app paired as administrator is not restricted.
 - Restarting the device or Core keeps it locked.
 
-On MiSTer, the [Zaparoo Main build](../platforms/mister/main.md) keeps the MiSTer menu from opening while the device is locked. Keyboard reset combinations and the user button can still leave a game, and [Zaparoo Frontend](../frontend/index.mdx) still shows options Core refuses. **Seal** under **Settings > Kiosk mode** says what on the device stays open.
+### What it can't lock
+
+Kiosk mode locks Zaparoo. On MiSTer it also locks the MiSTer menu, the keyboard reset combinations, and the user button, which needs the latest [Zaparoo Main](../platforms/mister/main.md). Core won't turn kiosk mode on with an older Main or the stock one.
+
+On every other device, the system's own menus stay open:
+
+- **Batocera and other EmulationStation systems:** the EmulationStation menus.
+- **Windows, macOS, and desktop Linux:** the desktop and other programs.
+- **SteamOS, Bazzite, and ChimeraOS:** the Steam menus and desktop mode.
+- **Android:** the home screen and other apps.
+
+Kiosk mode also can't stop someone who can take out the SD card, or who knows the device's SSH or file sharing password. Keep the SD card out of reach and change the default password.
 
 ### Allowed content
 
@@ -185,7 +194,11 @@ A profile limited to allowed content with nothing allowed can't launch anything.
 
 ### Unlock
 
-On the device, select **Unlock** on the terminal UI main screen and enter an administrator PIN. This works under Family only. The device unlocks for 5 minutes, then locks again. Select **Lock now** under **Settings > Kiosk mode** to lock it sooner, or **Turn off** to remove the lock.
+In the Zaparoo App, open **Settings > Play controls** and tap **Unlock**. The app must be paired as administrator. This works under both presets.
+
+On the device, select **Unlock** on the terminal UI main screen and enter an administrator PIN. This works under Family only. The device unlocks for 5 minutes, then locks again. Select **Lock now** in the app, or under **Settings > Kiosk mode** on the device, to lock it sooner. **Turn off** on the device removes the lock.
+
+If you have neither, [`-profile-reset-pin`](#recover-profile-access) also unlocks the device.
 
 ## Recover profile access
 
