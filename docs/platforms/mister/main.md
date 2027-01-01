@@ -8,7 +8,7 @@ keywords: [zaparoo mister main, mister_zaparoo, mister kiosk mode, mister auto-s
 
 MiSTer Main is the program on the ARM side of a MiSTer that draws the menu and OSD, loads cores, and handles input. Zaparoo maintains its own build of it, [ZaparooProject/Main_MiSTer](https://github.com/ZaparooProject/Main_MiSTer), which merges the upstream [MiSTer-devel Main](https://github.com/MiSTer-devel/Main_MiSTer) every day and layers Zaparoo behavior on top. Everything stock Main does still works.
 
-It ships with [Zaparoo Frontend](../../frontend/setup.mdx#manual-install) as `zaparoo/MiSTer_Zaparoo`, alongside the `menu_zaparoo.rbf` menu core, and MiSTer runs it when `MiSTer.ini` contains `main=zaparoo/MiSTer_Zaparoo`. Frontend needs it. Core does not: Core works with stock Main, and this build is optional if you only want its extras.
+It ships with [Zaparoo Frontend](../../frontend/setup.mdx#manual-install) as `zaparoo/MiSTer_Zaparoo`, alongside the `menu_zaparoo.rbf` menu core, and MiSTer runs it when `MiSTer.ini` contains `main=zaparoo/MiSTer_Zaparoo`. Without that line, the `zaparoo_frontend` script [starts it on demand](../../frontend/setup.mdx#start-frontend-only-when-you-want-it). Frontend needs it. Core does not: Core works with stock Main, and this build is optional if you only want its extras.
 
 ## What it changes
 
