@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
-description: "Zaparoo's build of MiSTer Main: the Zaparoo OSD page, the MiSTer menu lock, auto-save, game tracking, and its MiSTer_cmd commands."
-keywords: [zaparoo mister main, mister_zaparoo, mister kiosk mode, lock mister menu, mister auto-save, mister osd zaparoo, zaparoo main fork]
+description: "Zaparoo's build of MiSTer Main: the Zaparoo OSD page, kiosk mode, auto-save, game tracking, and its MiSTer_cmd commands."
+keywords: [zaparoo mister main, mister_zaparoo, mister kiosk mode, mister auto-save, mister osd zaparoo, zaparoo main fork]
 ---
 
 # Zaparoo MiSTer Main
@@ -17,7 +17,8 @@ For every Zaparoo user on MiSTer, with or without Frontend:
 - Reports the running game to Core directly, so [game tracking](#game-tracking) works without `MiSTer.ini` changes.
 - Starts the Core service [before the menu loads](#core-starts-before-the-menu), so tokens work sooner after power on.
 - Hands the console to Core while Core runs a script or video on screen, so the OSD and menu stay out of the way.
-- Adds a [lock for the MiSTer menu](#kiosk-mode) and [auto-save](#auto-save), both off by default.
+- Locks the MiSTer menu for Core's [kiosk mode](#kiosk-mode).
+- Adds [auto-save](#auto-save), off by default.
 - Lets [`input.gamepad` and the coin commands](../../zapscript/input.md#players-on-mister) press buttons as a real player, and lets the [`mouse_emulation`](../../zapscript/media.md#control) control lock a controller into working the mouse.
 - Adds [commands](#commands) a card can send to force a save, swap a disk, or toggle a cheat without opening the OSD.
 - Runs [RetroAchievements cores](alternate-launchers.md#retroachievements) itself instead of switching to the separate RetroAchievements Main, so everything on this page keeps working while you play them. The achievement list opens with F6 or from the **Achievements** row in the OSD.
@@ -47,7 +48,6 @@ Press Menu on a controller or `F12` on a keyboard, open **System Settings**, the
 | Row | What it does |
 | --- | ------------ |
 | **Frontend** | Turns Frontend off or on. Off returns you to the stock MiSTer menu without editing `MiSTer.ini`. |
-| **Lock MiSTer menu** | Locks the OSD. Turning it on shows a warning first; see [Lock MiSTer menu](#kiosk-mode). |
 | **Auto-save** | Writes the running game's save before the next core loads. Turning it on shows a warning first; see [auto-save](#auto-save). |
 | **CRT mode** | Outputs Frontend as 15 kHz analog video and restarts it; see [enable CRT mode](../../frontend/setup.mdx#enable-crt-mode). |
 | **Video standard** | NTSC, 480i, or PAL for CRT mode. Shown when CRT mode is on. |
@@ -57,20 +57,15 @@ The page only appears when `zaparoo/frontend` exists on the SD card, even with F
 
 The settings live in `/media/fat/config/zaparoo_settings.bin`, not in `MiSTer.ini`, so a stock Main ignores them. Delete the file to return every setting to its default: Frontend on, everything else off.
 
-## Lock MiSTer menu {#kiosk-mode}
+## Kiosk mode
 
-This is for setups where cards are the only way to start a game, such as a cabinet or a console for kids. With it on, nothing opens the OSD: not Menu or `F12`, not the front-panel button, not the keyboard combos, and not the boot-time INI selector. The keyboard reset combinations and the user button do nothing either. Cards still launch cores and games, and the screensaver still follows the timeouts in `MiSTer.ini`.
+While a device is locked by Core's [kiosk mode](../../play/profiles.md#kiosk-mode), the MiSTer menu doesn't open, and the keyboard reset combinations and the user button do nothing. Unlocking the device opens them again. Cards still launch cores and games.
 
-It locks only the MiSTer menu. To also limit which games can be played and protect Zaparoo's settings with a PIN, use Core's [kiosk mode](../../play/profiles.md#kiosk-mode), which turns this on while the device is locked and off again when it unlocks.
-
-Getting back in needs something other than the OSD, so set it up before you turn this on:
-
-- A card that sends `zaparoo_osd open` opens the OSD once, for the current session, without changing the setting. A card that sends `zaparoo_kiosk off` turns the setting off for good. See [commands](#commands) for how a card sends either. Neither card works while Core's kiosk mode is locked.
-- Or delete `/media/fat/config/zaparoo_settings.bin` from the SD card on a PC.
+Turn kiosk mode on and off in Core. It has no switch in the OSD.
 
 ## Auto-save
 
-Most cores hold a game's save in memory and only write it to the SD card when you pick the core's own save row in the OSD or its autosave option runs. With the MiSTer menu locked there is no OSD, so **Auto-save** asks the running core to write its save whenever one game exits and another starts.
+Most cores hold a game's save in memory and only write it to the SD card when you pick the core's own save row in the OSD or its autosave option runs. In kiosk mode there is no OSD, so **Auto-save** asks the running core to write its save whenever one game exits and another starts.
 
 - Off by default. Turning it on shows a warning.
 - Adds about half a second to each launch.
@@ -82,19 +77,17 @@ Most cores hold a game's save in memory and only write it to the SD card when yo
 The build adds commands to MiSTer's command interface, `/dev/MiSTer_cmd`. Any script can send one:
 
 ```sh
-echo "zaparoo_kiosk off" > /dev/MiSTer_cmd
+echo "zaparoo_mount 1 /media/fat/games/PSX/Game (Disc 2).chd" > /dev/MiSTer_cmd
 ```
 
-To send one from a card, save that as a script in `/media/fat/Scripts`, such as `kiosk-off.sh`, and write [`**mister.script`](../../zapscript/mister.md#misterscript) with `hidden=true` to the card so the script runs in the background:
+To send one from a card, save that as a script in `/media/fat/Scripts`, such as `disc-2.sh`, and write [`**mister.script`](../../zapscript/mister.md#misterscript) with `hidden=true` to the card so the script runs in the background:
 
 ```zapscript
-**mister.script:kiosk-off.sh?hidden=true
+**mister.script:disc-2.sh?hidden=true
 ```
 
 | Command | What it does |
 | ------- | ------------ |
-| `zaparoo_kiosk on\|off\|toggle` | Turns [Lock MiSTer menu](#kiosk-mode) on or off. Saved. |
-| `zaparoo_osd open\|close\|toggle` | Opens the OSD once while it is locked. Not saved; the next core load ends it. |
 | `zaparoo_frontend on\|off\|toggle` | Turns Frontend off or on. Saved. |
 | `zaparoo_save` | Makes the running core write its save now. It uses the core's own save row, so nothing appears on screen; a core without one shows a short **Saving...** banner. |
 | `zaparoo_mount <pos> [path]` | Mounts a disk image in slot `pos` of the running core without reloading it, for multi-disc games. `pos` counts the core's slots from 1 in the order the core defines them, so `1` is the first slot on any core. Leave out the path to eject. |
@@ -104,7 +97,7 @@ To send one from a card, save that as a script in `/media/fat/Scripts`, such as 
 
 For saves and cheats a card does not need a script: the [`**control`](../../zapscript/media.md#control) command's `save_ram` and `cheat` actions send `zaparoo_save` and `zaparoo_cheat` for you.
 
-`zaparoo_console` is in the list too. Core uses it to take over the console for on-screen scripts and video, and there is nothing to do with it yourself.
+Core also sends `zaparoo_console`, to take over the console for on-screen scripts and video, and `zaparoo_kiosk`, to lock the MiSTer menu. There is nothing to do with either yourself.
 
 ## Game tracking
 
