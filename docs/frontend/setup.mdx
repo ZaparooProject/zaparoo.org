@@ -78,12 +78,53 @@ Frontend has display options for HDMI, CRT, and vertical setups, all under **Set
 If you use Frontend on a CRT, open **Settings > Display > Analog video**.
 
 - **CRT mode** outputs a 15 kHz analog signal through the MiSTer's video out. Confirming it restarts Frontend so MiSTer can relaunch it in the new video mode.
-- **Video standard** chooses **NTSC** (60 Hz) or **PAL** (50 Hz) when CRT mode is active. Changing it also restarts Frontend.
+- **Video standard** chooses **NTSC** (60 Hz), **PAL** (50 Hz), or **480i** (60 Hz, interlaced) when CRT mode is active. 480i draws finer artwork than NTSC but flickers more. Changing it also restarts Frontend.
+- **Aspect ratio** matches the shape of your CRT. Choose **16:9** for a widescreen CRT set to its wide or full mode. It only changes Frontend, not games, and isn't available with 480i.
 - **Screen position** opens a test pattern. Use the arrows to nudge the picture into place. Press the Options button to switch to **Adjust width**, where Left and Right stretch or narrow the picture, and press it again to go back. Press Confirm or Back to keep the result.
 
-You can also toggle CRT mode from the MiSTer OSD, which is useful when you need to turn CRT mode on before you have access to an HDMI display. Press Menu on a controller or `F12` on a keyboard, as you would in a normal MiSTer core, open **System Settings**, then **Zaparoo**, which sits directly above **Reboot**. CRT mode, Video standard, and Screen position are on that page, next to the other [Zaparoo MiSTer Main settings](../platforms/mister/main.md#zaparoo-page-in-the-osd).
+You can also toggle CRT mode from the MiSTer OSD, which is useful when you need to turn CRT mode on before you have access to an HDMI display. Press Menu on a controller or `F12` on a keyboard, as you would in a normal MiSTer core, open **System Settings**, then **Zaparoo**, which sits directly above **Reboot**. CRT mode, Video standard, Aspect ratio, and Screen position are on that page, next to the other [Zaparoo MiSTer Main settings](../platforms/mister/main.md#zaparoo-page-in-the-osd).
 
 CRT mode enables the pixel fonts and tighter layouts designed for 240p output. It also uses a safe area for menus while backgrounds and screensaver art can still fill the full CRT frame.
+
+### Use a 31 kHz monitor {#31khz-monitors}
+
+PC CRT monitors and other 31 kHz screens can't show the 15 kHz signal from CRT mode. Leave **CRT mode** off and set the output in the `[MiSTer]` section of `/media/fat/MiSTer.ini`.
+
+With an analog I/O board:
+
+```ini
+video_mode=6
+vga_scaler=1
+```
+
+With direct video through an HDMI adapter:
+
+```ini
+direct_video=1
+forced_scandoubler=1
+```
+
+Both show Frontend at 640x480.
+
+:::warning
+Never use these settings with a 15 kHz TV. It can't show a 31 kHz signal, and some sets can be damaged by one.
+:::
+
+### Use an HD CRT {#hd-crt}
+
+**HD CRT (540p)**, in **Settings > Display > Analog video**, outputs Frontend at 960x540 for widescreen CRT TVs that take HD signals. It's experimental and hasn't been tested on a real HD CRT. It uses the same 33.75 kHz line rate as 1080i, which the MiSTer can't output.
+
+- With an analog I/O board, set `vga_scaler=1` in `MiSTer.ini`.
+- It isn't available with `direct_video` on, and turning it on turns CRT mode off.
+- Games keep the video mode set in `MiSTer.ini`.
+
+:::warning
+Only use this with an HD CRT. Other TVs and monitors may lose the picture, and older ones can be damaged.
+:::
+
+### Go back if the picture is lost {#keep-this-picture}
+
+After you change the interface resolution, CRT mode, video standard, aspect ratio, or HD CRT setting, Frontend restarts and asks **Keep this picture?** If you don't choose **Keep** within 15 seconds, your old settings come back. Turning the MiSTer off and on before you answer also brings them back.
 
 ### Enable TATE mode
 

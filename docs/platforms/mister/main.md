@@ -51,6 +51,7 @@ Press Menu on a controller or `F12` on a keyboard, open **System Settings**, the
 | **Auto-save** | Writes the running game's save before the next core loads. Turning it on shows a warning first; see [auto-save](#auto-save). |
 | **CRT mode** | Outputs Frontend as 15 kHz analog video and restarts it; see [enable CRT mode](../../frontend/setup.mdx#enable-crt-mode). |
 | **Video standard** | NTSC, 480i, or PAL for CRT mode. Shown when CRT mode is on. |
+| **Aspect ratio** | 4:3 or 16:9, to match the shape of your CRT. Shown when CRT mode is on and the standard isn't 480i. |
 | **Screen position** | Nudges the CRT picture horizontally and vertically against a test pattern, live. Shown when CRT mode is on. |
 
 The page only appears when `zaparoo/frontend` exists on the SD card, even with Frontend switched off. If you removed Frontend, the settings below still work but can only be changed with the [commands](#commands) or by deleting the settings file.
