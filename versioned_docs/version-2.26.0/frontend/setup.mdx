@@ -85,6 +85,30 @@ You can also toggle CRT mode from the MiSTer OSD, which is useful when you need 
 
 CRT mode enables the pixel fonts and tighter layouts designed for 240p output. It also uses a safe area for menus while backgrounds and screensaver art can still fill the full CRT frame.
 
+### Use a 31 kHz monitor {#31khz-monitors}
+
+PC CRT monitors and other 31 kHz screens can't show the 15 kHz signal from CRT mode. Leave **CRT mode** off and set the output in the `[MiSTer]` section of `/media/fat/MiSTer.ini`.
+
+With an analog I/O board:
+
+```ini
+video_mode=6
+vga_scaler=1
+```
+
+With direct video through an HDMI adapter:
+
+```ini
+direct_video=1
+forced_scandoubler=1
+```
+
+Both show Frontend at 640x480.
+
+:::warning
+Never use these settings with a 15 kHz TV. It can't show a 31 kHz signal, and some sets can be damaged by one.
+:::
+
 ### Enable TATE mode
 
 TATE mode rotates Frontend for vertical display setups, such as arcade cabinets or MiSTer displays mounted for vertical games.
