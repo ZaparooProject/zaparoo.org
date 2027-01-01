@@ -26,7 +26,7 @@ If you are using a SuperStation ONE or another MiSTer image that already include
 
 For manual installation, download the release ZIP from [GitHub Releases](https://github.com/ZaparooProject/zaparoo-frontend/releases).
 
-The ZIP contains license files, a `README.txt`, and a `zaparoo` folder with these files:
+The ZIP contains license files, a `README.txt`, a `Scripts` folder with `zaparoo_frontend.sh`, and a `zaparoo` folder with these files:
 
 - `MiSTer_Zaparoo`
 - `frontend`
@@ -44,6 +44,14 @@ Install Frontend (consider a [local backup](../play/backups.md) first, since thi
    ```
 
 3. Start or reboot your MiSTer. Frontend will start automatically.
+
+### Start Frontend only when you want it
+
+You can use Frontend without adding the `main` line to `MiSTer.ini`. Copy both the `zaparoo` and `Scripts` folders from the ZIP to your SD card, then open **Scripts** in the MiSTer menu and run `zaparoo_frontend`.
+
+Frontend stays on while you play and comes back when you leave a game. Quit Frontend or reboot to return to the normal MiSTer menu. If a core has its own `main` line in `MiSTer.ini`, leaving that core can also return to the normal menu.
+
+### Turn Frontend off
 
 To switch Frontend off for a while, use the **Frontend** row on the MiSTer OSD's **System Settings > Zaparoo** page, which comes with [Zaparoo MiSTer Main](../platforms/mister/main.md). To uninstall it, remove the `main=zaparoo/MiSTer_Zaparoo` line from `MiSTer.ini` to return to the stock MiSTer menu.
 
